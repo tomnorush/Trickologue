@@ -12,7 +12,7 @@
 :root {
   --sky:#dcebf7; --page:#ffffff; --tint:#eef5e6; --ink:#14312f; --muted:#456059; --line:#c3d5d8; --fern:#2c6a3d;
   --sand:#f1d9b4; --on-sand:#3d2a10; --buy:#c4371c; --buy-hover:#a62c14; --on-buy:#ffffff; --focus:#14312f;
-  --paper:#ffffff; --paper-ink:#14312f; --shadow:0 18px 40px rgba(20,60,80,.22);
+  --paper:#ffffff; --paper-ink:#14312f; --shadow:0 18px 40px rgba(20,60,80,.22); --edge:rgba(20,49,47,.75);
   --display:Grandstander, "Chalkboard SE", "Comic Sans MS", system-ui, sans-serif;
   --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme:light;
@@ -21,7 +21,7 @@
   :root {
     --sky:#12303a; --page:#0d2229; --tint:#14302c; --ink:#edf5f1; --muted:#a9c1bd; --line:#2f5058; --fern:#8fcf8e;
     --sand:#e7c691; --buy:#ff8f66; --buy-hover:#ffa685; --on-buy:#2a0d03; --focus:#ffd48a;
-    --shadow:0 18px 40px rgba(0,0,0,.45);
+    --shadow:0 18px 40px rgba(0,0,0,.45); --edge:rgba(255,255,255,.75);
     color-scheme:dark;
   }
 }
@@ -82,11 +82,11 @@ a:hover { text-decoration-thickness:2px; }
 html:not(.js) .cd-crayons { display:none; }
 .cd-crayons { margin-top:22px; }
 .cd-crayons p { text-align:center; font-size:17px; line-height:1.4; min-height:2.8em; display:grid; align-items:end; }
-.cd-box { display:flex; justify-content:center; gap:10px; margin-top:12px; }
+.cd-box { display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); gap:16px 4px; margin-top:16px; }
 /* A crayon: point, wrapper, two bands. The picked one stands taller. */
-.cd-crayon { position:relative; flex:0 1 48px; min-width:40px; height:104px; padding:0; border:0; background:none; cursor:pointer; transition:transform .18s ease-out; }
-.cd-crayon::before { content:""; position:absolute; left:50%; top:0; width:20px; height:26px; margin-left:-10px; background:var(--k); clip-path:polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
-.cd-crayon::after { content:""; position:absolute; left:50%; top:25px; bottom:0; width:34px; margin-left:-17px; border-radius:4px; background:linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 9px / 100% 4px no-repeat, linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 calc(100% - 9px) / 100% 4px no-repeat, linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(0,0,0,.16)) var(--k); }
+.cd-crayon { position:relative; height:92px; filter:drop-shadow(0 0 1px var(--edge)); padding:0; border:0; background:none; cursor:pointer; transition:transform .18s ease-out; }
+.cd-crayon::before { content:""; position:absolute; left:50%; top:0; width:18px; height:26px; margin-left:-9px; background:var(--k); clip-path:polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
+.cd-crayon::after { content:""; position:absolute; left:50%; top:25px; bottom:0; width:30px; margin-left:-15px; border-radius:4px; background:linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 9px / 100% 4px no-repeat, linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 calc(100% - 9px) / 100% 4px no-repeat, linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(0,0,0,.16)) var(--k); }
 .cd-crayon:hover { transform:translateY(-4px); }
 .cd-crayon[aria-pressed="true"] { transform:translateY(-12px); }
 .cd-reset { display:block; min-height:44px; margin:4px auto 0; padding:0 12px; border:0; background:none; color:var(--ink); font:400 16px/1.2 var(--body); text-decoration:underline; text-underline-offset:.18em; cursor:pointer; }
@@ -142,6 +142,7 @@ html:not(.js) .cd-crayons { display:none; }
   .cd-grid { grid-template-columns:repeat(5, minmax(0, 1fr)); }
   .cd-pack { grid-template-columns:minmax(0, 1fr); }
 }
+@media (max-width: 480px) { .cd-box { grid-template-columns:repeat(5, minmax(0, 1fr)); max-width:300px; margin-inline:auto; } }
 @media (max-width: 700px) {
   body { font-size:17px; }
   .cd-nav ul { display:none; }
@@ -200,11 +201,16 @@ html:not(.js) .cd-crayons { display:none; }
       <div class="cd-crayons">
         <p id="crayon-label" aria-live="polite">Pick a crayon to color the head.</p>
         <div class="cd-box" role="group" aria-label="Crayons">
-          <button type="button" class="cd-crayon" style="--k:#e4572e" data-color="#e4572e" aria-label="Red" aria-pressed="false"></button>
-          <button type="button" class="cd-crayon" style="--k:#f2a71b" data-color="#f2a71b" aria-label="Yellow" aria-pressed="false"></button>
-          <button type="button" class="cd-crayon" style="--k:#5fa644" data-color="#5fa644" aria-label="Green" aria-pressed="false"></button>
-          <button type="button" class="cd-crayon" style="--k:#2f8fc4" data-color="#2f8fc4" aria-label="Blue" aria-pressed="false"></button>
-          <button type="button" class="cd-crayon" style="--k:#9463b8" data-color="#9463b8" aria-label="Purple" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#e23b2e" data-color="#e23b2e" aria-label="Red" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#f58220" data-color="#f58220" aria-label="Orange" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#f9cf1d" data-color="#f9cf1d" aria-label="Yellow" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#4fa845" data-color="#4fa845" aria-label="Green" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#2f8fd6" data-color="#2f8fd6" aria-label="Blue" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#4a55b5" data-color="#4a55b5" aria-label="Indigo" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#9a5cc0" data-color="#9a5cc0" aria-label="Violet" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#ffffff" data-color="#ffffff" aria-label="White" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#2b2b2b" data-color="#484848" aria-label="Black" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#9a9fa3" data-color="#9a9fa3" aria-label="Grey" aria-pressed="false"></button>
         </div>
         <button type="button" class="cd-reset" id="dino-reset" disabled>Start with a clean page</button>
       </div>
@@ -413,7 +419,10 @@ html:not(.js) .cd-crayons { display:none; }
     ctx.save();
     outline(job.part); ctx.clip();
     if (job.part.hole) { ctx.beginPath(); ctx.rect(0, 0, W, H); trace(ARM); ctx.clip("evenodd"); }
+    /* White is bare paper: its strokes rub the old color out, and the last one leaves the part clean. */
+    if (job.color === "#ffffff") ctx.globalCompositeOperation = "destination-out";
     for (; job.i <= to; job.i++) line(job.i, job.color);
+    if (job.color === "#ffffff" && job.i > job.end) { ctx.globalAlpha = 1; ctx.fillRect(0, 0, W, H); }
     ctx.restore();
   }
   function finish() { cancelAnimationFrame(frame); if (job) { strokes(job.end); job = null; } }
