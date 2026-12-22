@@ -8,11 +8,14 @@
 // Outputs
 //   scriptable/Trickologue.js                   the Scriptable script (public build)
 //   android/app/src/main/assets/index.html      the page the Android app shows
+//   dist/web/                                   the installable web app, ready to host;
+//                                               never carries book text, even with --full
 //   dist/Trickologue.full.js                    Scriptable script with book text (--full)
 //
 // The public repository only ever holds the public build: dist/ and the Android
 // assets are git-ignored, and CI builds the APK from a public build.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, copyFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -61,20 +64,56 @@ function scriptable(desc) {
     .replace("__PAGE_CSS__", () => "`\n" + css.replace(/[`\\]|\$\{/g, (m) => "\\" + m) + "\n`");
 }
 
-// One self-contained page for Android and the browser.
-function standalone(desc, fontCss) {
-  const payload = { curriculum: slim, i18n, desc, links, scheme: null, store: "local", state: null, build };
+// One self-contained page for Android and the browser. `web` adds what the installable
+// web app needs: the manifest, icons, backup buttons and offline support.
+function standalone(desc, fontCss, web = false) {
+  const payload = { curriculum: slim, i18n, desc, links, scheme: null, store: "local", state: null, build, ...(web && { web }) };
   const json = JSON.stringify(payload).replace(/</g, "\\u003c");
+  const script = coreFn + "\n" + pageFn + "\npageMain(" + json + ", tqCore(" + JSON.stringify(slim).replace(/</g, "\\u003c") + "));";
   return (
-    '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+    '<!doctype html><html lang="en"><head><meta charset="utf-8">' + (web ? webHead(script) : "") +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
     '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0a0b">' +
     "<title>Trickologue</title>" +
     "<style>" + fontCss + css + "</style></head><body>" +
     '<div id="app"></div>' +
-    "<script>" + coreFn + "\n" + pageFn + "\npageMain(" + json + ", tqCore(" + JSON.stringify(slim).replace(/</g, "\\u003c") + "));</script>" +
+    "<script>" + script + "</script>" +
     "</body></html>\n"
   );
+}
+
+// The policy lets the page run its own script and nothing else: it cannot send data anywhere.
+function webHead(script) {
+  const hash = createHash("sha256").update(script).digest("base64");
+  const policy = `default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
+  return (
+    `<meta http-equiv="Content-Security-Policy" content="${policy}">` +
+    '<meta name="description" content="Every trick, in order. Tick off your tricking progress, offline and without an account.">' +
+    '<link rel="manifest" href="manifest.webmanifest">' +
+    '<link rel="icon" href="icons/icon.svg" type="image/svg+xml">' +
+    '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">' +
+    '<meta name="apple-mobile-web-app-capable" content="yes">' +
+    '<meta name="apple-mobile-web-app-title" content="Trickologue">' +
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black">'
+  );
+}
+
+// dist/web: the page, the manifest, the icons and a service worker that stores them all.
+function buildWeb() {
+  const out = "dist/web";
+  rmSync(join(root, out), { recursive: true, force: true });
+  mkdirSync(join(root, out, "icons"), { recursive: true });
+  write(`${out}/index.html`, standalone({}, fontFaces(), true));
+  copyFileSync(join(root, "web/manifest.webmanifest"), join(root, out, "manifest.webmanifest"));
+  const icons = readdirSync(join(root, "web/icons")).filter((f) => /\.(png|svg)$/.test(f)).sort();
+  for (const f of icons) copyFileSync(join(root, "web/icons", f), join(root, out, "icons", f));
+  const files = ["index.html", "manifest.webmanifest", ...icons.map((f) => `icons/${f}`)];
+  // Any changed file gives a new version, which makes phones fetch the new app.
+  const version = createHash("sha256");
+  for (const f of files) version.update(f).update(readFileSync(join(root, out, f)));
+  write(`${out}/sw.js`, read("web/sw.js")
+    .replace("__VERSION__", version.digest("hex").slice(0, 12))
+    .replace("__FILES__", () => JSON.stringify(["./", ...files.slice(1)])));
 }
 
 // The brand fonts as data URIs, so the stand-alone page is one file and needs no network.
@@ -100,4 +139,5 @@ function fontFaces() {
 
 write("scriptable/Trickologue.js", scriptable({}));
 write("android/app/src/main/assets/index.html", standalone(descriptions, fontFaces()));
+buildWeb();
 if (full && Object.keys(descriptions).length) write("dist/Trickologue.full.js", scriptable(descriptions));

@@ -9,19 +9,16 @@
 //
 // Needs Playwright:  npm i --no-save playwright   (or set NODE_PATH to a global install)
 // Usage:             node tools/build.mjs && node tools/test-page.mjs
-import { readFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
-import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { makeEnv, runScript, progressPath } from "./mock-scriptable.mjs";
+import { launch } from "./browser.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "tools/out");
 mkdirSync(outDir, { recursive: true });
-const require = createRequire(import.meta.url);
-const pwPath = require.resolve("playwright", { paths: [root, ...(process.env.NODE_PATH || "").split(":").filter(Boolean)] });
-const { chromium } = require(pwPath);
 
 // --script and --page let the same checks run against the build with the book's text.
 const arg = (name, fallback) => {
@@ -35,13 +32,7 @@ const src = readFileSync(scriptFile, "utf8");
 const scriptHasBook = !/const DESCRIPTIONS = \{\};/.test(src);
 const pageHasBook = !/"desc":\{\}/.test(readFileSync(pageFile, "utf8"));
 
-let browser;
-try {
-  browser = await chromium.launch();
-} catch (e) {
-  const exe = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium"].find(existsSync);
-  browser = await chromium.launch({ executablePath: exe });
-}
+const browser = await launch();
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 
 const text = (page, sel) => page.locator(sel).first().innerText();

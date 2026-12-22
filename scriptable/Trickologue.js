@@ -12,7 +12,7 @@
 // Widget parameter (optional): "lt" or "en" forces the widget language.
 
 const CURRICULUM = {"levels":[{"id":"level1","numeral":"I","theme":{"en":"Foundations","lt":"Pagrindai"},"families":[{"id":"kick","tricks":[{"id":"level1.kick.front","name":"FRONT","aka":"Front kick"},{"id":"level1.kick.back","name":"BACK","aka":"Back kick"},{"id":"level1.kick.side","name":"SIDE","aka":"Side kick"},{"id":"level1.kick.crescent-in-out","name":"CRESCENT (IN/OUT)","aka":"Inside and outside crescent"},{"id":"level1.kick.round","name":"ROUND","aka":"Roundhouse kick"},{"id":"level1.kick.hook","name":"HOOK","aka":"Hook kick"},{"id":"level1.kick.butterfly","name":"BUTTERFLY","aka":"Butterfly kick, B-kick"},{"id":"level1.kick.shant","name":"SHANT"}]},{"id":"setup","tricks":[{"id":"level1.setup.pop","name":"POP"},{"id":"level1.setup.punch","name":"PUNCH"},{"id":"level1.setup.front-sweep","name":"FRONT SWEEP"},{"id":"level1.setup.cartwheel","name":"CARTWHEEL"},{"id":"level1.setup.reverse-pop","name":"REVERSE POP"},{"id":"level1.setup.round-off","name":"ROUND OFF","aka":"Roundoff"},{"id":"level1.setup.back-sweep","name":"BACK SWEEP"},{"id":"level1.setup.carry-through","name":"CARRY-THROUGH","aka":"Carrythrough"}]},{"id":"flip","tricks":[{"id":"level1.flip.roll","name":"ROLL","aka":"Forward and backward roll"},{"id":"level1.flip.dive","name":"DIVE","aka":"Dive roll"},{"id":"level1.flip.handstand","name":"HANDSTAND","aka":"Bananeira in capoeira"},{"id":"level1.flip.front-flack","name":"FRONT FLACK","aka":"Front handspring, flic-flac"},{"id":"level1.flip.bridge","name":"BRIDGE","aka":"Ponte in capoeira"},{"id":"level1.flip.walkover","name":"WALKOVER","aka":"Back and front walkover"},{"id":"level1.flip.macaco","name":"MACACO"},{"id":"level1.flip.back-flack","name":"BACK FLACK","aka":"Back handspring, flic-flac"}]}]},{"id":"level2","numeral":"II","theme":{"en":"Building blocks","lt":"Kertiniai elementai"},"families":[{"id":"kick","tricks":[{"id":"level2.kick.compasso","name":"COMPASSO","aka":"Meia lua de compasso"},{"id":"level2.kick.tornado","name":"TORNADO"},{"id":"level2.kick.palm","name":"PALM","aka":"Palm kick"},{"id":"level2.kick.moon","name":"MOON","aka":"Moon kick"},{"id":"level2.kick.pop-360","name":"POP 360"},{"id":"level2.kick.feilong","name":"FEILONG"},{"id":"level2.kick.au-batido","name":"AU BATIDO","aka":"Aú batido, L-kick"},{"id":"level2.kick.flash","name":"FLASH","aka":"Flash kick"}]},{"id":"setup","tricks":[{"id":"level2.setup.j-step","name":"J-STEP"},{"id":"level2.setup.scoot","name":"SCOOT"},{"id":"level2.setup.vanish","name":"VANISH"},{"id":"level2.setup.transformer","name":"TRANSFORMER","aka":"Machine"},{"id":"level2.setup.pivot","name":"PIVOT"},{"id":"level2.setup.blasterscoot","name":"BLASTERSCOOT","aka":"Blaster scoot"},{"id":"level2.setup.missleg","name":"MISSLEG"},{"id":"level2.setup.spyder","name":"SPYDER","aka":"Snowbubble"}]},{"id":"flip","tricks":[{"id":"level2.flip.side","name":"SIDE","aka":"Side flip"},{"id":"level2.flip.front","name":"FRONT","aka":"Front tuck"},{"id":"level2.flip.back","name":"BACK","aka":"Back tuck, backflip"},{"id":"level2.flip.sailor-moon","name":"SAILOR MOON"},{"id":"level2.flip.raiz","name":"RAIZ"},{"id":"level2.flip.aerial","name":"AERIAL"},{"id":"level2.flip.cheat-gainer","name":"CHEAT GAINER","aka":"Slant gainer, gainer flash"},{"id":"level2.flip.spyder","name":"SPYDER","aka":"Snowbubble"}]}]},{"id":"level3","numeral":"III","theme":{"en":"Advanced moves","lt":"Pažangūs judesiai"},"families":[{"id":"setup","tricks":[{"id":"level3.setup.tdr","name":"TDR","aka":"Touchdown raiz"},{"id":"level3.setup.swing","name":"SWING","aka":"Swing-through"},{"id":"level3.setup.valdez","name":"VALDEZ"},{"id":"level3.setup.masterscoot","name":"MASTERSCOOT"},{"id":"level3.setup.gumbi","name":"GUMBI","aka":"Gumby"},{"id":"level3.setup.wrap","name":"WRAP","aka":"Wrap-through"},{"id":"level3.setup.rapid","name":"RAPID"},{"id":"level3.setup.envergado","name":"ENVERGADO"}]},{"id":"flip","tricks":[{"id":"level3.flip.webster","name":"WEBSTER","aka":"Loser"},{"id":"level3.flip.gainer","name":"GAINER"},{"id":"level3.flip.arabian","name":"ARABIAN"},{"id":"level3.flip.tunnel","name":"TUNNEL","aka":"Tunnel flip"},{"id":"level3.flip.helicoptero","name":"HELICOPTERO","aka":"Helicóptero"},{"id":"level3.flip.reversao","name":"REVERSAO","aka":"Reversão"},{"id":"level3.flip.lonestar","name":"LONESTAR"},{"id":"level3.flip.dleg","name":"DLEG","aka":"Doubleleg, D-leg, armada dupla"}]},{"id":"twist","tricks":[{"id":"level3.twist.a-twist","name":"A-TWIST","aka":"Aerial twist"},{"id":"level3.twist.b-twist","name":"B-TWIST","aka":"Butterfly twist"},{"id":"level3.twist.cork","name":"CORK","aka":"Corkscrew"},{"id":"level3.twist.dleg-twist","name":"DLEG TWIST","aka":"Doubleleg twist"},{"id":"level3.twist.cartfull","name":"CARTFULL","aka":"Cartwheel full"},{"id":"level3.twist.backfull","name":"BACKFULL","aka":"Back full, full twist"},{"id":"level3.twist.side-twist","name":"SIDE TWIST"},{"id":"level3.twist.1990","name":"1990","aka":"Handspin"}]}]},{"id":"level4","numeral":"IV","theme":{"en":"Doubles and pro tricks","lt":"Dvigubi ir profų triukai"},"families":[{"id":"kick","tricks":[{"id":"level4.kick.540","name":"540","aka":"540 kick"},{"id":"level4.kick.backside-720","name":"BACKSIDE 720","aka":"Backside 700"},{"id":"level4.kick.cheat-720-c7","name":"CHEAT 720 (C7)","aka":"Cheat 700"},{"id":"level4.kick.cheat-1080-c10","name":"CHEAT 1080 (C10)"},{"id":"level4.kick.jackknife","name":"JACKKNIFE","aka":"Jacknife"},{"id":"level4.kick.sideswipe","name":"SIDESWIPE"},{"id":"level4.kick.cheat-900-c9","name":"CHEAT 900 (C9)"},{"id":"level4.kick.cheat-1260-c12","name":"CHEAT 1260 (C12)","aka":"Cheat 1220"}]},{"id":"flip","tricks":[{"id":"level4.flip.dub-side","name":"DUB SIDE","aka":"Double side flip"},{"id":"level4.flip.dub-back","name":"DUB BACK","aka":"Double back"},{"id":"level4.flip.dub-front","name":"DUB FRONT","aka":"Double front"},{"id":"level4.flip.dub-gainer","name":"DUB GAINER","aka":"Double gainer"},{"id":"level4.flip.vortex","name":"VORTEX"},{"id":"level4.flip.dub-arabian","name":"DUB ARABIAN","aka":"Double Arabian"},{"id":"level4.flip.fliffus","name":"FLIFFUS","aka":"Fliffus"},{"id":"level4.flip.dub-tunnel","name":"DUB TUNNEL","aka":"Double tunnel flip"}]},{"id":"twist","tricks":[{"id":"level4.twist.dub-a-twist","name":"DUB A-TWIST","aka":"Double aerial twist"},{"id":"level4.twist.dub-b-twist","name":"DUB B-TWIST","aka":"Double butterfly twist"},{"id":"level4.twist.dub-cork","name":"DUB CORK","aka":"Double cork"},{"id":"level4.twist.dub-dleg-twist","name":"DUB DLEG-TWIST","aka":"Double-leg double twist"},{"id":"level4.twist.dub-backfull","name":"DUB BACKFULL","aka":"Double full"},{"id":"level4.twist.half-in","name":"HALF IN","aka":"Half-in half-out"},{"id":"level4.twist.full-in","name":"FULL IN","aka":"Full-in back-out"},{"id":"level4.twist.ramen-king","name":"RAMEN KING"}]}]}],"variations":{"id":"variations","families":[{"id":"shapes","tricks":[{"id":"variations.shapes.lay-stall","name":"LAY / STALL","aka":"Layout"},{"id":"variations.shapes.pike","name":"PIKE"},{"id":"variations.shapes.x","name":"X","aka":"X-out"},{"id":"variations.shapes.rodeo","name":"RODEO"},{"id":"variations.shapes.super-man","name":"SUPER MAN","aka":"Superman"},{"id":"variations.shapes.rocket-boi","name":"ROCKET BOI","aka":"Rocketboi"},{"id":"variations.shapes.iron-man","name":"IRON MAN","aka":"Ironman"},{"id":"variations.shapes.spider-man","name":"SPIDER MAN"},{"id":"variations.shapes.pistol","name":"PISTOL"},{"id":"variations.shapes.donut-boi","name":"DONUT BOI","aka":"Donut boy"},{"id":"variations.shapes.pizza-boi","name":"PIZZA BOI","aka":"Pizzaboy"}]},{"id":"added-kicks","tricks":[{"id":"variations.added-kicks.flash","name":"FLASH"},{"id":"variations.added-kicks.round","name":"ROUND"},{"id":"variations.added-kicks.shuriken","name":"SHURIKEN"},{"id":"variations.added-kicks.knife","name":"KNIFE"},{"id":"variations.added-kicks.feilong","name":"FEILONG"},{"id":"variations.added-kicks.swipe","name":"SWIPE"},{"id":"variations.added-kicks.scissor","name":"SCISSOR"},{"id":"variations.added-kicks.dleg","name":"DLEG","aka":"Doubleleg"},{"id":"variations.added-kicks.terada","name":"TERADA","aka":"Terada grab"},{"id":"variations.added-kicks.crowd-awakener","name":"CROWD AWAKENER"},{"id":"variations.added-kicks.snapu","name":"SNAPU","aka":"Snapuswipe"}]},{"id":"rotation-timing","tricks":[{"id":"variations.rotation-timing.up","name":"UP"},{"id":"variations.rotation-timing.down","name":"DOWN"},{"id":"variations.rotation-timing.late9","name":"LATE9"},{"id":"variations.rotation-timing.gyro","name":"GYRO"},{"id":"variations.rotation-timing.kyro","name":"KYRO"},{"id":"variations.rotation-timing.in-out","name":"IN / OUT"}]},{"id":"landing","tricks":[{"id":"variations.landing.hyper","name":"HYPER"},{"id":"variations.landing.switch","name":"SWITCH"}]}]}};
-const I18N = {"en":{"langName":"English","tagline":"Every trick, in order.","appSubtitle":"Tricking progression tracker","overall":"Overall progress","landed":"Landed","levelsDone":"Levels done","next":"Next","nextTrick":"Next trick","allLanded":"Every trick landed. Now build your combos.","level":"Level {n}","levelShort":"L{n}","variations":"Variations","variationsNote":"The levels are finite. The variations are not.","tips":"Tips","reminder":"Reminder","showReminder":"Show reminder","hideReminder":"Hide reminder","families":{"kick":"Kick","setup":"Setup","flip":"Flip","twist":"Twist","shapes":"Shapes","added-kicks":"Added kicks","rotation-timing":"Rotation and timing","landing":"Landing"},"tapToTick":"Tap a trick once you land it clean five times in a row.","bookTraining":"Book a training","getBook":"Get the book","savedICloud":"Your progress is saved to iCloud Drive.","savedLocal":"Your progress is saved on this device.","reset":"Reset progress","resetTitle":"Reset all progress?","resetBody":"Every ticked trick will be cleared. The tricks you added stay. This cannot be undone.","resetConfirm":"Reset","cancel":"Cancel","language":"Language","safety":"Tricking carries a real risk of injury. Warm up, train on soft ground and learn new flips with a coach or spotter.","addTrick":"Add a trick","addHere":"Add to {name}","editTrick":"Edit trick","kind":"Trick or variation?","kindTrick":"Trick","kindVariation":"Variation","fieldName":"Name","fieldNamePh":"e.g. Touchdown raiz","fieldAka":"Also known as","fieldType":"Type","types":{"kick":"Kick","setup":"Setup","flip":"Flip","twist":"Twist"},"fieldLevel":"Level","newLevel":"New level ({n})","fieldLevelName":"Level name","fieldGroup":"Group","fieldDesc":"Description","fieldCue":"Coach's cue","optional":"optional","save":"Save","edit":"Edit","delete":"Delete","deleteConfirm":"Tap again to delete","details":"Details","yours":"Yours","alsoKnown":"Also known as","coachCue":"Coach's cue","tryIt":"Try it","inBook":"The full description and coach's cue are in the book.","noDetails":"No description yet. Tap Edit to add one.","errName":"Give it a name.","errDuplicate":"That name is already in this list.","errFull":"That is as many as fit: {tricks} tricks and {levels} levels of your own. Delete one first.","loadFailTitle":"Progress not loaded","loadFailBody":"Your progress file could not be read, so nothing was opened or changed. If it is in iCloud, check your connection and run the script again.","close":"Close","resetConfirmTap":"Tap again to reset","customNote":"The tricks you add are saved with it.","reminders":["Be sure to warm up before each training.","It's natural to feel fear, but it's your job to be stronger and to control it. Fear shows the way.","Always keep your eyes on the target and fully EXTEND your toes when kicking.","When doing a flip, bring your legs together as fast as possible. Ideally, knees should HIT the shoulders. The flip only happens when you tilt your head. After the flips you wanted, first SPOT where you land, then release your legs as quickly as possible.","When twisting, maximally TIGHTEN the axis: squeeze the glutes, straighten the body, bring the hands to the body.","Make sure to STRETCH each day.","There are anatomical limits to how you can enter or exit a trick, but the set of variations is limitless.","MOVE safely, actively and with fun!"]},"lt":{"langName":"Lietuvių","tagline":"Kiekvienas triukas – iš eilės.","appSubtitle":"Trikingo pažangos sekimas","overall":"Bendra pažanga","landed":"Įveikta","levelsDone":"Baigti lygiai","next":"Toliau","nextTrick":"Kitas triukas","allLanded":"Visi triukai įveikti. Dabar kurk kombinacijas.","level":"{n} lygis","levelShort":"{n}","variations":"Variacijos","variationsNote":"Lygių skaičius baigtinis. Variacijų – ne.","tips":"Patarimai","reminder":"Priminimas","showReminder":"Rodyti priminimą","hideReminder":"Slėpti priminimą","families":{"kick":"Spyriai","setup":"Įėjimai","flip":"Salto","twist":"Sukiniai","shapes":"Formos","added-kicks":"Papildomi spyriai","rotation-timing":"Sukimasis ir laikas","landing":"Nusileidimas"},"tapToTick":"Pažymėk triuką, kai švariai jį atliksi penkis kartus iš eilės.","bookTraining":"Registruotis į treniruotę","getBook":"Įsigyti knygą","savedICloud":"Pažanga saugoma iCloud Drive.","savedLocal":"Pažanga saugoma šiame įrenginyje.","reset":"Išvalyti pažangą","resetTitle":"Išvalyti visą pažangą?","resetBody":"Visi pažymėti triukai bus išvalyti. Tavo pridėti triukai liks. To atšaukti nebus galima.","resetConfirm":"Išvalyti","cancel":"Atšaukti","language":"Kalba","safety":"Trikingas kelia realią traumų riziką. Apšilk, treniruokis ant minkšto pagrindo, o naujus salto mokykis su treneriu ar draudžiančiuoju.","addTrick":"Pridėti triuką","addHere":"Pridėti į „{name}“","editTrick":"Redaguoti triuką","kind":"Triukas ar variacija?","kindTrick":"Triukas","kindVariation":"Variacija","fieldName":"Pavadinimas","fieldNamePh":"pvz., Touchdown raiz","fieldAka":"Kiti pavadinimai","fieldType":"Tipas","types":{"kick":"Spyris","setup":"Įėjimas","flip":"Salto","twist":"Sukinys"},"fieldLevel":"Lygis","newLevel":"Naujas lygis ({n})","fieldLevelName":"Lygio pavadinimas","fieldGroup":"Grupė","fieldDesc":"Aprašymas","fieldCue":"Trenerio patarimas","optional":"nebūtina","save":"Išsaugoti","edit":"Redaguoti","delete":"Ištrinti","deleteConfirm":"Paliesk dar kartą, kad ištrintum","details":"Plačiau","yours":"Tavo","alsoKnown":"Dar vadinama","coachCue":"Trenerio patarimas","tryIt":"Išbandyk","inBook":"Visas aprašymas ir trenerio patarimas – knygoje.","noDetails":"Aprašymo dar nėra. Paliesk „Redaguoti“ ir pridėk.","errName":"Įrašyk pavadinimą.","errDuplicate":"Toks pavadinimas šiame sąraše jau yra.","errFull":"Daugiau netelpa: daugiausia {tricks} tavo triukų ir {levels} tavo lygių. Pirma ką nors ištrink.","loadFailTitle":"Progresas neįkeltas","loadFailBody":"Nepavyko perskaityti tavo progreso failo, todėl niekas neatidaryta ir nepakeista. Jei jis „iCloud“, patikrink ryšį ir paleisk scenarijų dar kartą.","close":"Uždaryti","resetConfirmTap":"Paliesk dar kartą, kad išvalytum","customNote":"Tavo pridėti triukai saugomi kartu.","reminders":["Prieš kiekvieną treniruotę būtinai apšilk.","Jausti baimę natūralu, bet tavo darbas – būti stipresniam ir ją valdyti. Baimė rodo kelią.","Spiriant visada žiūrėk į taikinį ir iki galo IŠTEMPK pėdą.","Darant salto, kuo greičiau prisitrauk kojas. Idealiu atveju keliai turi PALIESTI pečius. Salto įvyks tik tada, kai palenksi galvą. Atlikus norimą salto skaičių, pirmiausia PAŽIŪRĖK, kur nusileisi, tada kuo greičiau ištiesk kojas.","Sukantis maksimaliai ĮTEMPK ašį: suspausk sėdmenis, ištiesk kūną, prispausk rankas prie kūno.","Kasdien būtinai TEMPKIS.","Įėjimą į triuką ir išėjimą iš jo riboja anatomija, bet variacijų aibė – beribė.","JUDĖK saugiai, aktyviai ir smagiai!"]}};
+const I18N = {"en":{"langName":"English","tagline":"Every trick, in order.","appSubtitle":"Tricking progression tracker","overall":"Overall progress","landed":"Landed","levelsDone":"Levels done","next":"Next","nextTrick":"Next trick","allLanded":"Every trick landed. Now build your combos.","level":"Level {n}","levelShort":"L{n}","variations":"Variations","variationsNote":"The levels are finite. The variations are not.","tips":"Tips","reminder":"Reminder","showReminder":"Show reminder","hideReminder":"Hide reminder","families":{"kick":"Kick","setup":"Setup","flip":"Flip","twist":"Twist","shapes":"Shapes","added-kicks":"Added kicks","rotation-timing":"Rotation and timing","landing":"Landing"},"tapToTick":"Tap a trick once you land it clean five times in a row.","bookTraining":"Book a training","getBook":"Get the book","savedICloud":"Your progress is saved to iCloud Drive.","savedLocal":"Your progress is saved on this device.","reset":"Reset progress","resetTitle":"Reset all progress?","resetBody":"Every ticked trick will be cleared. The tricks you added stay. This cannot be undone.","resetConfirm":"Reset","cancel":"Cancel","language":"Language","safety":"Tricking carries a real risk of injury. Warm up, train on soft ground and learn new flips with a coach or spotter.","addTrick":"Add a trick","addHere":"Add to {name}","editTrick":"Edit trick","kind":"Trick or variation?","kindTrick":"Trick","kindVariation":"Variation","fieldName":"Name","fieldNamePh":"e.g. Touchdown raiz","fieldAka":"Also known as","fieldType":"Type","types":{"kick":"Kick","setup":"Setup","flip":"Flip","twist":"Twist"},"fieldLevel":"Level","newLevel":"New level ({n})","fieldLevelName":"Level name","fieldGroup":"Group","fieldDesc":"Description","fieldCue":"Coach's cue","optional":"optional","save":"Save","edit":"Edit","delete":"Delete","deleteConfirm":"Tap again to delete","details":"Details","yours":"Yours","alsoKnown":"Also known as","coachCue":"Coach's cue","tryIt":"Try it","inBook":"The full description and coach's cue are in the book.","noDetails":"No description yet. Tap Edit to add one.","errName":"Give it a name.","errDuplicate":"That name is already in this list.","errFull":"That is as many as fit: {tricks} tricks and {levels} levels of your own. Delete one first.","loadFailTitle":"Progress not loaded","loadFailBody":"Your progress file could not be read, so nothing was opened or changed. If it is in iCloud, check your connection and run the script again.","close":"Close","resetConfirmTap":"Tap again to reset","customNote":"The tricks you add are saved with it.","onDevice":"On this device","backupNote":"Your progress lives only on this device. Save a backup file to keep it safe or to move it to another phone.","backupSave":"Save backup","backupRestore":"Restore backup","imported":"Restored. Ticks added: {ticks}. Own tricks added: {tricks}.","importNothing":"Nothing new in that file. You already have everything in it.","importBad":"That file is not a Trickologue backup. Nothing was changed.","install":"Install the app","installIos":"To install on iPhone: tap Share, then Add to Home Screen. Open it there once while online. The installed app keeps its own progress; a backup file moves it over.","offlineReady":"Ready to use offline.","reminders":["Be sure to warm up before each training.","It's natural to feel fear, but it's your job to be stronger and to control it. Fear shows the way.","Always keep your eyes on the target and fully EXTEND your toes when kicking.","When doing a flip, bring your legs together as fast as possible. Ideally, knees should HIT the shoulders. The flip only happens when you tilt your head. After the flips you wanted, first SPOT where you land, then release your legs as quickly as possible.","When twisting, maximally TIGHTEN the axis: squeeze the glutes, straighten the body, bring the hands to the body.","Make sure to STRETCH each day.","There are anatomical limits to how you can enter or exit a trick, but the set of variations is limitless.","MOVE safely, actively and with fun!"]},"lt":{"langName":"Lietuvių","tagline":"Kiekvienas triukas – iš eilės.","appSubtitle":"Trikingo pažangos sekimas","overall":"Bendra pažanga","landed":"Įveikta","levelsDone":"Baigti lygiai","next":"Toliau","nextTrick":"Kitas triukas","allLanded":"Visi triukai įveikti. Dabar kurk kombinacijas.","level":"{n} lygis","levelShort":"{n}","variations":"Variacijos","variationsNote":"Lygių skaičius baigtinis. Variacijų – ne.","tips":"Patarimai","reminder":"Priminimas","showReminder":"Rodyti priminimą","hideReminder":"Slėpti priminimą","families":{"kick":"Spyriai","setup":"Įėjimai","flip":"Salto","twist":"Sukiniai","shapes":"Formos","added-kicks":"Papildomi spyriai","rotation-timing":"Sukimasis ir laikas","landing":"Nusileidimas"},"tapToTick":"Pažymėk triuką, kai švariai jį atliksi penkis kartus iš eilės.","bookTraining":"Registruotis į treniruotę","getBook":"Įsigyti knygą","savedICloud":"Pažanga saugoma iCloud Drive.","savedLocal":"Pažanga saugoma šiame įrenginyje.","reset":"Išvalyti pažangą","resetTitle":"Išvalyti visą pažangą?","resetBody":"Visi pažymėti triukai bus išvalyti. Tavo pridėti triukai liks. To atšaukti nebus galima.","resetConfirm":"Išvalyti","cancel":"Atšaukti","language":"Kalba","safety":"Trikingas kelia realią traumų riziką. Apšilk, treniruokis ant minkšto pagrindo, o naujus salto mokykis su treneriu ar draudžiančiuoju.","addTrick":"Pridėti triuką","addHere":"Pridėti į „{name}“","editTrick":"Redaguoti triuką","kind":"Triukas ar variacija?","kindTrick":"Triukas","kindVariation":"Variacija","fieldName":"Pavadinimas","fieldNamePh":"pvz., Touchdown raiz","fieldAka":"Kiti pavadinimai","fieldType":"Tipas","types":{"kick":"Spyris","setup":"Įėjimas","flip":"Salto","twist":"Sukinys"},"fieldLevel":"Lygis","newLevel":"Naujas lygis ({n})","fieldLevelName":"Lygio pavadinimas","fieldGroup":"Grupė","fieldDesc":"Aprašymas","fieldCue":"Trenerio patarimas","optional":"nebūtina","save":"Išsaugoti","edit":"Redaguoti","delete":"Ištrinti","deleteConfirm":"Paliesk dar kartą, kad ištrintum","details":"Plačiau","yours":"Tavo","alsoKnown":"Dar vadinama","coachCue":"Trenerio patarimas","tryIt":"Išbandyk","inBook":"Visas aprašymas ir trenerio patarimas – knygoje.","noDetails":"Aprašymo dar nėra. Paliesk „Redaguoti“ ir pridėk.","errName":"Įrašyk pavadinimą.","errDuplicate":"Toks pavadinimas šiame sąraše jau yra.","errFull":"Daugiau netelpa: daugiausia {tricks} tavo triukų ir {levels} tavo lygių. Pirma ką nors ištrink.","loadFailTitle":"Progresas neįkeltas","loadFailBody":"Nepavyko perskaityti tavo progreso failo, todėl niekas neatidaryta ir nepakeista. Jei jis „iCloud“, patikrink ryšį ir paleisk scenarijų dar kartą.","close":"Uždaryti","resetConfirmTap":"Paliesk dar kartą, kad išvalytum","customNote":"Tavo pridėti triukai saugomi kartu.","onDevice":"Šiame įrenginyje","backupNote":"Tavo pažanga saugoma tik šiame įrenginyje. Išsaugok atsarginę kopiją, kad jos neprarastum arba perkeltum į kitą telefoną.","backupSave":"Išsaugoti kopiją","backupRestore":"Atkurti kopiją","imported":"Atkurta. Pridėta varnelių: {ticks}. Pridėta tavo triukų: {tricks}.","importNothing":"Šiame faile nieko naujo. Viską iš jo jau turi.","importBad":"Šis failas nėra Trickologue kopija. Niekas nepakeista.","install":"Įdiegti programėlę","installIos":"Kaip įdiegti „iPhone“ telefone: paliesk „Share“ (bendrinti), tada „Add to Home Screen“ (pridėti prie pradžios ekrano). Pirmą kartą ją atidaryk prisijungęs prie interneto. Įdiegta programėlė pažangą saugo atskirai; ją perkelsi atsargine kopija.","offlineReady":"Paruošta naudoti be interneto.","reminders":["Prieš kiekvieną treniruotę būtinai apšilk.","Jausti baimę natūralu, bet tavo darbas – būti stipresniam ir ją valdyti. Baimė rodo kelią.","Spiriant visada žiūrėk į taikinį ir iki galo IŠTEMPK pėdą.","Darant salto, kuo greičiau prisitrauk kojas. Idealiu atveju keliai turi PALIESTI pečius. Salto įvyks tik tada, kai palenksi galvą. Atlikus norimą salto skaičių, pirmiausia PAŽIŪRĖK, kur nusileisi, tada kuo greičiau ištiesk kojas.","Sukantis maksimaliai ĮTEMPK ašį: suspausk sėdmenis, ištiesk kūną, prispausk rankas prie kūno.","Kasdien būtinai TEMPKIS.","Įėjimą į triuką ir išėjimą iš jo riboja anatomija, bet variacijų aibė – beribė.","JUDĖK saugiai, aktyviai ir smagiai!"]}};
 // Descriptions and coach's cues from the book. Empty in the public build.
 const DESCRIPTIONS = {};
 const BUILD = "2026-12-22";
@@ -454,6 +454,11 @@ section.lvl{padding:var(--s12) 0 var(--s4);scroll-margin-top:60px}
 .cue summary .label{color:var(--ink-muted)}
 .cue p{margin:0 0 var(--s3);font:italic 600 17px/26px var(--sans);letter-spacing:.02em}
 .cue strong{color:var(--gold-text);font-style:italic}
+.device{display:grid;gap:var(--s3);padding:var(--s4);background:var(--mat-raised);border:1px solid var(--line);border-radius:var(--r-md)}
+.device .actions{margin:0}
+.device .actions .btn{padding:0 var(--s2);font-size:14px;letter-spacing:.06em}
+.device .note{max-width:none;color:var(--gold-text)}
+.device .small:empty{display:none}
 footer{display:grid;gap:var(--s3);padding:var(--s6) 0 var(--s12)}
 .btn{display:flex;align-items:center;justify-content:center;height:44px;padding:0 var(--s6);border:1px solid var(--line);border-radius:var(--r-md);background:transparent;color:var(--ink);font:700 15px/1 var(--condensed);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.gold{width:100%;border-color:var(--gold-text);color:var(--gold-text)}
@@ -486,6 +491,7 @@ footer{display:grid;gap:var(--s3);padding:var(--s6) 0 var(--s12)}
 //   D.scheme set   -> Scriptable: state goes to the script through trickologue:// requests.
 //   window.TQAndroid -> Android: state goes to the app's own file through the JS bridge.
 //   otherwise      -> browser: state goes to localStorage.
+//   D.web set      -> the installable web app: also offline support, backup and install help.
 function pageMain(D, core) {
   const standalone = !D.scheme;
   const KEY = "trickologue:v2";
@@ -513,9 +519,12 @@ function pageMain(D, core) {
   const saved = loadSaved();
   let custom = core.cleanCustom(saved.custom);
   let cur = core.merge(custom);
-  const savedLanded = Array.isArray(saved.landed) ? saved.landed : Object.keys(saved.landed || {});
-  const known = new Set(core.ids(cur));
-  const landed = new Set(savedLanded.filter((id) => known.has(id)));
+  // Ticks as a list (page, backup file) or as an object (Scriptable's progress.json).
+  const landedIn = (s) => {
+    const known = new Set(core.ids(cur));
+    return (Array.isArray(s.landed) ? s.landed : Object.keys(s.landed || {})).filter((id) => known.has(id));
+  };
+  const landed = new Set(landedIn(saved));
   let lang = saved.lang && D.i18n[saved.lang] && saved.lang[0] !== "_"
     ? saved.lang
     : ((navigator.language || "").toLowerCase().indexOf("lt") === 0 && D.i18n.lt ? "lt" : "en");
@@ -524,6 +533,9 @@ function pageMain(D, core) {
   let form = null;        // the add / edit sheet, when open
   let armedDelete = null; // trick id waiting for the second tap
   let armedReset = false;
+  let notice = null;      // what the last backup or restore did, as a function of the strings
+  let installEvent = null; // Chrome's offer to install, kept for our own button
+  let offlineReady = false;
 
   const t = () => D.i18n[lang];
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -583,6 +595,116 @@ function pageMain(D, core) {
   window.tqApplyReset = () => { landed.clear(); armedReset = false; render(); };
   // Android's back button: close the sheet if it is open; false lets the app close.
   window.tqBack = () => { if (!form) return false; closeForm(); return true; };
+
+  // ---------- Web app: backup, install, offline ----------
+
+  const isInstalled = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function say(fn) {
+    notice = fn;
+    rerender();
+  }
+
+  function download(file) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+
+  function exportFile() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const name = "trickologue-progress-" + now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + ".json";
+    const file = new File([snapshot()], name, { type: "application/json" });
+    // Installed iPhone apps cannot download reliably, so they get the share sheet ("Save to Files").
+    if (isIos && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch((e) => { if (e.name !== "AbortError") download(file); });
+    } else {
+      download(file);
+    }
+  }
+
+  // Restoring only ever adds. Ticks and tricks already on this device stay as they are,
+  // so picking an old or wrong backup cannot lose anything.
+  function importText(raw) {
+    let data = null;
+    try { data = JSON.parse(raw); } catch (e) {}
+    if (!data || typeof data !== "object" || !data.landed || typeof data.landed !== "object") return say((T) => T.importBad);
+    const theirs = core.cleanCustom(data.custom);
+    const ticksBefore = landed.size;
+    const tricksBefore = custom.tricks.length;
+    const extra = (mine, list) => mine.concat(list.filter((x) => !mine.some((m) => m.id === x.id)));
+    custom = core.cleanCustom({ levels: extra(custom.levels, theirs.levels), tricks: extra(custom.tricks, theirs.tricks) });
+    cur = core.merge(custom);
+    landedIn(data).forEach((id) => landed.add(id));
+    const ticks = landed.size - ticksBefore;
+    const tricks = custom.tricks.length - tricksBefore;
+    say((T) => (ticks || tricks ? fmt(T.imported, { ticks, tricks }) : T.importNothing));
+    persist();
+  }
+
+  // Lives outside #app, so drawing the page again never drops a file being picked.
+  function pickFile() {
+    let input = document.getElementById("backup-file");
+    if (!input) {
+      input = document.createElement("input");
+      input.type = "file";
+      input.id = "backup-file";
+      input.accept = ".json,application/json";
+      input.hidden = true;
+      input.addEventListener("change", () => {
+        const file = input.files[0];
+        if (!file) return;
+        if (file.size > 2e6) say((T) => T.importBad);
+        else file.text().then(importText, () => say((T) => T.importBad));
+        input.value = "";
+      });
+      document.body.appendChild(input);
+    }
+    input.click();
+  }
+
+  function webBlock(T) {
+    let h = '<section class="device"><h2 class="list-title">' + esc(T.onDevice) + "</h2>" +
+      '<p class="small">' + esc(T.backupNote) + "</p>" +
+      '<div class="actions"><button class="btn" data-export="1">' + esc(T.backupSave) + '</button><button class="btn" data-import="1">' + esc(T.backupRestore) + "</button></div>";
+    if (notice) h += '<p class="note" role="status" id="notice">' + esc(notice(T)) + "</p>";
+    if (!isInstalled()) {
+      if (installEvent) h += '<button class="btn gold" data-install="1">' + esc(T.install) + "</button>";
+      else if (isIos) h += '<p class="small">' + esc(T.installIos) + "</p>";
+    }
+    return h + '<p class="small" id="offline">' + esc(offlineReady ? T.offlineReady : "") + "</p></section>";
+  }
+
+  function startWeb() {
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; rerender(); });
+    window.addEventListener("appinstalled", () => { installEvent = null; rerender(); });
+    // The same page open twice (a tab and the installed app): follow the other one's changes.
+    window.addEventListener("storage", (e) => {
+      if (e.key !== KEY || !e.newValue) return;
+      const s = loadSaved();
+      custom = core.cleanCustom(s.custom);
+      cur = core.merge(custom);
+      landed.clear();
+      landedIn(s).forEach((id) => landed.add(id));
+      rerender();
+    });
+    // An installed app may ask the browser never to clear its storage.
+    if (isInstalled() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.ready.then(() => {
+        offlineReady = true;
+        const el = document.getElementById("offline");
+        if (el) el.textContent = t().offlineReady;
+      });
+    }
+  }
 
   // ---------- Page ----------
 
@@ -692,7 +814,7 @@ function pageMain(D, core) {
     h += '<details class="cue" id="reminder"><summary><span>' + esc(T.reminder) + '</span><span class="label">' + esc(T.tips) + "</span></summary>" +
       T.reminders.map((r) => "<p>" + cue(r) + "</p>").join("") + "</details>";
 
-    h += "<footer>" +
+    h += "<footer>" + (D.web ? webBlock(T) : "") +
       '<a class="btn" href="' + esc(D.links.training) + '"' + ext + ">" + esc(T.bookTraining) + "</a>" +
       '<a class="btn" href="' + esc(D.links.book) + '"' + ext + ">" + esc(T.getBook) + "</a>" +
       '<p class="small">' + esc(T.safety) + "</p>" +
@@ -843,7 +965,7 @@ function pageMain(D, core) {
   // ---------- Events ----------
 
   document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-id],[data-more],[data-lang],[data-goto],[data-goto-level],[data-reset],[data-add],[data-edit],[data-del],[data-set-field],[data-cancel]");
+    const el = e.target.closest("[data-id],[data-more],[data-lang],[data-goto],[data-goto-level],[data-reset],[data-add],[data-edit],[data-del],[data-set-field],[data-cancel],[data-export],[data-import],[data-install]");
     const hadArmed = armedDelete !== null || armedReset;
     if (!el) {
       if (e.target.id === "sheet") closeForm();
@@ -897,6 +1019,11 @@ function pageMain(D, core) {
     } else if (d.del) {
       if (armedDelete === d.del) removeTrick(d.del);
       else { armedDelete = d.del; rerender(); }
+    } else if (d.export || d.import || d.install) {
+      if (hadArmed) rerender();
+      if (d.export) exportFile();
+      else if (d.import) pickFile();
+      else if (installEvent) { installEvent.prompt(); installEvent = null; rerender(); }
     } else if (d.reset) {
       if (!standalone) {
         send(D.scheme + "reset"); // the script asks with a native alert
@@ -924,6 +1051,7 @@ function pageMain(D, core) {
     if (e.key === "Escape" && form) closeForm();
   });
   window.addEventListener("pagehide", flush);
+  if (D.web) startWeb();
   render();
 }
 

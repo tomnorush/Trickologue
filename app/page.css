@@ -72,6 +72,11 @@ section.lvl{padding:var(--s12) 0 var(--s4);scroll-margin-top:60px}
 .cue summary .label{color:var(--ink-muted)}
 .cue p{margin:0 0 var(--s3);font:italic 600 17px/26px var(--sans);letter-spacing:.02em}
 .cue strong{color:var(--gold-text);font-style:italic}
+.device{display:grid;gap:var(--s3);padding:var(--s4);background:var(--mat-raised);border:1px solid var(--line);border-radius:var(--r-md)}
+.device .actions{margin:0}
+.device .actions .btn{padding:0 var(--s2);font-size:14px;letter-spacing:.06em}
+.device .note{max-width:none;color:var(--gold-text)}
+.device .small:empty{display:none}
 footer{display:grid;gap:var(--s3);padding:var(--s6) 0 var(--s12)}
 .btn{display:flex;align-items:center;justify-content:center;height:44px;padding:0 var(--s6);border:1px solid var(--line);border-radius:var(--r-md);background:transparent;color:var(--ink);font:700 15px/1 var(--condensed);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.gold{width:100%;border-color:var(--gold-text);color:var(--gold-text)}

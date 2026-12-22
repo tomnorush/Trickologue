@@ -3,6 +3,7 @@
 //   D.scheme set   -> Scriptable: state goes to the script through trickologue:// requests.
 //   window.TQAndroid -> Android: state goes to the app's own file through the JS bridge.
 //   otherwise      -> browser: state goes to localStorage.
+//   D.web set      -> the installable web app: also offline support, backup and install help.
 function pageMain(D, core) {
   const standalone = !D.scheme;
   const KEY = "trickologue:v2";
@@ -30,9 +31,12 @@ function pageMain(D, core) {
   const saved = loadSaved();
   let custom = core.cleanCustom(saved.custom);
   let cur = core.merge(custom);
-  const savedLanded = Array.isArray(saved.landed) ? saved.landed : Object.keys(saved.landed || {});
-  const known = new Set(core.ids(cur));
-  const landed = new Set(savedLanded.filter((id) => known.has(id)));
+  // Ticks as a list (page, backup file) or as an object (Scriptable's progress.json).
+  const landedIn = (s) => {
+    const known = new Set(core.ids(cur));
+    return (Array.isArray(s.landed) ? s.landed : Object.keys(s.landed || {})).filter((id) => known.has(id));
+  };
+  const landed = new Set(landedIn(saved));
   let lang = saved.lang && D.i18n[saved.lang] && saved.lang[0] !== "_"
     ? saved.lang
     : ((navigator.language || "").toLowerCase().indexOf("lt") === 0 && D.i18n.lt ? "lt" : "en");
@@ -41,6 +45,9 @@ function pageMain(D, core) {
   let form = null;        // the add / edit sheet, when open
   let armedDelete = null; // trick id waiting for the second tap
   let armedReset = false;
+  let notice = null;      // what the last backup or restore did, as a function of the strings
+  let installEvent = null; // Chrome's offer to install, kept for our own button
+  let offlineReady = false;
 
   const t = () => D.i18n[lang];
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -100,6 +107,116 @@ function pageMain(D, core) {
   window.tqApplyReset = () => { landed.clear(); armedReset = false; render(); };
   // Android's back button: close the sheet if it is open; false lets the app close.
   window.tqBack = () => { if (!form) return false; closeForm(); return true; };
+
+  // ---------- Web app: backup, install, offline ----------
+
+  const isInstalled = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function say(fn) {
+    notice = fn;
+    rerender();
+  }
+
+  function download(file) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+
+  function exportFile() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const name = "trickologue-progress-" + now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + ".json";
+    const file = new File([snapshot()], name, { type: "application/json" });
+    // Installed iPhone apps cannot download reliably, so they get the share sheet ("Save to Files").
+    if (isIos && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch((e) => { if (e.name !== "AbortError") download(file); });
+    } else {
+      download(file);
+    }
+  }
+
+  // Restoring only ever adds. Ticks and tricks already on this device stay as they are,
+  // so picking an old or wrong backup cannot lose anything.
+  function importText(raw) {
+    let data = null;
+    try { data = JSON.parse(raw); } catch (e) {}
+    if (!data || typeof data !== "object" || !data.landed || typeof data.landed !== "object") return say((T) => T.importBad);
+    const theirs = core.cleanCustom(data.custom);
+    const ticksBefore = landed.size;
+    const tricksBefore = custom.tricks.length;
+    const extra = (mine, list) => mine.concat(list.filter((x) => !mine.some((m) => m.id === x.id)));
+    custom = core.cleanCustom({ levels: extra(custom.levels, theirs.levels), tricks: extra(custom.tricks, theirs.tricks) });
+    cur = core.merge(custom);
+    landedIn(data).forEach((id) => landed.add(id));
+    const ticks = landed.size - ticksBefore;
+    const tricks = custom.tricks.length - tricksBefore;
+    say((T) => (ticks || tricks ? fmt(T.imported, { ticks, tricks }) : T.importNothing));
+    persist();
+  }
+
+  // Lives outside #app, so drawing the page again never drops a file being picked.
+  function pickFile() {
+    let input = document.getElementById("backup-file");
+    if (!input) {
+      input = document.createElement("input");
+      input.type = "file";
+      input.id = "backup-file";
+      input.accept = ".json,application/json";
+      input.hidden = true;
+      input.addEventListener("change", () => {
+        const file = input.files[0];
+        if (!file) return;
+        if (file.size > 2e6) say((T) => T.importBad);
+        else file.text().then(importText, () => say((T) => T.importBad));
+        input.value = "";
+      });
+      document.body.appendChild(input);
+    }
+    input.click();
+  }
+
+  function webBlock(T) {
+    let h = '<section class="device"><h2 class="list-title">' + esc(T.onDevice) + "</h2>" +
+      '<p class="small">' + esc(T.backupNote) + "</p>" +
+      '<div class="actions"><button class="btn" data-export="1">' + esc(T.backupSave) + '</button><button class="btn" data-import="1">' + esc(T.backupRestore) + "</button></div>";
+    if (notice) h += '<p class="note" role="status" id="notice">' + esc(notice(T)) + "</p>";
+    if (!isInstalled()) {
+      if (installEvent) h += '<button class="btn gold" data-install="1">' + esc(T.install) + "</button>";
+      else if (isIos) h += '<p class="small">' + esc(T.installIos) + "</p>";
+    }
+    return h + '<p class="small" id="offline">' + esc(offlineReady ? T.offlineReady : "") + "</p></section>";
+  }
+
+  function startWeb() {
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; rerender(); });
+    window.addEventListener("appinstalled", () => { installEvent = null; rerender(); });
+    // The same page open twice (a tab and the installed app): follow the other one's changes.
+    window.addEventListener("storage", (e) => {
+      if (e.key !== KEY || !e.newValue) return;
+      const s = loadSaved();
+      custom = core.cleanCustom(s.custom);
+      cur = core.merge(custom);
+      landed.clear();
+      landedIn(s).forEach((id) => landed.add(id));
+      rerender();
+    });
+    // An installed app may ask the browser never to clear its storage.
+    if (isInstalled() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.ready.then(() => {
+        offlineReady = true;
+        const el = document.getElementById("offline");
+        if (el) el.textContent = t().offlineReady;
+      });
+    }
+  }
 
   // ---------- Page ----------
 
@@ -209,7 +326,7 @@ function pageMain(D, core) {
     h += '<details class="cue" id="reminder"><summary><span>' + esc(T.reminder) + '</span><span class="label">' + esc(T.tips) + "</span></summary>" +
       T.reminders.map((r) => "<p>" + cue(r) + "</p>").join("") + "</details>";
 
-    h += "<footer>" +
+    h += "<footer>" + (D.web ? webBlock(T) : "") +
       '<a class="btn" href="' + esc(D.links.training) + '"' + ext + ">" + esc(T.bookTraining) + "</a>" +
       '<a class="btn" href="' + esc(D.links.book) + '"' + ext + ">" + esc(T.getBook) + "</a>" +
       '<p class="small">' + esc(T.safety) + "</p>" +
@@ -360,7 +477,7 @@ function pageMain(D, core) {
   // ---------- Events ----------
 
   document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-id],[data-more],[data-lang],[data-goto],[data-goto-level],[data-reset],[data-add],[data-edit],[data-del],[data-set-field],[data-cancel]");
+    const el = e.target.closest("[data-id],[data-more],[data-lang],[data-goto],[data-goto-level],[data-reset],[data-add],[data-edit],[data-del],[data-set-field],[data-cancel],[data-export],[data-import],[data-install]");
     const hadArmed = armedDelete !== null || armedReset;
     if (!el) {
       if (e.target.id === "sheet") closeForm();
@@ -414,6 +531,11 @@ function pageMain(D, core) {
     } else if (d.del) {
       if (armedDelete === d.del) removeTrick(d.del);
       else { armedDelete = d.del; rerender(); }
+    } else if (d.export || d.import || d.install) {
+      if (hadArmed) rerender();
+      if (d.export) exportFile();
+      else if (d.import) pickFile();
+      else if (installEvent) { installEvent.prompt(); installEvent = null; rerender(); }
     } else if (d.reset) {
       if (!standalone) {
         send(D.scheme + "reset"); // the script asks with a native alert
@@ -441,5 +563,6 @@ function pageMain(D, core) {
     if (e.key === "Escape" && form) closeForm();
   });
   window.addEventListener("pagehide", flush);
+  if (D.web) startWeb();
   render();
 }
