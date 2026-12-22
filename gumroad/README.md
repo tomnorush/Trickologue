@@ -1,5 +1,7 @@
 # Gumroad landing page: Trickologue Book + App (unkcjb)
 
+The Color Dino page has its own folder and notes: [`color-dino/`](color-dino/README.md).
+
 `landing.html` is the custom product page for the €49 bundle, built from the Trickologue website design. It is one self-contained file: the brand fonts (Cinzel, Barlow, Barlow Condensed, subset to the page's English and Lithuanian characters) and the three images are inlined, so nothing loads from outside Gumroad. It follows the viewer's light or dark setting.
 
 `landing.src.html` is the same page before inlining, easier to read and edit. `{{FONTS}}` and `{{IMG_…}}` mark where the fonts and images go. Never edit `landing.html` by hand.
@@ -22,7 +24,7 @@
 
 ```sh
 python3 tools/subset-fonts.py     # only when new characters appear in the copy (needs: pip install fonttools brotli)
-node tools/build-landing.mjs      # writes gumroad/landing.html; warns if a character is missing from the font subset
+node tools/build-landing.mjs trickologue   # writes gumroad/landing.html (no name builds Color Dino too); warns if a character is missing from the font subset
 ```
 
 ## Publish

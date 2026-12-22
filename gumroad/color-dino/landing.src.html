@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Color Dino: Printable Dinosaur Coloring Book (30 Species)</title>
+<meta name="description" content="30 printable dinosaur coloring pages for kids 6 and up. The scenery is painted; one big dinosaur on each page is left white to color.">
+<style>
+/* Color Dino Gumroad page. Colors come from the artwork: sky, lagoon, fern, sandy path. The one loud color is the crayon red of the buy button.
+   Light by default; dark follows the viewer's setting. The artwork always sits on white paper, as it prints. */
+{{FONTS}}
+:root {
+  --sky:#dcebf7; --page:#ffffff; --tint:#eef5e6; --ink:#14312f; --muted:#456059; --line:#c3d5d8; --fern:#2c6a3d;
+  --sand:#f1d9b4; --on-sand:#3d2a10; --buy:#c4371c; --buy-hover:#a62c14; --on-buy:#ffffff; --focus:#14312f;
+  --paper:#ffffff; --paper-ink:#14312f; --shadow:0 18px 40px rgba(20,60,80,.22);
+  --display:Grandstander, "Chalkboard SE", "Comic Sans MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky:#12303a; --page:#0d2229; --tint:#14302c; --ink:#edf5f1; --muted:#a9c1bd; --line:#2f5058; --fern:#8fcf8e;
+    --sand:#e7c691; --buy:#ff8f66; --buy-hover:#ffa685; --on-buy:#2a0d03; --focus:#ffd48a;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { background:var(--page); scroll-padding-top:80px; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+body { margin:0; background:var(--page); color:var(--ink); font:400 18px/1.6 var(--body); overflow-x:hidden; }
+h1, h2, h3, p, ul, figure { margin:0; }
+ul { padding:0; list-style:none; }
+img { display:block; max-width:100%; height:auto; }
+h1, h2, h3 { font-family:var(--display); font-weight:700; text-wrap:balance; }
+h1 { font-size:clamp(38px, 5.4vw, 66px); line-height:1.04; letter-spacing:-.01em; }
+h2 { font-size:clamp(29px, 3.6vw, 42px); line-height:1.12; }
+h3 { font-size:23px; line-height:1.25; }
+a { color:inherit; text-underline-offset:.18em; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
+.cd-skip { position:absolute; left:-999px; top:8px; z-index:10; padding:10px 16px; background:var(--ink); color:var(--page); border-radius:8px; }
+.cd-skip:focus { left:8px; }
+.cd-wrap { width:100%; max-width:1160px; margin:0 auto; padding-inline:20px; }
+.cd-sec { padding-block:72px; }
+.cd-head { display:grid; gap:12px; max-width:44ch; margin-bottom:32px; }
+.cd-muted { color:var(--muted); }
+
+/* Buttons */
+.cd-buy { display:inline-flex; align-items:center; justify-content:center; gap:.3em; min-height:56px; padding:8px 28px; border:0; border-radius:14px; background:var(--buy); color:var(--on-buy); font:700 20px/1.2 var(--body); text-decoration:none; text-align:center; cursor:pointer; }
+.cd-buy:hover { background:var(--buy-hover); }
+.cd-buy:active { transform:translateY(1px); }
+.cd-link { display:inline-flex; align-items:center; min-height:44px; font-weight:700; }
+
+/* Nav */
+.cd-nav { position:sticky; top:0; z-index:5; background:var(--sky); }
+.cd-nav .cd-wrap { display:flex; align-items:center; gap:28px; min-height:68px; }
+.cd-logo { display:inline-flex; align-items:center; min-height:44px; font:700 25px/1 var(--display); text-decoration:none; white-space:nowrap; }
+.cd-nav nav { margin-left:auto; }
+.cd-nav ul { display:flex; gap:24px; }
+.cd-nav li a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+.cd-nav li a:hover { text-decoration:underline; }
+.cd-nav .cd-buy { min-height:44px; padding:4px 18px; border-radius:11px; font-size:16px; white-space:nowrap; }
+
+/* Hero: words on the left, a real page from the book on the right */
+.cd-hero { background:var(--sky); padding-block:36px 72px; }
+.cd-hero .cd-wrap { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 440px); gap:64px; align-items:center; }
+.cd-copy { display:grid; gap:22px; justify-items:start; }
+.cd-lead { font-size:20px; max-width:36ch; }
+.cd-offer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
+.cd-facts { display:flex; flex-wrap:wrap; gap:4px 22px; color:var(--muted); font-size:16px; }
+/* The December code. Hidden here and shown by the script only until the code ends, so without the script it never shows. */
+.cd-promo { display:none; padding:12px 18px; border-radius:12px; background:var(--sand); color:var(--on-sand); font-size:17px; line-height:1.45; }
+.cd-promo.is-live { display:block; }
+
+.cd-sheet { padding:14px 14px 0; background:var(--paper); color:var(--paper-ink); border-radius:4px; box-shadow:var(--shadow); }
+.cd-art { position:relative; }
+.cd-art img { width:100%; }
+.cd-art canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:multiply; --mask:url("{{IMG_TREX_MASK}}"); -webkit-mask:var(--mask) 0 0 / 100% 100% no-repeat; mask:var(--mask) 0 0 / 100% 100% no-repeat; }
+.cd-sheet figcaption { padding:9px 0 11px; text-align:center; font:700 19px/1.2 var(--display); }
+html:not(.js) .cd-crayons { display:none; }
+.cd-crayons { margin-top:22px; }
+.cd-crayons p { text-align:center; font-size:17px; }
+.cd-box { display:flex; justify-content:center; gap:10px; margin-top:12px; }
+/* A crayon: point, wrapper, two bands. The picked one stands taller. */
+.cd-crayon { position:relative; flex:0 1 48px; min-width:40px; height:104px; padding:0; border:0; background:none; cursor:pointer; transition:transform .18s ease-out; }
+.cd-crayon::before { content:""; position:absolute; left:50%; top:0; width:20px; height:26px; margin-left:-10px; background:var(--k); clip-path:polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
+.cd-crayon::after { content:""; position:absolute; left:50%; top:25px; bottom:0; width:34px; margin-left:-17px; border-radius:4px; background:linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 9px / 100% 4px no-repeat, linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 calc(100% - 9px) / 100% 4px no-repeat, linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(0,0,0,.16)) var(--k); }
+.cd-crayon:hover { transform:translateY(-4px); }
+.cd-crayon[aria-pressed="true"] { transform:translateY(-12px); }
+.cd-reset { display:block; min-height:44px; margin:4px auto 0; padding:0 12px; border:0; background:none; color:var(--ink); font:400 16px/1.2 var(--body); text-decoration:underline; text-underline-offset:.18em; cursor:pointer; }
+.cd-reset[disabled] { visibility:hidden; }
+@media (prefers-reduced-motion: reduce) { .cd-crayon { transition:none; } }
+
+/* Species: one sheet of 6 x 5 thumbnails */
+.cd-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:26px 18px; }
+.cd-thumb { display:block; aspect-ratio:184 / 220; border-radius:4px; background:url("{{IMG_SPECIES}}") calc(var(--c) * 20%) calc(var(--r) * 25%) / 600% 500%; }
+.cd-name { display:block; margin-top:8px; text-align:center; font-weight:700; font-size:16px; line-height:1.25; }
+
+/* Home and classroom */
+.cd-uses { background:var(--tint); }
+.cd-two { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:40px 72px; }
+.cd-two h2 { margin-bottom:18px; }
+.cd-list { display:grid; gap:14px; }
+.cd-list li { position:relative; padding-left:30px; }
+.cd-list li::before { content:""; position:absolute; left:2px; top:.42em; width:13px; height:13px; border-radius:3px 9px 3px 9px; background:var(--fern); }
+
+/* Download */
+.cd-pack { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:40px 64px; align-items:center; }
+.cd-bonus { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; }
+.cd-bonus span { display:block; aspect-ratio:4 / 5; border-radius:4px; box-shadow:var(--shadow); background:url("{{IMG_BONUS}}") calc(var(--c) * 50%) 0 / 300% 100%; }
+.cd-bonus figcaption { margin-top:12px; font-size:16px; line-height:1.35; text-align:center; }
+
+/* Free sample */
+.cd-free { background:var(--sand); color:var(--on-sand); --focus:#3d2a10; }
+.cd-free .cd-wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 48px; padding-block:44px; }
+.cd-free p { max-width:54ch; margin-top:8px; }
+.cd-get { display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:8px 26px; border:2px solid currentColor; border-radius:14px; font-weight:700; text-decoration:none; text-align:center; }
+.cd-get:hover { background:var(--on-sand); color:var(--sand); }
+
+/* Questions */
+.cd-faq { max-width:760px; }
+.cd-faq details { border-top:1px solid var(--line); }
+.cd-faq details:last-child { border-bottom:1px solid var(--line); }
+.cd-faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; padding-block:12px; font-weight:700; cursor:pointer; list-style:none; }
+.cd-faq summary::-webkit-details-marker { display:none; }
+.cd-faq summary::after { content:"+"; flex:none; font:700 26px/1 var(--display); color:var(--fern); }
+.cd-faq details[open] summary::after { content:"–"; }
+.cd-faq details p { padding-bottom:20px; max-width:62ch; }
+
+/* Close */
+.cd-end { background:var(--sky); }
+.cd-end .cd-wrap { display:grid; gap:20px; justify-items:center; text-align:center; }
+.cd-foot { padding-block:28px; color:var(--muted); font-size:16px; }
+.cd-foot .cd-wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 32px; }
+.cd-foot a { display:inline-flex; align-items:center; min-height:44px; }
+
+@media (max-width: 960px) {
+  .cd-hero .cd-wrap { grid-template-columns:minmax(0, 1fr); gap:40px; }
+  .cd-stage { width:100%; max-width:460px; margin-inline:auto; }
+  .cd-grid { grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .cd-pack { grid-template-columns:minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  body { font-size:17px; }
+  .cd-nav ul { display:none; }
+  .cd-nav .cd-buy { margin-left:auto; }
+  .cd-hero { padding-block:20px 52px; }
+  .cd-copy { gap:18px; }
+  .cd-lead { font-size:18px; }
+  .cd-sec { padding-block:52px; }
+  .cd-offer, .cd-offer .cd-buy, .cd-end .cd-buy, .cd-get { width:100%; }
+  .cd-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px 12px; }
+  .cd-name { font-size:14px; }
+  .cd-two { grid-template-columns:minmax(0, 1fr); }
+  .cd-bonus { gap:12px; }
+  .cd-bonus figcaption { font-size:14px; }
+}
+</style>
+</head>
+<body>
+<a class="cd-skip" href="#main">Skip to content</a>
+
+<header class="cd-nav" id="top">
+  <div class="cd-wrap">
+    <a class="cd-logo" href="#top">Color Dino</a>
+    <nav aria-label="Page">
+      <ul>
+        <li><a href="#species">The 30 dinosaurs</a></li>
+        <li><a href="#download">What you get</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="cd-buy" data-gumroad-action="buy">Buy <span data-gumroad-field="price">€6.99</span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="cd-hero" aria-labelledby="hero-title">
+  <div class="cd-wrap">
+    <div class="cd-copy">
+      <h1 id="hero-title">The scenery is painted. The dinosaur is up to them.</h1>
+      <p class="cd-lead">Color Dino is a printable coloring book of 30 named dinosaurs. Sky, rivers and ferns are already done, and one big dinosaur on every page is left white.</p>
+      <div class="cd-offer">
+        <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">€6.99</span></button>
+        <a class="cd-link" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
+      </div>
+      <p class="cd-promo">30% off until 31 December. Enter <strong>DINO30</strong> at checkout.</p>
+      <ul class="cd-facts"><li>Instant PDF download</li><li>US Letter and A4</li><li>Ages 6 and up</li></ul>
+    </div>
+    <div class="cd-stage">
+      <figure class="cd-sheet">
+        <div class="cd-art">
+          <img src="{{IMG_TREX}}" width="760" height="906" alt="The Tyrannosaurus page: a white, uncolored T-Rex walking past a painted river, ferns and hills under a blue sky">
+          <canvas id="dino-color" width="760" height="906" aria-hidden="true"></canvas>
+        </div>
+        <figcaption>Tyrannosaurus</figcaption>
+      </figure>
+      <div class="cd-crayons">
+        <p id="crayon-label">Pick a crayon to try this page.</p>
+        <div class="cd-box" role="group" aria-labelledby="crayon-label">
+          <button type="button" class="cd-crayon" style="--k:#e4572e" data-color="#e4572e" aria-label="Red" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#f2a71b" data-color="#f2a71b" aria-label="Yellow" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#5fa644" data-color="#5fa644" aria-label="Green" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#2f8fc4" data-color="#2f8fc4" aria-label="Blue" aria-pressed="false"></button>
+          <button type="button" class="cd-crayon" style="--k:#9463b8" data-color="#9463b8" aria-label="Purple" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="cd-reset" id="dino-reset" disabled>Start with a clean page</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cd-sec" id="species" aria-labelledby="species-title">
+  <div class="cd-wrap">
+    <div class="cd-head">
+      <h2 id="species-title">Is their favorite in the book?</h2>
+      <p class="cd-muted">All 30 dinosaurs, each on its own page with its scientific name printed underneath.</p>
+    </div>
+    <ul class="cd-grid">
+      <li><span class="cd-thumb" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name">Tyranno&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:0" aria-hidden="true"></span><span class="cd-name">Tri&shy;cera&shy;tops</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:0" aria-hidden="true"></span><span class="cd-name">Stego&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:0" aria-hidden="true"></span><span class="cd-name">Brachio&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:0" aria-hidden="true"></span><span class="cd-name">Diplo&shy;docus</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:0" aria-hidden="true"></span><span class="cd-name">Apato&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:0;--r:1" aria-hidden="true"></span><span class="cd-name">Bronto&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:1" aria-hidden="true"></span><span class="cd-name">Veloci&shy;raptor</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:1" aria-hidden="true"></span><span class="cd-name">Deino&shy;nychus</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:1" aria-hidden="true"></span><span class="cd-name">Spino&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name">Ankylo&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name">Para&shy;sauro&shy;lophus</span></li>
+      <li><span class="cd-thumb" style="--c:0;--r:2" aria-hidden="true"></span><span class="cd-name">Allo&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:2" aria-hidden="true"></span><span class="cd-name">Igua&shy;nodon</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:2" aria-hidden="true"></span><span class="cd-name">Pachy&shy;cephalo&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:2" aria-hidden="true"></span><span class="cd-name">Carno&shy;taurus</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:2" aria-hidden="true"></span><span class="cd-name">Dilopho&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:2" aria-hidden="true"></span><span class="cd-name">Gigano&shy;to&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:0;--r:3" aria-hidden="true"></span><span class="cd-name">Bary&shy;onyx</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:3" aria-hidden="true"></span><span class="cd-name">Proto&shy;ceratops</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:3" aria-hidden="true"></span><span class="cd-name">Styraco&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:3" aria-hidden="true"></span><span class="cd-name">Edmonto&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:3" aria-hidden="true"></span><span class="cd-name">Archae&shy;opteryx</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:3" aria-hidden="true"></span><span class="cd-name">Comp&shy;sognathus</span></li>
+      <li><span class="cd-thumb" style="--c:0;--r:4" aria-hidden="true"></span><span class="cd-name">Galli&shy;mimus</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:4" aria-hidden="true"></span><span class="cd-name">Therizino&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:4" aria-hidden="true"></span><span class="cd-name">Ovi&shy;raptor</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:4" aria-hidden="true"></span><span class="cd-name">Micro&shy;raptor</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:4" aria-hidden="true"></span><span class="cd-name">Plateo&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:4" aria-hidden="true"></span><span class="cd-name">Coelo&shy;physis</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cd-sec cd-uses" aria-label="At home and in class">
+  <div class="cd-wrap cd-two">
+    <div>
+      <h2>At home</h2>
+      <ul class="cd-list">
+        <li>Print one page or all of them, as often as your family likes.</li>
+        <li>Colored pencils and crayons work best.</li>
+        <li>Thicker paper, 120–160 gsm, gives the nicest result.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>In class</h2>
+      <ul class="cd-list">
+        <li>Print copies for your own class as often as you need.</li>
+        <li>Every dinosaur page carries the scientific name, so coloring can go with reading and spelling.</li>
+        <li>“Draw your own dinosaur” asks what it is called, what it eats and how long it is.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cd-sec" id="download" aria-labelledby="download-title">
+  <div class="cd-wrap cd-pack">
+    <div>
+      <div class="cd-head">
+        <h2 id="download-title">What you download</h2>
+        <p>Two printable PDFs, one for US Letter paper and one for A4. Each has the same 33 pages.</p>
+      </div>
+      <ul class="cd-list">
+        <li>30 dinosaur coloring pages</li>
+        <li>A cover page</li>
+        <li>A “This book belongs to” page</li>
+        <li>A “Draw your own dinosaur” page</li>
+      </ul>
+    </div>
+    <div class="cd-bonus">
+      <figure><span style="--c:0" role="img" aria-label="Book cover with a feathered dinosaur in a misty landscape"></span><figcaption>Cover</figcaption></figure>
+      <figure><span style="--c:1" role="img" aria-label="Page with lines for a name, age and favorite dinosaur"></span><figcaption>This book belongs to</figcaption></figure>
+      <figure><span style="--c:2" role="img" aria-label="Page with an empty frame to draw in and lines for the dinosaur's name, food and length"></span><figcaption>Draw your own dinosaur</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cd-free" aria-labelledby="free-title">
+  <div class="cd-wrap">
+    <div>
+      <h2 id="free-title">Print three pages first</h2>
+      <p>The free sample has the T-Rex, Triceratops and Stegosaurus pages in US Letter and A4. Pay nothing, or what you like.</p>
+    </div>
+    <a class="cd-get" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Get the free sample</a>
+  </div>
+</section>
+
+<section class="cd-sec" id="questions" aria-labelledby="questions-title">
+  <div class="cd-wrap">
+    <div class="cd-head"><h2 id="questions-title">Questions</h2></div>
+    <div class="cd-faq">
+      <details id="faq-first">
+        <summary>Will I get a printed book?</summary>
+        <p>No. Color Dino is a digital download and nothing is shipped. You get the PDFs right after checkout and print them yourself.</p>
+      </details>
+      <details>
+        <summary>Can I print more than one copy?</summary>
+        <p>Yes, as often as you like for your own family or class. Please don’t resell or share the files.</p>
+      </details>
+      <details>
+        <summary>What age is it for?</summary>
+        <p>Kids 6 and up, and dinosaur fans of every age.</p>
+      </details>
+      <details>
+        <summary>Who drew the pictures?</summary>
+        <p>The illustrations were created with AI image tools.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cd-sec cd-end" aria-labelledby="end-title">
+  <div class="cd-wrap">
+    <h2 id="end-title">30 dinosaurs, ready to print</h2>
+    <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">€6.99</span></button>
+    <p class="cd-promo">30% off until 31 December. Enter <strong>DINO30</strong> at checkout.</p>
+    <a class="cd-link" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
+  </div>
+</section>
+</main>
+
+<footer class="cd-foot">
+  <div class="cd-wrap">
+    <p>Color Dino by Tomas Noruševičius. For personal and classroom use.</p>
+    <a href="https://tomnorush.gumroad.com" target="_blank" rel="noopener">More from this creator</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var d = document;
+  function all(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+  d.documentElement.classList.add("js");
+
+  /* DINO30 ends on 31 December 2026 at 23:59 in Vilnius (21:59 UTC). After that the notes stay hidden, also in a tab left open. */
+  var PROMO_END = Date.UTC(2026, 11, 31, 21, 59);
+  function promo() {
+    var live = Date.now() < PROMO_END;
+    all(".cd-promo").forEach(function (p) { p.classList.toggle("is-live", live); });
+    return live;
+  }
+  if (promo()) {
+    var timer = setInterval(function () { if (!promo()) clearInterval(timer); }, 30000);
+    d.addEventListener("visibilitychange", promo);
+  }
+
+  /* Gumroad's sanitizer strips the open attribute, so the first answer is opened here. */
+  var first = d.getElementById("faq-first");
+  if (first) first.open = true;
+
+  /* Crayons: a picked color is scribbled across the page; the CSS mask keeps it inside the dinosaur and multiply keeps the ink lines. */
+  var canvas = d.getElementById("dino-color"), ctx = canvas && canvas.getContext && canvas.getContext("2d");
+  var crayons = all(".cd-crayon"), reset = d.getElementById("dino-reset");
+  /* Without the mask the color would cover the scenery too, so then the crayons stay hidden. */
+  var cs = ctx && window.getComputedStyle(canvas);
+  if (!cs || String(cs.maskImage || cs.webkitMaskImage).indexOf("url(") < 0) { d.documentElement.classList.remove("js"); return; }
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = canvas.width, H = canvas.height, frame = 0;
+  var STEP = 13, LINES = Math.ceil((W + H) / STEP);
+  function line(i, color) {
+    /* One diagonal stroke, laid down as a few thin passes so the paper shows through like wax. */
+    var x = i * STEP, k;
+    ctx.strokeStyle = color; ctx.lineCap = "round";
+    for (k = 0; k < 4; k++) {
+      ctx.globalAlpha = k ? 0.42 : 0.6;
+      ctx.lineWidth = k ? 5 + Math.random() * 4 : 17;
+      ctx.beginPath();
+      ctx.moveTo(x + (Math.random() - 0.5) * 12, -10);
+      ctx.quadraticCurveTo(x - H / 2 + (Math.random() - 0.5) * 26, H / 2 + (Math.random() - 0.5) * 26, x - H + (Math.random() - 0.5) * 12, H + 10);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function scribble(color) {
+    cancelAnimationFrame(frame);
+    var i = 0, t0 = 0, MS = still ? 0 : 1100;
+    function draw(t) {
+      if (!t0) t0 = t;
+      var to = MS ? Math.min(LINES, Math.ceil((t - t0) / MS * LINES)) : LINES;
+      for (; i < to; i++) line(i, color);
+      if (i < LINES) frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  function press(on) { crayons.forEach(function (c) { c.setAttribute("aria-pressed", String(c === on)); }); }
+  crayons.forEach(function (c) {
+    c.addEventListener("click", function () {
+      press(c);
+      reset.disabled = false;
+      scribble(c.getAttribute("data-color"));
+    });
+  });
+  reset.addEventListener("click", function () {
+    cancelAnimationFrame(frame);
+    ctx.clearRect(0, 0, W, H);
+    press(null);
+    crayons[0].focus({ preventScroll: true });
+    reset.disabled = true;
+  });
+})();
+</script>
+</body>
+</html>
