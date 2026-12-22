@@ -38,10 +38,12 @@ const saved = (page) => page.waitForTimeout(250); // the page saves a moment aft
 const FRONT = "#t-level1_kick_front";
 const BACK = "#t-level1_kick_back";
 const restore = async (page, name, body) => {
+  // The page draws a new message for every file, so wait for one that was not there before.
+  await page.evaluate(() => document.getElementById("notice")?.setAttribute("data-old", ""));
   const chooser = page.waitForEvent("filechooser");
   await page.click("[data-import]");
   await (await chooser).setFiles({ name, mimeType: "application/json", buffer: Buffer.from(body) });
-  await page.waitForSelector("#notice");
+  await page.waitForSelector("#notice:not([data-old])");
 };
 
 async function open(context, problems) {
