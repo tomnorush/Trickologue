@@ -18,7 +18,7 @@ Every trick, in order. A tricking progression system by Tomas Noruševičius: fo
 
 - Web app: https://trickologue.lovable.app
 - Book and app: https://tomnorush.gumroad.com/l/jlpas
-- Group trainings in Vilnius: https://calendly.com/tomas-norusevicius/trickologue-group
+- Group trainings in Vilnius: https://tidycal.com/tomasnorusevicius/grupine-trickologue-treniruote
 - Private sessions in Vilnius: https://calendly.com/tomas-norusevicius/akro
 
 The book's text and illustrations are not in this repository; it is public.

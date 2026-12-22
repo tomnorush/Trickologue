@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 
 // Where the page's booking buttons go. Change an address here, then rebuild.
 const BOOKING = {
-  group: "https://calendly.com/tomas-norusevicius/trickologue-group",
+  group: "https://tidycal.com/tomasnorusevicius/grupine-trickologue-treniruote",
   private: "https://calendly.com/tomas-norusevicius/akro",
 };
 
