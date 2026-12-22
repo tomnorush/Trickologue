@@ -130,7 +130,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
 .tq-trust li { display:flex; gap:var(--space-2); }
 .tq-trust li::before { content:"\2713"; color:var(--gold-text); font-weight:800; }
 
-/* In-person training: two Calendly doors */
+/* In-person training: two booking links, set in tools/build-landing.mjs */
 .tq-train { display:grid; gap:var(--space-3); width:100%; padding:var(--space-4); border:1px solid var(--line); border-radius:var(--radius-md); background:var(--mat-raised); }
 .tq-train-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--space-1) var(--space-3); }
 .tq-train-title { margin:0; color:var(--gold-text); font:600 14px/20px var(--font-display); letter-spacing:.14em; text-transform:uppercase; }
@@ -349,6 +349,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
   .tq-q-foot .tq-row .tq-btn { flex:1 1 0; }
 }
 @media (max-width: 440px) {
+  .tq-chip { gap:var(--space-2); padding:var(--space-2); }
   .tq-nav .tq-logo > span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .tq-train-actions { grid-template-columns:1fr; }
   .tq-people { grid-template-columns:1fr; }
@@ -428,7 +429,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
           <p class="tq-label"><span lang="en">With Tomas · Vilnius</span><span lang="lt">Su Tomu · Vilniuje</span></p>
         </div>
         <div class="tq-train-actions">
-          <a class="tq-btn" href="https://calendly.com/tomas-norusevicius/trickologue-group" target="_blank" rel="noopener"><span lang="en">Group training</span><span lang="lt">Grupinė treniruotė</span><span class="tq-btn-sub"><span lang="en">Book in Calendly</span><span lang="lt">Registruokis Calendly</span></span></a>
+          <a class="tq-btn" href="https://calendly.com/tomas-norusevicius/trickologue-group" target="_blank" rel="noopener"><span lang="en">Group training</span><span lang="lt">Grupinė treniruotė</span><span class="tq-btn-sub"><span lang="en">Pick a time</span><span lang="lt">Išsirink laiką</span></span></a>
           <a class="tq-btn" href="https://calendly.com/tomas-norusevicius/akro" target="_blank" rel="noopener"><span lang="en">Private session</span><span lang="lt">Individuali treniruotė</span><span class="tq-btn-sub"><span lang="en">One-on-one</span><span lang="lt">Vienas su treneriu</span></span></a>
         </div>
       </div>
@@ -494,7 +495,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
     <div class="tq-section-head">
       <p class="tq-label"><span lang="en">Level quiz · one minute</span><span lang="lt">Lygio testas · viena minutė</span></p>
       <h2 class="tq-heading" id="quiz-title"><span lang="en">Find your level.</span><span lang="lt">Rask savo lygį.</span></h2>
-      <p class="tq-lead"><span lang="en">Tick the tricks you already land clean, controlled and five times in a row, without a spotter. That's the book's mastery rule. Five of six moves you up a level.</span><span lang="lt">Pažymėk triukus, kuriuos jau atlieki švariai, kontroliuojamai ir penkis kartus iš eilės, be draudžiančiojo. Tai knygos meistriškumo taisyklė. Penki iš šešių&nbsp;– ir keli lygiu aukščiau.</span></p>
+      <p class="tq-lead"><span lang="en">Tick the tricks you already land clean, controlled and five times in a row, without a spotter. That's the book's mastery rule. Five of six moves you up a level.</span><span lang="lt">Pažymėk triukus, kuriuos jau atlieki švariai, kontroliuojamai ir penkis kartus iš eilės, be draudžiančiojo. Tai knygos meistriškumo taisyklė. Penki iš šešių&nbsp;– ir kyli lygiu aukščiau.</span></p>
     </div>
 
     <div class="tq-quiz tq-nojs-only">
@@ -624,7 +625,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
             <a class="tq-btn tq-btn-lg" href="https://calendly.com/tomas-norusevicius/trickologue-group" target="_blank" rel="noopener"><span lang="en">Join a group training</span><span lang="lt">Grupinė treniruotė</span></a>
             <a class="tq-btn tq-btn-lg" href="https://calendly.com/tomas-norusevicius/akro" target="_blank" rel="noopener"><span lang="en">Book a private session</span><span lang="lt">Individuali treniruotė</span></a>
           </div>
-          <p class="tq-small"><span lang="en">Trainings with Tomas in Vilnius. Pick a time in Calendly; new flips are learned on soft ground with a spotter.</span><span lang="lt">Treniruotės su Tomu Vilniuje. Laiką išsirink Calendly; nauji salto mokomi ant minkšto pagrindo su draudžiančiuoju.</span></p>
+          <p class="tq-small"><span lang="en">Trainings with Tomas in Vilnius. Pick a time online; new flips are learned on soft ground with a spotter.</span><span lang="lt">Treniruotės su Tomu Vilniuje. Laiką išsirink internetu; nauji salto mokomi ant minkšto pagrindo su draudžiančiuoju.</span></p>
         </div>
         <button type="button" class="tq-text-btn" id="q-restart"><span lang="en">Take the quiz again</span><span lang="lt">Pradėti testą iš naujo</span></button>
       </div>
@@ -756,7 +757,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
           <p class="tq-label"><span lang="en">Vilnius, Lithuania</span><span lang="lt">Vilnius, Lietuva</span></p>
         </div>
         <div class="tq-train-actions">
-          <a class="tq-btn" href="https://calendly.com/tomas-norusevicius/trickologue-group" target="_blank" rel="noopener"><span lang="en">Group training</span><span lang="lt">Grupinė treniruotė</span><span class="tq-btn-sub"><span lang="en">Book in Calendly</span><span lang="lt">Registruokis Calendly</span></span></a>
+          <a class="tq-btn" href="https://calendly.com/tomas-norusevicius/trickologue-group" target="_blank" rel="noopener"><span lang="en">Group training</span><span lang="lt">Grupinė treniruotė</span><span class="tq-btn-sub"><span lang="en">Pick a time</span><span lang="lt">Išsirink laiką</span></span></a>
           <a class="tq-btn" href="https://calendly.com/tomas-norusevicius/akro" target="_blank" rel="noopener"><span lang="en">Private session</span><span lang="lt">Individuali treniruotė</span><span class="tq-btn-sub"><span lang="en">One-on-one</span><span lang="lt">Vienas su treneriu</span></span></a>
         </div>
       </div>
@@ -877,7 +878,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
     ["#q-progress", "aria-label", "Quiz progress", "Testo eiga"],
     ["#img-cover", "alt", "The cover of the Trickologue book: The Tricking Progression System, Levels I to IV", "Trickologue knygos viršelis: The Tricking Progression System, I–IV lygiai"],
     ["#img-phone", "alt", "The Trickologue app on a phone, showing the Level I board of kicks, setups and flips", "Trickologue programėlė telefone: I lygio spyrių, įėjimų ir salto lenta"],
-    ["#img-reminders", "alt", "The coaching reminders page from the book, the original Trickologue reminder board", "Knygos trenerio priminimų puslapis&nbsp;– originali Trickologue priminimų lenta"]
+    ["#img-reminders", "alt", "The coaching reminders page from the book, the original Trickologue reminder board", "Knygos trenerio priminimų puslapis\u00a0– originali Trickologue priminimų lenta"]
   ];
   function store(v) {
     try { if (v === undefined) return window.localStorage.getItem(KEY); window.localStorage.setItem(KEY, v); } catch (e) {}

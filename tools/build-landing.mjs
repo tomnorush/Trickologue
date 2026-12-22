@@ -6,6 +6,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+// Where the Trickologue page's booking buttons go. Change an address here, then rebuild.
+const BOOKING = {
+  group: "https://calendly.com/tomas-norusevicius/trickologue-group",
+  private: "https://calendly.com/tomas-norusevicius/akro",
+};
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p, enc = "utf8") => readFileSync(join(root, p), enc);
 const MIME = { jpg: "image/jpeg", webp: "image/webp" };
@@ -33,7 +39,9 @@ function build(name) {
   const missing = [...new Set([...text].filter((c) => c.codePointAt(0) > 0x7e && !/\s/.test(c) && !covered.has(c)))];
   if (missing.length) console.warn(`${name}: not in the font subset: ${missing.join(" ")}. Run: python3 tools/subset-fonts.py ${name}`);
 
-  let out = src.replace("{{FONTS}}", () => fonts.replace(/^\/\*.*?\*\/\n/s, ""));
+  let out = src.replace("{{FONTS}}", () => fonts.replace(/^\/\*.*?\*\/\n/s, ""))
+    .replaceAll("{{BOOK_GROUP}}", BOOKING.group)
+    .replaceAll("{{BOOK_PRIVATE}}", BOOKING.private);
   for (const [key, file] of Object.entries(images)) {
     const uri = `data:${MIME[file.split(".").pop()]};base64,` + read(`${dir}/assets/${file}`, null).toString("base64");
     out = out.replace(`{{IMG_${key}}}`, () => uri);
