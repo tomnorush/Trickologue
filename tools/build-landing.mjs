@@ -5,6 +5,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+// Where the page's booking buttons go. Change an address here, then rebuild.
+const BOOKING = {
+  group: "https://calendly.com/tomas-norusevicius/trickologue-group",
+  private: "https://calendly.com/tomas-norusevicius/akro",
+};
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p, enc = "utf8") => readFileSync(join(root, p), enc);
 
@@ -20,6 +26,8 @@ if (missing.length) console.warn(`Not in the font subset: ${missing.join(" ")}. 
 
 const out = src
   .replace("{{FONTS}}", () => fonts.replace(/^\/\*.*?\*\/\n/s, ""))
+  .replaceAll("{{BOOK_GROUP}}", BOOKING.group)
+  .replaceAll("{{BOOK_PRIVATE}}", BOOKING.private)
   .replace("{{IMG_COVER}}", () => img("cover"))
   .replace("{{IMG_PHONE}}", () => img("phone"))
   .replace("{{IMG_REMINDERS}}", () => img("reminders"));

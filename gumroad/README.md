@@ -2,13 +2,13 @@
 
 `landing.html` is the custom product page for the €49 bundle, built from the Trickologue website design. It is one self-contained file: the brand fonts (Cinzel, Barlow, Barlow Condensed, subset to the page's English and Lithuanian characters) and the three images are inlined, so nothing loads from outside Gumroad. It follows the viewer's light or dark setting.
 
-`landing.src.html` is the same page before inlining, easier to read and edit. `{{FONTS}}` and `{{IMG_…}}` mark where the fonts and images go. Never edit `landing.html` by hand.
+`landing.src.html` is the same page before inlining, easier to read and edit. `{{FONTS}}` and `{{IMG_…}}` mark where the fonts and images go, and `{{BOOK_…}}` the booking links. Never edit `landing.html` by hand.
 
 ## What's on the page
 
 - **English and Lithuanian.** An EN / LT switch sits in the nav. Every string is written twice, as `<span lang="en">` and `<span lang="lt">`; the script shows one. First visit follows the browser language, and the choice is remembered (`trickologue:lang`) where the sandbox allows storage. Without the script the page is English. Trick names stay in English in both, as in the apps.
-- **Booking on the first screen.** A strip above the nav and a box under the hero buy button link straight to Calendly: group training (`trickologue-group`) and private session (`akro`). The same two links repeat in the authors section, the FAQ, the closing band and the footer.
-- **Level quiz.** "Find your level" shows six signature tricks per level; five of six ticked moves you up. The result names your level (I to IV, or the variations), then offers three next steps: buy the bundle, join a group training, book a private session. Without the script a short fallback with the two Calendly links shows instead.
+- **Booking on the first screen.** A strip above the nav and a box under the hero buy button link straight to online booking: group training and private session. Both addresses are set once, in `BOOKING` at the top of `tools/build-landing.mjs`. The same two links repeat in the authors section, the FAQ, the closing band and the footer.
+- **Level quiz.** "Find your level" shows six signature tricks per level; five of six ticked moves you up. The result names your level (I to IV, or the variations), then offers three next steps: buy the bundle, join a group training, book a private session. Without the script a short fallback with the two booking links shows instead.
 - **Authors.** Tomas Noruševičius and Šarūnas Pupelis, each with an Instagram link (@trickologue, @trick3ris), in the hero byline, the authors section and the footer.
 - **The app as it ships.** The browser version for any phone, and the iPhone version in Scriptable with widgets, the EN / LT switch and iCloud Drive saving (`scriptable/`). Level names follow `data/curriculum.json`.
 
@@ -55,4 +55,4 @@ Check in the report that these survived:
 - the `id`, `hidden`, `aria-pressed` and inline `style` attributes the quiz uses;
 - the `@font-face` rules.
 
-On the live page, also switch to LT, finish the quiz and check that the result's buy button opens checkout and the Calendly buttons open in a new tab.
+On the live page, also switch to LT, finish the quiz and check that the result's buy button opens checkout and the booking buttons open in a new tab.
