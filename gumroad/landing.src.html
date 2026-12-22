@@ -342,6 +342,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
   .tq-q-foot .tq-row .tq-btn { flex:1 1 0; }
 }
 @media (max-width: 440px) {
+  .tq-chip { gap:var(--space-2); padding:var(--space-2); }
   .tq-nav .tq-logo > span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .tq-train-actions { grid-template-columns:1fr; }
   .tq-people { grid-template-columns:1fr; }
@@ -487,7 +488,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
     <div class="tq-section-head">
       <p class="tq-label"><span lang="en">Level quiz · one minute</span><span lang="lt">Lygio testas · viena minutė</span></p>
       <h2 class="tq-heading" id="quiz-title"><span lang="en">Find your level.</span><span lang="lt">Rask savo lygį.</span></h2>
-      <p class="tq-lead"><span lang="en">Tick the tricks you already land clean, controlled and five times in a row, without a spotter. That's the book's mastery rule. Five of six moves you up a level.</span><span lang="lt">Pažymėk triukus, kuriuos jau atlieki švariai, kontroliuojamai ir penkis kartus iš eilės, be draudžiančiojo. Tai knygos meistriškumo taisyklė. Penki iš šešių&nbsp;– ir keli lygiu aukščiau.</span></p>
+      <p class="tq-lead"><span lang="en">Tick the tricks you already land clean, controlled and five times in a row, without a spotter. That's the book's mastery rule. Five of six moves you up a level.</span><span lang="lt">Pažymėk triukus, kuriuos jau atlieki švariai, kontroliuojamai ir penkis kartus iš eilės, be draudžiančiojo. Tai knygos meistriškumo taisyklė. Penki iš šešių&nbsp;– ir kyli lygiu aukščiau.</span></p>
     </div>
 
     <div class="tq-quiz tq-nojs-only">
@@ -870,7 +871,7 @@ main:focus, [tabindex="-1"]:focus { outline:none; }
     ["#q-progress", "aria-label", "Quiz progress", "Testo eiga"],
     ["#img-cover", "alt", "The cover of the Trickologue book: The Tricking Progression System, Levels I to IV", "Trickologue knygos viršelis: The Tricking Progression System, I–IV lygiai"],
     ["#img-phone", "alt", "The Trickologue app on a phone, showing the Level I board of kicks, setups and flips", "Trickologue programėlė telefone: I lygio spyrių, įėjimų ir salto lenta"],
-    ["#img-reminders", "alt", "The coaching reminders page from the book, the original Trickologue reminder board", "Knygos trenerio priminimų puslapis&nbsp;– originali Trickologue priminimų lenta"]
+    ["#img-reminders", "alt", "The coaching reminders page from the book, the original Trickologue reminder board", "Knygos trenerio priminimų puslapis\u00a0– originali Trickologue priminimų lenta"]
   ];
   function store(v) {
     try { if (v === undefined) return window.localStorage.getItem(KEY); window.localStorage.setItem(KEY, v); } catch (e) {}
