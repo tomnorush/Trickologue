@@ -6,7 +6,7 @@
 
 ## What's on the page
 
-- **A real page to try.** The hero shows the book's Tyrannosaurus page. Picking a crayon scribbles that color over the dinosaur only (`t-rex-mask.webp` keeps it off the scenery). Without the script, or if the mask is missing, the crayons are hidden and the page shows as it prints.
+- **A real page to try.** The hero shows the book's Tyrannosaurus page. Each crayon press colors one part (head, neck, body, tail, legs, arms), and tapping a part colors that part with the crayon in hand. The part outlines are the `PARTS` list in the script; `t-rex-mask.webp` keeps the color off the scenery. Without the script, or if the mask is missing, the crayons are hidden and the page shows as it prints.
 - **All 30 dinosaurs**, from one sprite sheet, with names as text.
 - **At home / In class**, what the download holds, the free 3-page sample, four questions.
 - **DINO30** (30% off) appears twice and disappears by itself after 31 December 2026, 23:59 in Vilnius. It is hidden in the CSS and only the script shows it, so it can never outlive the code. Remove the `.cd-promo` lines and the script block in the new year, or change `PROMO_END` for a new code.
@@ -24,7 +24,7 @@ python3 tools/subset-fonts.py color-dino    # only when new characters appear in
 node tools/build-landing.mjs color-dino
 ```
 
-Gumroad refuses a page over 500,000 characters, so the build fails above that. The page is at about 451,000; the images take most of it. They were made from the A4 book PDF: `t-rex.webp` 760 px wide, `species.webp` 6 × 5 thumbnails of 184 × 220 px, `bonus.webp` three pages of 240 × 300 px.
+Gumroad refuses a page over 500,000 characters, so the build fails above that. The page is at about 455,000; the images take most of it. They were made from the A4 book PDF: `t-rex.webp` 760 px wide, `species.webp` 6 × 5 thumbnails of 184 × 220 px, `bonus.webp` three pages of 240 × 300 px.
 
 ## Publish
 

@@ -79,11 +79,12 @@ a:hover { text-decoration-thickness:2px; }
 .cd-sheet { padding:14px 14px 0; background:var(--paper); color:var(--paper-ink); border-radius:4px; box-shadow:var(--shadow); }
 .cd-art { position:relative; }
 .cd-art img { width:100%; }
+.cd-art.can-tap { cursor:pointer; }
 .cd-art canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:multiply; --mask:url("data:image/webp;base64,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"); -webkit-mask:var(--mask) 0 0 / 100% 100% no-repeat; mask:var(--mask) 0 0 / 100% 100% no-repeat; }
 .cd-sheet figcaption { padding:9px 0 11px; text-align:center; font:700 19px/1.2 var(--display); }
 html:not(.js) .cd-crayons { display:none; }
 .cd-crayons { margin-top:22px; }
-.cd-crayons p { text-align:center; font-size:17px; }
+.cd-crayons p { text-align:center; font-size:17px; line-height:1.4; min-height:2.8em; display:grid; align-items:end; }
 .cd-box { display:flex; justify-content:center; gap:10px; margin-top:12px; }
 /* A crayon: point, wrapper, two bands. The picked one stands taller. */
 .cd-crayon { position:relative; flex:0 1 48px; min-width:40px; height:104px; padding:0; border:0; background:none; cursor:pointer; transition:transform .18s ease-out; }
@@ -200,8 +201,8 @@ html:not(.js) .cd-crayons { display:none; }
         <figcaption>Tyrannosaurus</figcaption>
       </figure>
       <div class="cd-crayons">
-        <p id="crayon-label">Pick a crayon to try this page.</p>
-        <div class="cd-box" role="group" aria-labelledby="crayon-label">
+        <p id="crayon-label" aria-live="polite">Pick a crayon to color the head.</p>
+        <div class="cd-box" role="group" aria-label="Crayons">
           <button type="button" class="cd-crayon" style="--k:#e4572e" data-color="#e4572e" aria-label="Red" aria-pressed="false"></button>
           <button type="button" class="cd-crayon" style="--k:#f2a71b" data-color="#f2a71b" aria-label="Yellow" aria-pressed="false"></button>
           <button type="button" class="cd-crayon" style="--k:#5fa644" data-color="#5fa644" aria-label="Green" aria-pressed="false"></button>
@@ -372,15 +373,31 @@ html:not(.js) .cd-crayons { display:none; }
   var first = d.getElementById("faq-first");
   if (first) first.open = true;
 
-  /* Crayons: a picked color is scribbled across the page; the CSS mask keeps it inside the dinosaur and multiply keeps the ink lines. */
+  /* Crayons: each press colors one part of the dinosaur, the next one still white. With a crayon in hand, a tap on a part colors that part.
+     The CSS mask keeps the color inside the dinosaur and multiply keeps the ink lines. */
   var canvas = d.getElementById("dino-color"), ctx = canvas && canvas.getContext && canvas.getContext("2d");
-  var crayons = all(".cd-crayon"), reset = d.getElementById("dino-reset");
+  var crayons = all(".cd-crayon"), reset = d.getElementById("dino-reset"), label = d.getElementById("crayon-label");
   /* Without the mask the color would cover the scenery too, so then the crayons stay hidden. */
   var cs = ctx && window.getComputedStyle(canvas);
   if (!cs || String(cs.maskImage || cs.webkitMaskImage).indexOf("url(") < 0) { d.documentElement.classList.remove("js"); return; }
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var W = canvas.width, H = canvas.height, frame = 0;
-  var STEP = 13, LINES = Math.ceil((W + H) / STEP);
+  var W = canvas.width, H = canvas.height, STEP = 13;
+  /* Outlines in canvas pixels, x then y. Neighbors share their edge, which follows the ink lines where the drawing has one. */
+  var ARM = [249,432, 253,421, 261,413, 272,409, 284,409, 295,414, 303,423, 308,435, 314,465, 300,480, 285,490, 278,520, 257,520, 258,490, 272,472, 290,460, 268,450, 252,440];
+  var PARTS = [
+    { name: "head", shapes: [[0,150, 118,150, 124,211, 150,213, 170,224, 178,245, 190,262, 203,278, 206,292, 203,322, 188,344, 160,361, 122,369, 110,420, 0,420]] },
+    { name: "neck", shapes: [[118,150, 262,150, 266,266, 256,310, 259,352, 240,408, 180,392, 150,392, 122,369, 160,361, 188,344, 203,322, 206,292, 203,278, 190,262, 178,245, 170,224, 150,213, 124,211]] },
+    { name: "body", shapes: [[240,408, 259,352, 256,310, 266,266, 262,150, 450,150, 450,300, 456,318, 440,313, 422,316, 408,332, 401,370, 396,420, 387,460, 390,490, 400,530, 400,560, 330,560, 306,517, 280,504, 262,497, 230,479, 213,458, 190,441, 170,430, 170,392, 180,392]], hole: true },
+    { name: "tail", shapes: [[450,150, 760,150, 760,480, 477,480, 484,440, 484,400, 478,365, 462,330, 456,318, 450,300]] },
+    { name: "back leg", shapes: [[408,332, 422,316, 440,313, 456,318, 462,330, 478,365, 484,400, 484,440, 477,480, 760,480, 760,906, 400,906, 400,530, 390,490, 387,460, 396,420, 401,370]] },
+    { name: "front leg", shapes: [[214,530, 216,497, 230,479, 262,497, 280,504, 306,517, 330,560, 330,906, 0,906, 0,530]], hole: true },
+    { name: "arms", shapes: [ARM, [160,430, 190,441, 213,458, 216,497, 214,530, 160,530]] }
+  ];
+  function trace(points) {
+    for (var i = 0; i < points.length; i += 2) ctx[i ? "lineTo" : "moveTo"](points[i], points[i + 1]);
+    ctx.closePath();
+  }
+  function outline(part) { ctx.beginPath(); part.shapes.forEach(trace); }
   function line(i, color) {
     /* One diagonal stroke, laid down as a few thin passes so the paper shows through like wax. */
     var x = i * STEP, k;
@@ -393,31 +410,69 @@ html:not(.js) .cd-crayons { display:none; }
       ctx.quadraticCurveTo(x - H / 2 + (Math.random() - 0.5) * 26, H / 2 + (Math.random() - 0.5) * 26, x - H + (Math.random() - 0.5) * 12, H + 10);
       ctx.stroke();
     }
-    ctx.globalAlpha = 1;
   }
-  function scribble(color) {
-    cancelAnimationFrame(frame);
-    var i = 0, t0 = 0, MS = still ? 0 : 1100;
-    function draw(t) {
-      if (!t0) t0 = t;
-      var to = MS ? Math.min(LINES, Math.ceil((t - t0) / MS * LINES)) : LINES;
-      for (; i < to; i++) line(i, color);
-      if (i < LINES) frame = requestAnimationFrame(draw);
-    }
-    frame = requestAnimationFrame(draw);
+  var job = null, frame = 0, turn = 0, picked = null;
+  function strokes(to) {
+    ctx.save();
+    outline(job.part); ctx.clip();
+    if (job.part.hole) { ctx.beginPath(); ctx.rect(0, 0, W, H); trace(ARM); ctx.clip("evenodd"); }
+    for (; job.i <= to; job.i++) line(job.i, job.color);
+    ctx.restore();
+  }
+  function finish() { cancelAnimationFrame(frame); if (job) { strokes(job.end); job = null; } }
+  function draw(t) {
+    if (!job.t0) job.t0 = t;
+    strokes(Math.min(job.end, job.start + Math.ceil((t - job.t0) / 600 * (job.end - job.start))));
+    if (job.i <= job.end) frame = requestAnimationFrame(draw); else job = null;
+  }
+  function nextPart() {
+    for (var i = 0; i < PARTS.length; i++) if (!PARTS[i].done) return PARTS[i];
+    return PARTS[turn % PARTS.length];
+  }
+  function say() {
+    var done = PARTS.every(function (p) { return p.done; });
+    label.textContent = done ? "All colored in. Tap any part to change it." : "Next: the " + nextPart().name + ". You can also tap the part you want.";
+  }
+  function paint(part, color) {
+    finish();
+    var lo = Infinity, hi = 0;
+    part.shapes.forEach(function (s) {
+      for (var i = 0; i < s.length; i += 2) { lo = Math.min(lo, s[i] + s[i + 1]); hi = Math.max(hi, s[i] + s[i + 1]); }
+    });
+    var start = Math.floor(lo / STEP) - 2;
+    job = { part: part, color: color, i: start, start: start, end: Math.ceil(hi / STEP) + 2, t0: 0 };
+    if (still) finish(); else frame = requestAnimationFrame(draw);
+    part.done = true;
+    reset.disabled = false;
+    say();
   }
   function press(on) { crayons.forEach(function (c) { c.setAttribute("aria-pressed", String(c === on)); }); }
   crayons.forEach(function (c) {
     c.addEventListener("click", function () {
+      picked = c.getAttribute("data-color");
       press(c);
-      reset.disabled = false;
-      scribble(c.getAttribute("data-color"));
+      canvas.parentNode.classList.add("can-tap");
+      var again = PARTS.every(function (p) { return p.done; });
+      paint(nextPart(), picked);
+      if (again) turn++;
     });
+  });
+  canvas.parentNode.addEventListener("click", function (e) {
+    if (!picked) return;
+    var box = canvas.getBoundingClientRect(), x = (e.clientX - box.left) * W / box.width, y = (e.clientY - box.top) * H / box.height;
+    for (var i = PARTS.length - 1; i >= 0; i--) {
+      outline(PARTS[i]);
+      if (ctx.isPointInPath(x, y)) { paint(PARTS[i], picked); return; }
+    }
   });
   reset.addEventListener("click", function () {
     cancelAnimationFrame(frame);
+    job = null; picked = null; turn = 0;
+    PARTS.forEach(function (p) { p.done = false; });
     ctx.clearRect(0, 0, W, H);
     press(null);
+    canvas.parentNode.classList.remove("can-tap");
+    label.textContent = "Pick a crayon to color the head.";
     crayons[0].focus({ preventScroll: true });
     reset.disabled = true;
   });
