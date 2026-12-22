@@ -25,11 +25,12 @@ const PAGES = {
   "color-dino": {
     dir: "gumroad/color-dino",
     images: { TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES: "species.webp", BONUS: "bonus.webp" },
+    svg: { LANDSCAPE: "landscape.svg" }, // drawn in the page itself, so it can follow light and dark
   },
 };
 
 function build(name) {
-  const { dir, images } = PAGES[name];
+  const { dir, images, svg = {} } = PAGES[name];
   const src = read(`${dir}/landing.src.html`);
   const fonts = read(`${dir}/assets/fonts.css`);
 
@@ -46,6 +47,7 @@ function build(name) {
     const uri = `data:${MIME[file.split(".").pop()]};base64,` + read(`${dir}/assets/${file}`, null).toString("base64");
     out = out.replace(`{{IMG_${key}}}`, () => uri);
   }
+  for (const [key, file] of Object.entries(svg)) out = out.replace(`{{SVG_${key}}}`, () => read(`${dir}/assets/${file}`).trim());
 
   const left = out.match(/\{\{[A-Z_]+\}\}/g);
   if (left) throw new Error(`${name}: unfilled placeholders: ${left.join(", ")}`);
