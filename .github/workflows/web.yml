@@ -1,0 +1,60 @@
+name: Web app
+
+# Checks the installable web app on every push or pull request that touches it.
+# Publishing to GitHub Pages happens only when someone runs this workflow by hand on main,
+# and only works once Pages is switched on (see web/README.md).
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "app/**", "data/**", "tools/**", ".github/workflows/web.yml"]
+  pull_request:
+    paths: ["web/**", "app/**", "data/**", "tools/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the apps
+        run: node tools/build.mjs
+      - name: Install the test browser
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps --only-shell chromium
+      - name: Check the pages and the web app
+        run: |
+          node tools/test-page.mjs
+          node tools/test-web.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: tools/out/*.png
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
