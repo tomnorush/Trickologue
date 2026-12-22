@@ -71,6 +71,10 @@ function defaultLang() {
   return "en";
 }
 
+function isLang(l) {
+  return typeof l === "string" && !l.startsWith("_") && Object.keys(I18N).includes(l);
+}
+
 function fmt(str, vars) {
   return str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ""));
 }
@@ -103,15 +107,30 @@ function knownLanded(ids, custom) {
   return landed;
 }
 
-async function loadState(store) {
-  const { fm, icloud, file } = store;
+// Throws when a file is there but cannot be read (iCloud offline, for example), so
+// the app never takes "unreadable" for "empty" and saves over someone's progress.
+// A file that is read but damaged gives an empty state; keepDamaged copies it first.
+async function readState(store, keepDamaged) {
+  const { fm, icloud, dir, file } = store;
+  if (!fm.fileExists(file)) return emptyState();
+  if (icloud && !fm.isFileDownloaded(file)) await fm.downloadFileFromiCloud(file);
+  const raw = fm.readString(file);
   try {
-    if (!fm.fileExists(file)) return emptyState();
-    if (icloud && !fm.isFileDownloaded(file)) await fm.downloadFileFromiCloud(file);
-    const data = JSON.parse(fm.readString(file));
+    const data = JSON.parse(raw);
     const custom = CORE.cleanCustom(data.custom);
     const ticked = Object.keys(data.landed || {}).filter((id) => data.landed[id]);
-    return { ...emptyState(), ...data, v: 2, custom, landed: knownLanded(ticked, custom) };
+    const lang = isLang(data.lang) ? data.lang : null;
+    return { ...emptyState(), ...data, v: 2, lang, custom, landed: knownLanded(ticked, custom) };
+  } catch (e) {
+    if (keepDamaged) fm.copy(file, fm.joinPath(dir, "progress-damaged-" + Date.now() + ".json"));
+    return emptyState();
+  }
+}
+
+// For the widgets, which only read: they show an empty state rather than fail.
+async function loadState(store) {
+  try {
+    return await readState(store, false);
   } catch (e) {
     return emptyState();
   }
@@ -141,7 +160,7 @@ function applyMessage(state, url) {
       params[k] = "";
     }
   }
-  if (params.lang && I18N[params.lang] && !params.lang.startsWith("_")) state.lang = params.lang;
+  if (isLang(params.lang)) state.lang = params.lang;
   if (params.v === "2" && params.d !== undefined) {
     try {
       state.custom = CORE.cleanCustom(JSON.parse(params.d));
@@ -163,7 +182,18 @@ function applyMessage(state, url) {
 
 async function presentApp() {
   const store = openStore();
-  const state = await loadState(store);
+  let state;
+  try {
+    state = await readState(store, true);
+  } catch (e) {
+    const t = I18N[defaultLang()];
+    const a = new Alert();
+    a.title = t.loadFailTitle;
+    a.message = t.loadFailBody;
+    a.addCancelAction(t.close);
+    await a.presentAlert();
+    return;
+  }
   if (!state.lang) state.lang = defaultLang();
 
   const wv = new WebView();

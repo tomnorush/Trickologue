@@ -102,8 +102,6 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        // The page saves a moment after each change; make sure nothing is still waiting.
-        web.evaluateJavascript("window.tqFlush&&window.tqFlush()", null);
         web.onPause();
         super.onPause();
     }
@@ -132,6 +130,17 @@ public class MainActivity extends Activity {
                 return new String(file.readFully(), StandardCharsets.UTF_8);
             } catch (IOException e) {
                 return ""; // first launch, or nothing readable: the page starts empty
+            }
+        }
+
+        /** Called when load() returned something the page cannot parse: keep it before the next save. */
+        @JavascriptInterface
+        public synchronized void keepDamaged() {
+            File copy = new File(getFilesDir(), "progress-damaged-" + System.currentTimeMillis() + ".json");
+            try (FileOutputStream out = new FileOutputStream(copy)) {
+                out.write(file.readFully());
+            } catch (IOException ignored) {
+                // The page starts empty either way.
             }
         }
 

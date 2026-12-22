@@ -76,6 +76,10 @@
     "noDetails": "No description yet. Tap Edit to add one.",
     "errName": "Give it a name.",
     "errDuplicate": "That name is already in this list.",
+    "errFull": "That is as many as fit: {tricks} tricks and {levels} levels of your own. Delete one first.",
+    "loadFailTitle": "Progress not loaded",
+    "loadFailBody": "Your progress file could not be read, so nothing was opened or changed. If it is in iCloud, check your connection and run the script again.",
+    "close": "Close",
     "resetConfirmTap": "Tap again to reset",
     "customNote": "The tricks you add are saved with it.",
     "reminders": [
@@ -165,6 +169,10 @@
     "noDetails": "Aprašymo dar nėra. Paliesk „Redaguoti“ ir pridėk.",
     "errName": "Įrašyk pavadinimą.",
     "errDuplicate": "Toks pavadinimas šiame sąraše jau yra.",
+    "errFull": "Daugiau netelpa: daugiausia {tricks} tavo triukų ir {levels} tavo lygių. Pirma ką nors ištrink.",
+    "loadFailTitle": "Progresas neįkeltas",
+    "loadFailBody": "Nepavyko perskaityti tavo progreso failo, todėl niekas neatidaryta ir nepakeista. Jei jis „iCloud“, patikrink ryšį ir paleisk scenarijų dar kartą.",
+    "close": "Uždaryti",
     "resetConfirmTap": "Paliesk dar kartą, kad išvalytum",
     "customNote": "Tavo pridėti triukai saugomi kartu.",
     "reminders": [

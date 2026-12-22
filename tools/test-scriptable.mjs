@@ -62,6 +62,12 @@ assert.match(src, /const DESCRIPTIONS = \{\};/, "public build has no book descri
   assert.equal(core.nextTrick(cur, (id) => landed.has(id)).trick.id, "level1.kick.front");
   for (const f of curriculum.levels[0].families) for (const t of f.tricks) landed.add(t.id);
   assert.equal(core.nextTrick(cur, (id) => landed.has(id)).trick.id, "custom-6");
+  // At the level limit, a level about to be emptied does not push out the new one.
+  const lv = (i) => ({ id: "clevel-" + i, name: "" });
+  const tr = (i, set) => ({ id: "custom-" + i, name: "M" + i, set, family: "kick" });
+  const n = core.LIMITS.levels;
+  const full = { levels: Array.from({ length: n + 1 }, (_, i) => lv(i)), tricks: Array.from({ length: n }, (_, i) => tr(i, "clevel-" + (i + 1))) };
+  assert.equal(core.cleanCustom(full).tricks.length, n);
   console.log("core                  ok  clean, merge, next trick");
 }
 
@@ -212,5 +218,57 @@ for (const bad of ["{not json", JSON.stringify({ v: 2, landed: "x", custom: { tr
   await run(t.env);
   assert.ok(t.getWidget());
 }
-console.log("damaged file          ok");
+// Opening the app on a damaged file keeps a copy of it before anything is saved.
+{
+  const bad = '{"v":2,"custom":{"tricks":[{"id":"custom-a1","name":"Jackkn';
+  const files = { [progressPath]: bad, __dir: true };
+  const t = makeEnv({ mode: "app", files, onWebView: async (wv) => { wv.evalResult = "trickologue://state?v=2&lang=en&p=0&c=&d=%7B%7D"; } });
+  await run(t.env);
+  assert.ok(JSON.parse(files[progressPath]).landed[ids[0]], "the app works on");
+  const copies = Object.keys(files).filter((k) => k.includes("progress-damaged-"));
+  assert.equal(copies.length, 1);
+  assert.equal(files[copies[0]], bad);
+}
+// An unknown language falls back to the phone's.
+{
+  const files = { [progressPath]: JSON.stringify({ v: 2, lang: "xx", landed: {} }), __dir: true };
+  const t = makeEnv({ mode: "widget", family: "small", files });
+  await run(t.env);
+  assert.match(texts(t.getWidget()).join(" | "), /I LYGIS/);
+}
+console.log("damaged file          ok  copy kept");
+
+// 7. A file still in iCloud while the phone is offline is never taken for an empty one.
+{
+  const before = JSON.stringify({ v: 1, lang: "en", landed: { [ids[0]]: true } });
+  const files = { [progressPath]: before, __dir: true };
+  let opened = false;
+  const t = makeEnv({ mode: "app", files, offline: true, onWebView: async () => { opened = true; } });
+  await run(t.env);
+  assert.equal(opened, false);
+  assert.equal(files[progressPath], before, "nothing is written over the progress");
+  assert.ok(t.calls.some((c) => c[0] === "alert"));
+  assert.ok(t.calls.some((c) => c[0] === "complete"));
+  const w = makeEnv({ mode: "widget", family: "small", files, offline: true });
+  await run(w.env);
+  assert.ok(w.getWidget());
+  console.log("iCloud offline        ok  progress left alone");
+}
+
+// 8. Version 1 progress, as the script on main saves it, comes through whole.
+{
+  const landed = Object.fromEntries(ids.filter((_, i) => i % 3 === 0).map((id) => [id, true]));
+  const files = { [progressPath]: JSON.stringify({ v: 1, lang: "lt", landed, updated: "2026-10-01T00:00:00.000Z" }), __dir: true };
+  const t = makeEnv({ mode: "app", files, onWebView: async (wv) => {
+    const p = ids.map((_, i) => i).filter((i) => i % 3 === 0).map((i) => i.toString(36)).join(".");
+    assert.match(wv.html, /"lang":"lt"/);
+    wv.evalResult = "trickologue://state?v=2&lang=lt&p=" + p + "&c=&d=" + encodeURIComponent('{"levels":[],"tricks":[]}');
+  } });
+  await run(t.env);
+  const saved = JSON.parse(files[progressPath]);
+  assert.equal(saved.v, 2);
+  assert.equal(saved.lang, "lt");
+  assert.deepEqual(saved.landed, landed);
+  console.log("version 1 to 2        ok  every tick kept");
+}
 console.log("All checks passed.");

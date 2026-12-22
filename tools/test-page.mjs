@@ -249,7 +249,7 @@ async function walkthrough(page, label, sync, hasBookText) {
   const page = await context.newPage();
   await page.goto(pathToFileURL(pageFile).href);
   const sync = async () => {
-    await page.waitForTimeout(250); // the page saves a moment after each change
+    await page.waitForTimeout(50); // the save crosses to this process
     const s = JSON.parse(appFile);
     return { ...s, landed: Object.fromEntries(s.landed.map((id) => [id, true])) };
   };
@@ -271,6 +271,20 @@ async function walkthrough(page, label, sync, hasBookText) {
   assert.equal(await total(page2), "0 / 128");
   assert.equal(await rowOf(page2, "Trip cork").count(), 1);
   await context2.close();
+
+  // A damaged file: the app is told to keep it, and opening alone saves nothing.
+  const context3 = await browser.newContext(phone);
+  await context3.addInitScript(() => {
+    window.calls = [];
+    window.TQAndroid = { load: () => "{broken", save: () => window.calls.push("save"), keepDamaged: () => window.calls.push("keep") };
+  });
+  const page3 = await context3.newPage();
+  await page3.goto(pathToFileURL(pageFile).href);
+  await page3.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+  assert.deepEqual(await page3.evaluate(() => window.calls), ["keep"]);
+  await page3.click("#t-level1_kick_front");
+  assert.deepEqual(await page3.evaluate(() => window.calls), ["keep", "save"], "a tick is saved at once");
+  await context3.close();
   console.log("android page          ok  saved through the app bridge, kept across launches");
 }
 
@@ -289,6 +303,35 @@ async function walkthrough(page, label, sync, hasBookText) {
   assert.match(await page.locator("section.lvl").nth(4).innerText(), /ŠUOLIS SU ĄŽUOLU/);
   // Links open outside the app.
   assert.equal(await page.getAttribute("footer a.btn", "target"), "_blank");
+
+  // At the limit of own levels a new one is refused, and nothing typed or saved is lost.
+  await page.evaluate(() => {
+    const levels = Array.from({ length: 20 }, (_, i) => ({ id: "clevel-" + i, name: "" }));
+    const tricks = [{ id: "custom-keep", name: "Keeper", set: "level1", family: "kick" }]
+      .concat(levels.map((l, i) => ({ id: "custom-" + i, name: "Move " + i, set: l.id, family: "kick" })));
+    localStorage.setItem("trickologue:v2", JSON.stringify({ v: 2, lang: "en", landed: [], custom: { levels, tricks } }));
+  });
+  await page.reload();
+  assert.equal(await total(page), "0 / 147");
+  await rowOf(page, "Keeper").locator(".more").click();
+  await rowOf(page, "Keeper").locator("[data-del]").click();
+  await rowOf(page, "Keeper").locator("[data-edit]").click();
+  assert.match(await rowOf(page, "Keeper").locator("[data-del]").innerText(), /^DELETE$/i, "Edit disarms Delete");
+  await page.setViewportSize({ width: 390, height: 420 }); // as with the keyboard up
+  await fillForm(page, { set: "__new", desc: "Typed text" });
+  await page.locator("#sheet form").evaluate((f) => { f.scrollTop = f.scrollHeight; });
+  await save(page);
+  assert.match(await text(page, "#sheet .err"), /as many as fit/);
+  assert.equal(await page.inputValue("#sheet [name=desc]"), "Typed text");
+  assert.ok(await page.locator("#sheet form").evaluate((f) => f.scrollTop > 0), "the form stays where it was");
+  await page.click("#sheet [data-cancel]");
+  assert.equal(await rowOf(page, "Keeper").count(), 1);
+
+  // Damaged storage: opening alone writes nothing, and a copy is kept.
+  await page.evaluate(() => localStorage.setItem("trickologue:v2", "{broken"));
+  await page.reload();
+  assert.equal(await total(page), "0 / 126");
+  assert.deepEqual(await page.evaluate(() => [localStorage.getItem("trickologue:v2"), localStorage.getItem("trickologue:v2:damaged")]), ["{broken", "{broken"]);
   await context.close();
   console.log("browser page          ok  saved to localStorage, Lithuanian letters kept");
 }

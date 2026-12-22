@@ -11,9 +11,19 @@ function pageMain(D, core) {
 
   function loadSaved() {
     if (D.state) return D.state;
+    let raw = "";
     try {
-      const raw = window.TQAndroid && window.TQAndroid.load ? window.TQAndroid.load() : window.localStorage.getItem(KEY);
-      if (raw) return JSON.parse(raw) || {};
+      raw = window.TQAndroid && window.TQAndroid.load ? window.TQAndroid.load() : window.localStorage.getItem(KEY);
+    } catch (e) {}
+    if (!raw) return {};
+    try {
+      const data = JSON.parse(raw);
+      if (data && typeof data === "object") return data;
+    } catch (e) {}
+    // Damaged: keep a copy, because the next save replaces it.
+    try {
+      if (window.TQAndroid) window.TQAndroid.keepDamaged();
+      else window.localStorage.setItem(KEY + ":damaged", raw);
     } catch (e) {}
     return {};
   }
@@ -70,15 +80,24 @@ function pageMain(D, core) {
       else window.localStorage.setItem(KEY, snapshot());
     } catch (e) {}
   }
+  // Android and the browser save at once. Scriptable gets one request for a burst of
+  // taps; anything it misses is read back through tqMessage when the page closes.
   let timer = null;
   function persist() {
+    if (standalone) return push();
     clearTimeout(timer);
-    timer = setTimeout(push, 120);
+    timer = setTimeout(flush, 120);
+  }
+  // Send what is still waiting. With nothing changed there is nothing to write.
+  function flush() {
+    if (timer === null) return;
+    clearTimeout(timer);
+    timer = null;
+    push();
   }
   window.tqMessage = () => (standalone ? "" : message());
   window.tqSnapshot = snapshot;
   window.tqApplyReset = () => { landed.clear(); armedReset = false; render(); };
-  window.tqFlush = () => { clearTimeout(timer); push(); };
   // Android's back button: close the sheet if it is open; false lets the app close.
   window.tqBack = () => { if (!form) return false; closeForm(); return true; };
 
@@ -278,8 +297,12 @@ function pageMain(D, core) {
     h += '<label class="field">' + label(T.fieldCue, true) + '<textarea name="cue" maxlength="' + core.LIMITS.cue + '">' + esc(form.cue) + "</textarea></label>";
     if (form.error) h += '<p class="err" role="alert">' + esc(form.error) + "</p>";
     h += '<div class="actions"><button type="button" class="btn" data-cancel="1">' + esc(T.cancel) + '</button><button type="submit" class="btn solid">' + esc(T.save) + "</button></div></form>";
+    // Redrawing must not throw the tricker back to the top of a long form.
+    const old = root.querySelector("form");
+    const y = old ? old.scrollTop : 0;
     root.innerHTML = h;
     root.hidden = false;
+    root.querySelector("form").scrollTop = y;
     document.body.style.overflow = "hidden";
   }
 
@@ -308,7 +331,12 @@ function pageMain(D, core) {
     const entry = { id: form.id || "custom-" + uid(), name, aka: form.aka, set, family, desc: form.desc, cue: form.cue };
     const at = next.tricks.findIndex((x) => x.id === entry.id);
     if (at === -1) next.tricks.push(entry); else next.tricks[at] = entry;
-    custom = core.cleanCustom(next);
+    const cleaned = core.cleanCustom(next);
+    // Over a limit the entry would be dropped: say so and keep what was typed.
+    if (!cleaned.tricks.some((x) => x.id === entry.id)) {
+      return fail(fmt(T.errFull, { tricks: core.LIMITS.tricks, levels: core.LIMITS.levels }));
+    }
+    custom = cleaned;
     cur = core.merge(custom);
     form = null;
     renderForm();
@@ -376,6 +404,7 @@ function pageMain(D, core) {
     } else if (d.edit) {
       const x = custom.tricks.find((c) => c.id === d.edit);
       if (!x) return;
+      if (hadArmed) rerender();
       const isVar = x.set === "variations";
       openForm({
         mode: "edit", id: x.id, kind: isVar ? "variation" : "trick", name: x.name, aka: x.aka || "",
@@ -411,6 +440,6 @@ function pageMain(D, core) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && form) closeForm();
   });
-  window.addEventListener("pagehide", push);
+  window.addEventListener("pagehide", flush);
   render();
 }

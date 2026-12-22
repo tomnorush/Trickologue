@@ -4,12 +4,15 @@ The same tracker as the Scriptable script, as an Android app: all four levels an
 
 - **No permissions and no network.** The page and the brand fonts are bundled.
 - **Progress** is kept in the app's own `progress.json` (ticks, language, the tricks and levels you added). Android's backup carries it to a new phone.
+  If that file is ever damaged, the app starts empty and keeps the damaged one as `progress-damaged-….json`.
 - **Links** to booking and the book open in the browser.
 - Android 8.0 or later.
 
 ## Get the APK
 
 Every push to `main` builds a debug APK: open the repository's **Actions** tab, pick the latest **Android APK** run and download the `Trickologue-debug-apk` artifact. Copy the `.apk` to the phone and open it; Android asks once to allow installing from that source.
+
+**Updating a test build deletes your progress.** Each run signs its APK with a new key, and Android will not install an APK over one signed with a different key, so you have to uninstall the old one first. Uninstalling removes the progress file. Until test builds share one signing key, treat progress in them as throwaway, or stay on one build.
 
 That APK is built from the public sources, so trick descriptions point to the book.
 

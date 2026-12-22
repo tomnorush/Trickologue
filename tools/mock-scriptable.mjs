@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 export const progressPath = "/icloud/Documents/Trickologue/progress.json";
 
-export function makeEnv({ mode, family, param, files, onWebView, alertChoice = 0 }) {
+export function makeEnv({ mode, family, param, files, onWebView, alertChoice = 0, offline = false }) {
   const calls = [];
   const fsStore = files;
   class Color { constructor(h) { this.hex = h; } }
@@ -31,7 +31,8 @@ export function makeEnv({ mode, family, param, files, onWebView, alertChoice = 0
     static iCloud() { return new FileManagerMock(); } static local() { return new FileManagerMock(); }
     documentsDirectory() { return "/icloud/Documents"; } joinPath(a, b) { return a + "/" + b; }
     fileExists(p) { return p in fsStore || Object.keys(fsStore).some((k) => k.startsWith(p + "/")) || p === "/icloud/Documents/Trickologue" && "__dir" in fsStore; }
-    isFileDownloaded() { return true; } async downloadFileFromiCloud() {}
+    isFileDownloaded() { return !offline; } async downloadFileFromiCloud() { if (offline) throw new Error("offline"); }
+    copy(a, b) { fsStore[b] = fsStore[a]; }
     readString(p) { return fsStore[p]; } writeString(p, s) { fsStore[p] = s; calls.push(["write", p]); }
     createDirectory() { fsStore.__dir = true; }
   }
@@ -41,7 +42,7 @@ export function makeEnv({ mode, family, param, files, onWebView, alertChoice = 0
     async present() { await onWebView(this); }
     async evaluateJavaScript(js) { this.evaluated.push(js); return this.evalResult || ""; }
   }
-  class Alert { addDestructiveAction() {} addCancelAction() {} async presentAlert() { return alertChoice; } }
+  class Alert { addDestructiveAction() {} addCancelAction() {} async presentAlert() { calls.push(["alert", this.title]); return alertChoice; } }
   let widget = null;
   const env = {
     Color, Font, Size, Rect, Point, Path, DrawContext, ListWidget, FileManager: FileManagerMock, WebView, Alert,

@@ -21,10 +21,14 @@ function tqCore(BASE) {
     const out = { levels: [], tricks: [] };
     if (!raw || typeof raw !== "object") return out;
     const baseLevels = new Set(BASE.levels.map((l) => l.id));
+    // A level of your own exists only while it holds a trick, so an empty one
+    // must not use up a place under the limit.
+    const used = new Set((Array.isArray(raw.tricks) ? raw.tricks : []).map((t) => t && t.set));
     const levels = [];
     const levelIds = new Set();
     for (const l of Array.isArray(raw.levels) ? raw.levels : []) {
       if (levels.length >= LIMITS.levels) break;
+      if (l && !used.has(l.id)) continue;
       if (!l || typeof l.id !== "string" || !/^clevel-[a-z0-9]{1,24}$/.test(l.id) || levelIds.has(l.id)) continue;
       levelIds.add(l.id);
       levels.push({ id: l.id, name: text(l.name, LIMITS.level) });
@@ -48,7 +52,7 @@ function tqCore(BASE) {
       if (cue) entry.cue = cue;
       out.tricks.push(entry);
     }
-    // A level of your own exists only while it holds a trick.
+    // Its tricks may have been malformed and dropped above.
     out.levels = levels.filter((l) => out.tricks.some((t) => t.set === l.id));
     return out;
   }

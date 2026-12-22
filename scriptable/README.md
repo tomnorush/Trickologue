@@ -11,6 +11,8 @@ The Trickologue tracker as one script for [Scriptable](https://scriptable.app) o
 
 Progress is saved to `iCloud Drive/Scriptable/Trickologue/progress.json`, so it survives clearing Safari and moves with your Apple ID. Without iCloud it is saved on the device.
 
+If the file cannot be read, for example because iCloud is offline, the script says so and changes nothing. If it is damaged, the script starts empty and keeps a copy next to it as `progress-damaged-….json`.
+
 ## Widget
 
 1. Long-press the home screen, tap **+** and pick Scriptable.
