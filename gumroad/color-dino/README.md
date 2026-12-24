@@ -11,13 +11,12 @@
 - **The landscape** behind the page is `assets/landscape.svg`, inlined so CSS can turn it into a night scene in dark mode. The dinosaur shapes are traced from the book's own pages.
 - **All 30 dinosaurs**, from two sprite sheets, with names as text.
 - **At home / In class**, what the download holds, the free 3-page sample, four questions.
-- **DINO30** (30% off) appears twice and disappears by itself after 31 December 2026, 23:59 in Vilnius. It is hidden in the CSS and only the script shows it, so it can never outlive the code. Remove the `.cd-promo` lines and the script block in the new year, or change `PROMO_END` for a new code.
 
 Facts come from the product description. There are no reviews on the page because the product has none yet.
 
 ## What Gumroad fills in
 
-Three buy buttons carry `data-gumroad-action="buy"` and a `data-gumroad-field="price"` span. The €6.99 inside is only a fallback.
+Three buy buttons carry `data-gumroad-action="buy"` and a `data-gumroad-field="price"` span. The €6.99 inside is only a fallback. The page mentions no discount code. A link that carries a code, such as `/l/color-dino/CODE`, makes Gumroad show the reduced price in these spans.
 
 ## Build
 
@@ -41,4 +40,4 @@ gumroad products page publish kuurtm ./gumroad/color-dino/landing.html --json --
 
 In the preview's `.sanitization_report`, only `<meta>`, `<title>`, `open` and the landscape's `focusable` should be gone (the script puts `open` back). Check that these survived: the `data-gumroad-*` attributes, the `<canvas>`, the inline `<svg>` landscape, the `<script>`, the inline `style` attributes (`--c`, `--r`, `--k`), the `data-color` attributes, the CSS `mask` and the `@font-face` rules.
 
-On the live page, pick a crayon, save the JPG, then click a buy button through to checkout and enter DINO30.
+On the live page, pick a crayon, save the JPG, then click a buy button through to checkout.

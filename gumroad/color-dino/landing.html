@@ -84,9 +84,6 @@ main, .cd-foot { position:relative; z-index:1; }
 .cd-lead { font-size:20px; max-width:36ch; }
 .cd-offer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
 .cd-facts { display:flex; flex-wrap:wrap; gap:4px 22px; color:var(--muted); font-size:16px; }
-/* The December code. Hidden here and shown by the script only until the code ends, so without the script it never shows. */
-.cd-promo { display:none; padding:12px 18px; border-radius:12px; background:var(--sand); color:var(--on-sand); font-size:17px; line-height:1.45; }
-.cd-promo.is-live { display:block; }
 
 .cd-sheet { padding:14px 14px 0; background:var(--paper); color:var(--paper-ink); border-radius:4px; box-shadow:var(--shadow); }
 .cd-art { position:relative; }
@@ -208,7 +205,6 @@ html:not(.js) .cd-crayons { display:none; }
         <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">€6.99</span></button>
         <a class="cd-link" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
       </div>
-      <p class="cd-promo">30% off until 31 December. Enter <strong>DINO30</strong> at checkout.</p>
       <ul class="cd-facts"><li>Instant PDF download</li><li>US Letter and A4</li><li>Ages 6 and up</li></ul>
     </div>
     <div class="cd-stage">
@@ -364,7 +360,6 @@ html:not(.js) .cd-crayons { display:none; }
   <div class="cd-wrap">
     <h2 id="end-title">30 dinosaurs, ready to print</h2>
     <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">€6.99</span></button>
-    <p class="cd-promo">30% off until 31 December. Enter <strong>DINO30</strong> at checkout.</p>
     <a class="cd-link" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
   </div>
 </section>
@@ -383,18 +378,6 @@ html:not(.js) .cd-crayons { display:none; }
   var d = document;
   function all(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
   d.documentElement.classList.add("js");
-
-  /* DINO30 ends on 31 December 2026 at 23:59 in Vilnius (21:59 UTC). After that the notes stay hidden, also in a tab left open. */
-  var PROMO_END = Date.UTC(2026, 11, 31, 21, 59);
-  function promo() {
-    var live = Date.now() < PROMO_END;
-    all(".cd-promo").forEach(function (p) { p.classList.toggle("is-live", live); });
-    return live;
-  }
-  if (promo()) {
-    var timer = setInterval(function () { if (!promo()) clearInterval(timer); }, 30000);
-    d.addEventListener("visibilitychange", promo);
-  }
 
   /* Gumroad's sanitizer strips the open attribute, so the first answer is opened here. */
   var first = d.getElementById("faq-first");
