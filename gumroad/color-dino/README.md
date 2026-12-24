@@ -30,16 +30,15 @@ Gumroad refuses a page over 500,000 characters, so the build fails above that. T
 
 ## Publish
 
-**Before the first publish**
+Published on 24 December 2026.
 
-1. Check that the product's files are exactly the US Letter and A4 PDFs the page promises.
-2. A different custom page is already live on this product, and its source is not in this repo. `publish` replaces it. The JSON answer holds the old page in `.previous_custom_html`, so keep that file: it is the way back.
+Before publishing, check that the product's files are exactly the US Letter and A4 PDFs the page promises. `publish` replaces the page that is live, and its JSON answer holds the old one in `.previous_custom_html`. Keep that file: it is the way back.
 
 ```sh
 gumroad products page preview kuurtm ./gumroad/color-dino/landing.html --json --no-input --non-interactive
 gumroad products page publish kuurtm ./gumroad/color-dino/landing.html --json --no-input --non-interactive > color-dino-publish.json
 ```
 
-In the preview's `.sanitization_report`, only `<meta>`, `<title>` and `open` should be gone (the script puts `open` back). Check that these survived: the `data-gumroad-*` attributes, the `<canvas>`, the inline `<svg>` landscape, the `<script>`, the inline `style` attributes (`--c`, `--r`, `--k`), the `data-color` attributes, the CSS `mask` and the `@font-face` rules.
+In the preview's `.sanitization_report`, only `<meta>`, `<title>`, `open` and the landscape's `focusable` should be gone (the script puts `open` back). Check that these survived: the `data-gumroad-*` attributes, the `<canvas>`, the inline `<svg>` landscape, the `<script>`, the inline `style` attributes (`--c`, `--r`, `--k`), the `data-color` attributes, the CSS `mask` and the `@font-face` rules.
 
 On the live page, pick a crayon, save the JPG, then click a buy button through to checkout and enter DINO30.
