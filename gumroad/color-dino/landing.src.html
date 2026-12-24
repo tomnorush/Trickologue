@@ -108,9 +108,10 @@ html:not(.js) .cd-crayons { display:none; }
 .cd-reset[disabled] { visibility:hidden; }
 @media (prefers-reduced-motion: reduce) { .cd-crayon { transition:none; } }
 
-/* Species: one sheet of 6 x 5 thumbnails */
+/* Species: two sheets of thumbnails, 6 x 3 and 6 x 2, because Gumroad refuses an inlined image over 200,000 characters */
 .cd-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:26px 18px; }
-.cd-thumb { display:block; aspect-ratio:184 / 220; border-radius:4px; background:url("{{IMG_SPECIES}}") calc(var(--c) * 20%) calc(var(--r) * 25%) / 600% 500%; }
+.cd-thumb { display:block; aspect-ratio:184 / 220; border-radius:4px; background:url("{{IMG_SPECIES_1}}") calc(var(--c) * 20%) calc(var(--r) * 50%) / 600% 300%; }
+.cd-thumb--2 { background:url("{{IMG_SPECIES_2}}") calc(var(--c) * 20%) calc(var(--r) * 100%) / 600% 200%; }
 .cd-name { display:block; margin-top:8px; text-align:center; font-weight:700; font-size:16px; line-height:1.25; }
 
 /* Home and classroom */
@@ -263,18 +264,18 @@ html:not(.js) .cd-crayons { display:none; }
       <li><span class="cd-thumb" style="--c:3;--r:2" aria-hidden="true"></span><span class="cd-name">Carno&shy;taurus</span></li>
       <li><span class="cd-thumb" style="--c:4;--r:2" aria-hidden="true"></span><span class="cd-name">Dilopho&shy;saurus</span></li>
       <li><span class="cd-thumb" style="--c:5;--r:2" aria-hidden="true"></span><span class="cd-name">Gigano&shy;to&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:0;--r:3" aria-hidden="true"></span><span class="cd-name">Bary&shy;onyx</span></li>
-      <li><span class="cd-thumb" style="--c:1;--r:3" aria-hidden="true"></span><span class="cd-name">Proto&shy;ceratops</span></li>
-      <li><span class="cd-thumb" style="--c:2;--r:3" aria-hidden="true"></span><span class="cd-name">Styraco&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:3;--r:3" aria-hidden="true"></span><span class="cd-name">Edmonto&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:4;--r:3" aria-hidden="true"></span><span class="cd-name">Archae&shy;opteryx</span></li>
-      <li><span class="cd-thumb" style="--c:5;--r:3" aria-hidden="true"></span><span class="cd-name">Comp&shy;sognathus</span></li>
-      <li><span class="cd-thumb" style="--c:0;--r:4" aria-hidden="true"></span><span class="cd-name">Galli&shy;mimus</span></li>
-      <li><span class="cd-thumb" style="--c:1;--r:4" aria-hidden="true"></span><span class="cd-name">Therizino&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:2;--r:4" aria-hidden="true"></span><span class="cd-name">Ovi&shy;raptor</span></li>
-      <li><span class="cd-thumb" style="--c:3;--r:4" aria-hidden="true"></span><span class="cd-name">Micro&shy;raptor</span></li>
-      <li><span class="cd-thumb" style="--c:4;--r:4" aria-hidden="true"></span><span class="cd-name">Plateo&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:5;--r:4" aria-hidden="true"></span><span class="cd-name">Coelo&shy;physis</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name">Bary&shy;onyx</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:1;--r:0" aria-hidden="true"></span><span class="cd-name">Proto&shy;ceratops</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:2;--r:0" aria-hidden="true"></span><span class="cd-name">Styraco&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:3;--r:0" aria-hidden="true"></span><span class="cd-name">Edmonto&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:0" aria-hidden="true"></span><span class="cd-name">Archae&shy;opteryx</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:0" aria-hidden="true"></span><span class="cd-name">Comp&shy;sognathus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:0;--r:1" aria-hidden="true"></span><span class="cd-name">Galli&shy;mimus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:1;--r:1" aria-hidden="true"></span><span class="cd-name">Therizino&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:2;--r:1" aria-hidden="true"></span><span class="cd-name">Ovi&shy;raptor</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:3;--r:1" aria-hidden="true"></span><span class="cd-name">Micro&shy;raptor</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name">Plateo&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name">Coelo&shy;physis</span></li>
     </ul>
   </div>
 </section>

@@ -16,6 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p, enc = "utf8") => readFileSync(join(root, p), enc);
 const MIME = { jpg: "image/jpeg", webp: "image/webp" };
 const MAX_CHARS = 500000; // Gumroad refuses a custom page longer than this
+const MAX_IMAGE_CHARS = 200000; // and refuses one that holds a longer inlined image
 
 const PAGES = {
   trickologue: {
@@ -24,7 +25,7 @@ const PAGES = {
   },
   "color-dino": {
     dir: "gumroad/color-dino",
-    images: { TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES: "species.webp", BONUS: "bonus.webp" },
+    images: { TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES_1: "species-1.webp", SPECIES_2: "species-2.webp", BONUS: "bonus.webp" },
     svg: { LANDSCAPE: "landscape.svg" }, // drawn in the page itself, so it can follow light and dark
   },
 };
@@ -45,6 +46,7 @@ function build(name) {
     .replaceAll("{{BOOK_PRIVATE}}", BOOKING.private);
   for (const [key, file] of Object.entries(images)) {
     const uri = `data:${MIME[file.split(".").pop()]};base64,` + read(`${dir}/assets/${file}`, null).toString("base64");
+    if (uri.length >= MAX_IMAGE_CHARS) throw new Error(`${name}: ${file} is ${uri.length} characters inlined, over Gumroad's limit of ${MAX_IMAGE_CHARS} for one image`);
     out = out.replace(`{{IMG_${key}}}`, () => uri);
   }
   for (const [key, file] of Object.entries(svg)) out = out.replace(`{{SVG_${key}}}`, () => read(`${dir}/assets/${file}`).trim());
