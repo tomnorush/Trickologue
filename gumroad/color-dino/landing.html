@@ -81,6 +81,7 @@ main, .cd-foot { position:relative; z-index:1; }
 .cd-hero { padding-block:36px 0; }
 .cd-hero .cd-wrap { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 440px); gap:40px; align-items:center; }
 .cd-copy { display:grid; gap:20px; justify-items:start; align-self:start; padding:36px 40px; background:var(--page); border-radius:20px; }
+.cd-kicker { display:block; margin-bottom:12px; font:700 18px/1.3 var(--body); letter-spacing:0; color:var(--fern); }
 .cd-lead { font-size:20px; max-width:36ch; }
 .cd-offer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
 .cd-facts { display:flex; flex-wrap:wrap; gap:4px 22px; color:var(--muted); font-size:16px; }
@@ -199,7 +200,7 @@ html:not(.js) .cd-crayons { display:none; }
 <section class="cd-hero" aria-labelledby="hero-title">
   <div class="cd-wrap">
     <div class="cd-copy">
-      <h1 id="hero-title">The scenery is painted. The dinosaur is up to them.</h1>
+      <h1 id="hero-title"><span class="cd-kicker">Printable dinosaur coloring book</span> The scenery is painted. The dinosaur is up to them.</h1>
       <p class="cd-lead">Color Dino is a printable coloring book of 30 named dinosaurs. Sky, rivers and ferns are already done, and one big dinosaur on every page is left white.</p>
       <div class="cd-offer">
         <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">€6.99</span></button>
@@ -242,7 +243,7 @@ html:not(.js) .cd-crayons { display:none; }
   <div class="cd-wrap">
     <div class="cd-head">
       <h2 id="species-title">Is their favorite in the book?</h2>
-      <p class="cd-muted">All 30 dinosaurs, each on its own page with its scientific name printed underneath.</p>
+      <p class="cd-muted">30 dinosaur coloring pages, one species on each, with its scientific name printed underneath.</p>
     </div>
     <ul class="cd-grid">
       <li><span class="cd-thumb" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name">Tyranno&shy;saurus</span></li>
@@ -343,6 +344,14 @@ html:not(.js) .cd-crayons { display:none; }
       <details>
         <summary>Can I print more than one copy?</summary>
         <p>Yes, as often as you like for your own family or class. Please don’t resell or share the files.</p>
+      </details>
+      <details>
+        <summary>How is it different from other dinosaur coloring pages?</summary>
+        <p>The background is already painted in full color, with sky, rivers and ferns. Only the dinosaur is left white, so that is the part your child colors.</p>
+      </details>
+      <details>
+        <summary>Do I need a color printer?</summary>
+        <p>Use one if you can, because the scenery is in color. On a black and white printer it comes out in shades of grey.</p>
       </details>
       <details>
         <summary>What age is it for?</summary>

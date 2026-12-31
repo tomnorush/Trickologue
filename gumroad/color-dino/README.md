@@ -2,6 +2,8 @@
 
 `landing.html` is a custom product page for the printable dinosaur coloring book, for parents and teachers. Like the Trickologue page it is one self-contained file: fonts (Grandstander, Atkinson Hyperlegible) and images are inlined, so nothing loads from outside Gumroad. It follows the viewer's light or dark setting.
 
+`listing.md` holds the product's listing text, which is what search engines and AI assistants read first.
+
 `landing.src.html` is the same page before inlining. Edit that one, never `landing.html`.
 
 ## What's on the page
@@ -10,7 +12,7 @@
 - **Save as JPG** downloads the T-Rex as the visitor colored it (760 × 980 px). Gumroad shows the page in a sandboxed frame without `allow-downloads`, so there the picture opens in a new tab that saves it; opened as a plain file, the page downloads directly.
 - **The landscape** behind the page is `assets/landscape.svg`, inlined so CSS can turn it into a night scene in dark mode. The dinosaur shapes are traced from the book's own pages.
 - **All 30 dinosaurs**, from two sprite sheets, with names as text.
-- **At home / In class**, what the download holds, the free 3-page sample, four questions.
+- **At home / In class**, what the download holds, the free 3-page sample, six questions.
 
 Facts come from the product description. There are no reviews on the page because the product has none yet.
 
