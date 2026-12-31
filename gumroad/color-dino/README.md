@@ -18,7 +18,7 @@ Facts come from the product description. There are no reviews on the page becaus
 
 ## What Gumroad fills in
 
-Three buy buttons carry `data-gumroad-action="buy"` and a `data-gumroad-field="price"` span. The €6.99 inside is only a fallback. The page mentions no discount code. A link that carries a code, such as `/l/color-dino/CODE`, makes Gumroad show the reduced price in these spans.
+Three buy buttons carry `data-gumroad-action="buy"` and a `data-gumroad-field="price"` span. The $9.99 inside is only a fallback. The page mentions no discount code. A link that carries a code, such as `/l/color-dino/CODE`, makes Gumroad show the reduced price in these spans.
 
 ## Build
 
