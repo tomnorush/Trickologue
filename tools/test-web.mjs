@@ -141,6 +141,25 @@ await p2.reload();
 assert.equal(await total(p2), "3 / 128");
 console.log("backup         ok  saved as a file, restored on another phone, bad files refused");
 
+// ---------- Ticks from the first Lovable site ----------
+{
+  const old = await browser.newContext(phone);
+  await old.addInitScript(() => {
+    if (!localStorage.getItem("tricking-academy:v1")) localStorage.setItem("tricking-academy:v1", JSON.stringify({
+      "level1.kick.front.l": true, "level1.setup.carrythough.r": true, "level4.kick.cheat1220-c12.r": true, "variations.x.spyder-man.r": true, "nope": true,
+    }));
+  });
+  const p = await open(old, problems);
+  assert.equal(await total(p), "4 / 126");
+  assert.equal(await p.getAttribute("#t-level1_setup_carry-through", "aria-checked"), "true");
+  await p.click(FRONT); // untick: must not come back from the old entry
+  await saved(p);
+  await p.reload();
+  assert.equal(await total(p), "3 / 126");
+  await old.close();
+}
+console.log("old site       ok  its ticks carried over once");
+
 // ---------- Two pages open at once ----------
 const p3 = await open(other, problems);
 await p3.click(FRONT); // untick
@@ -152,7 +171,7 @@ assert.equal(await total(p3), "2 / 128");
 console.log("two pages      ok");
 
 // ---------- A new version arrives; progress stays ----------
-writeFileSync(join(site, "index.html"), html.replace("<title>Trickologue</title>", "<title>Trickologue new</title>"));
+writeFileSync(join(site, "index.html"), html.replace(/<title>[^<]*<\/title>/, "<title>Trickologue new</title>"));
 const sw = readFileSync(join(site, "sw.js"), "utf8");
 writeFileSync(join(site, "sw.js"), sw.replace(/"[0-9a-f]{12}"/, '"000000000000"'));
 await p3.evaluate(async () => {

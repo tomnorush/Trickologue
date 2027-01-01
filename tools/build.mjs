@@ -44,13 +44,16 @@ const privatePath = "data/descriptions.private.json";
 const descriptions = full && existsSync(join(root, privatePath)) ? JSON.parse(read(privatePath)) : {};
 if (full && !Object.keys(descriptions).length) console.warn(`--full: ${privatePath} not found, building without book text`);
 
+// The first Lovable site saved ticks under other names. In the order of tqCore's `order`.
+const legacyKeys = [...curriculum.levels, curriculum.variations].flatMap((s) => s.families.flatMap((f) => f.tricks.map((t) => t.legacyKey)));
+
 const build = new Date().toISOString().slice(0, 10);
 const coreFn = read("app/core.js").trim();
 const pageFn = read("app/page.js").trim();
 const css = read("app/page.css").trim();
 const links = {
   training: "https://calendly.com/tomas-norusevicius/akro",
-  book: "https://tomnorush.gumroad.com/l/jlpas",
+  book: "https://pixelsdontcry.gumroad.com/l/jlpas",
   instagram: "https://www.instagram.com/trickologue/",
 };
 
@@ -69,7 +72,7 @@ function scriptable(desc) {
 // web app needs: the manifest, icons, backup buttons and offline support.
 // Android gets `old`: the same page written for the browser engine of 2014 (see oldScript).
 function standalone(desc, fontCss, { web = false, old = false } = {}) {
-  const payload = { curriculum: slim, i18n, desc, links, scheme: null, store: "local", state: null, build, ...(web && { web }) };
+  const payload = { curriculum: slim, i18n, desc, links, scheme: null, store: "local", state: null, build, ...(web && { web, legacyKeys }) };
   const json = JSON.stringify(payload).replace(/</g, "\\u003c");
   const code = coreFn + "\n" + pageFn;
   const script = (old ? oldScript(code) : code) + "\npageMain(" + json + ", tqCore(" + JSON.stringify(slim).replace(/</g, "\\u003c") + "));";
@@ -77,7 +80,7 @@ function standalone(desc, fontCss, { web = false, old = false } = {}) {
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' + (web ? webHead(script) : "") +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
     '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0a0b">' +
-    "<title>Trickologue</title>" +
+    `<title>${web ? WEB_TITLE : "Trickologue"}</title>` +
     "<style>" + fontCss + (old ? plainCss(css) : css) + "</style></head><body>" +
     '<div id="app"></div>' +
     "<script>" + script + "</script>" +
@@ -109,13 +112,19 @@ function plainCss(text) {
   });
 }
 
+const SITE = "https://trickologue.lovable.app/";
+const WEB_TITLE = "Trickologue: free tricking progression tracker";
+const WEB_TEXT = "Every trick, in order. Tick off your tricking progress for free, offline and without an account.";
+
 // The policy lets the page run its own script and nothing else: it cannot send data anywhere.
 function webHead(script) {
   const hash = createHash("sha256").update(script).digest("base64");
   const policy = `default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
   return (
     `<meta http-equiv="Content-Security-Policy" content="${policy}">` +
-    '<meta name="description" content="Every trick, in order. Tick off your tricking progress, offline and without an account.">' +
+    `<meta name="description" content="${WEB_TEXT}"><link rel="canonical" href="${SITE}">` +
+    `<meta property="og:type" content="website"><meta property="og:url" content="${SITE}"><meta property="og:title" content="${WEB_TITLE}">` +
+    `<meta property="og:description" content="${WEB_TEXT}"><meta property="og:image" content="${SITE}icons/icon-512.png"><meta name="twitter:card" content="summary">` +
     '<link rel="manifest" href="manifest.webmanifest">' +
     '<link rel="icon" href="icons/icon.svg" type="image/svg+xml">' +
     '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">' +

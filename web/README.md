@@ -20,7 +20,11 @@ To look at it on a computer: `npx serve dist/web`. Installing and offline use ne
 
 ## Put it online
 
-Hosting is off. To switch on GitHub Pages:
+The public copy is at <https://trickologue.lovable.app>, free and without a login. It is the Lovable project "Trickologue", which serves these files unchanged: `index.html` as `src/site/index.html`, the rest from `public/`. To update it, build, send `dist/web/` to the Lovable chat as a zip, ask it to replace those files byte for byte, and publish.
+
+Visitors who ticked tricks on the first Lovable version keep them: the page reads the old `tricking-academy:v1` entry until it has saved its own.
+
+GitHub Pages is a second option, and is off. To switch it on:
 
 1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Open **Actions → Web app → Run workflow** on `main`.

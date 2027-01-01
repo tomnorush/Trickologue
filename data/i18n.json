@@ -29,6 +29,7 @@
       "landing": "Landing"
     },
     "tapToTick": "Tap a trick once you land it clean five times in a row.",
+    "webFree": "Free, no account: your ticks stay on this device only.",
     "bookTraining": "Book a training",
     "getBook": "Get the book",
     "savedICloud": "Your progress is saved to iCloud Drive.",
@@ -132,6 +133,7 @@
       "landing": "Nusileidimas"
     },
     "tapToTick": "Pažymėk triuką, kai švariai jį atliksi penkis kartus iš eilės.",
+    "webFree": "Nemokama ir be paskyros: pažanga lieka tik šiame įrenginyje.",
     "bookTraining": "Registruotis į treniruotę",
     "getBook": "Įsigyti knygą",
     "savedICloud": "Pažanga saugoma iCloud Drive.",
