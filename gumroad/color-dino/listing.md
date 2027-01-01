@@ -41,7 +41,7 @@ Name, category and additional details: unchanged.
 <p><strong>Can I print more than one copy?</strong> Yes, as often as you like for your own family or class. Please don't resell or share the files.</p>
 <p><strong>What age is it for?</strong> Kids 6 and up, and dinosaur fans of every age.</p>
 <p><strong>What should we color with?</strong> Colored pencils and crayons work best. Thicker paper (120–160 gsm) gives the nicest result.</p>
-<p><strong>Can I try it first?</strong> Yes. The <a href="https://tomnorush.gumroad.com/l/color-dino-free">free sample</a> has the T-Rex, Triceratops and Stegosaurus pages.</p>
+<p><strong>Can I try it first?</strong> Yes. The <a href="https://pixelsdontcry.gumroad.com/l/color-dino-free">free sample</a> has the T-Rex, Triceratops and Stegosaurus pages.</p>
 <p><strong>Who drew the pictures?</strong> The illustrations were created with AI image tools.</p>
 ```
 
@@ -60,7 +60,7 @@ Name, summary, category, tags and additional details: unchanged.
 <li>Two printable PDFs, US Letter and A4</li>
 <li>Print at home as often as you like for your own family or class</li>
 </ul>
-<p><strong>Want all 30?</strong> The full <a href="https://tomnorush.gumroad.com/l/color-dino">Color Dino printable dinosaur coloring book</a> has 30 named species, from Spinosaurus to Microraptor, plus bonus pages.</p>
+<p><strong>Want all 30?</strong> The full <a href="https://pixelsdontcry.gumroad.com/l/color-dino">Color Dino printable dinosaur coloring book</a> has 30 named species, from Spinosaurus to Microraptor, plus bonus pages.</p>
 <p><strong>Good to know</strong></p>
 <ul>
 <li>Free. Pay what you want if you'd like to support more pages.</li>
