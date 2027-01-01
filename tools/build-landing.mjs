@@ -25,13 +25,14 @@ const PAGES = {
   },
   "color-dino": {
     dir: "gumroad/color-dino",
-    images: { TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES_1: "species-1.webp", SPECIES_2: "species-2.webp", BONUS: "bonus.webp" },
-    svg: { LANDSCAPE: "landscape.svg" }, // drawn in the page itself, so it can follow light and dark
+    images: { JUNGLE: "jungle.webp", TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES_1: "species-1.webp", SPECIES_2: "species-2.webp", BONUS: "bonus.webp" },
+    // Large pictures on Gumroad's own file host, uploaded with `gumroad media upload`. The originals are in hosted/.
+    urls: { TIMELINE_1200: "https://public-files.gumroad.com/0braqgt54ecz6vavdc8mvbr0wrbp", TIMELINE_2400: "https://public-files.gumroad.com/40hck4778be3jreu26wfj8j6l202" },
   },
 };
 
 function build(name) {
-  const { dir, images, svg = {} } = PAGES[name];
+  const { dir, images, urls = {} } = PAGES[name];
   const src = read(`${dir}/landing.src.html`);
   const fonts = read(`${dir}/assets/fonts.css`);
 
@@ -49,9 +50,9 @@ function build(name) {
     if (uri.length >= MAX_IMAGE_CHARS) throw new Error(`${name}: ${file} is ${uri.length} characters inlined, over Gumroad's limit of ${MAX_IMAGE_CHARS} for one image`);
     out = out.replace(`{{IMG_${key}}}`, () => uri);
   }
-  for (const [key, file] of Object.entries(svg)) out = out.replace(`{{SVG_${key}}}`, () => read(`${dir}/assets/${file}`).trim());
+  for (const [key, url] of Object.entries(urls)) out = out.replaceAll(`{{URL_${key}}}`, url);
 
-  const left = out.match(/\{\{[A-Z_]+\}\}/g);
+  const left = out.match(/\{\{[A-Z0-9_]+\}\}/g);
   if (left) throw new Error(`${name}: unfilled placeholders: ${left.join(", ")}`);
   if (out.length > MAX_CHARS) throw new Error(`${name}: ${out.length} characters, over Gumroad's limit of ${MAX_CHARS}`);
   writeFileSync(join(root, dir, "landing.html"), out);

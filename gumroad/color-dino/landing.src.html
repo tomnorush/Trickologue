@@ -7,13 +7,13 @@
 <meta name="description" content="30 printable dinosaur coloring pages for kids 6 and up. The scenery is painted; one big dinosaur on each page is left white to color.">
 <style>
 /* Color Dino Gumroad page. Colors come from the artwork: sky, lagoon, fern, sandy path. The one loud color is the crayon red of the buy button.
-   Light by default; dark (a night landscape) follows the viewer's setting. The artwork always sits on white paper, as it prints.
-   A prehistoric landscape stays fixed behind the page; all text sits on solid sheets above it, so it stays readable. */
+   Light by default; dark (the jungle at night) follows the viewer's setting. The artwork always sits on white paper, as it prints.
+   A realistic prehistoric jungle stays fixed behind the page; all text sits on solid sheets above it, so it stays readable. */
 {{FONTS}}
 :root {
   --sky:#dcebf7; --page:#ffffff; --tint:#eef5e6; --ink:#14312f; --muted:#456059; --line:#c3d5d8; --fern:#2c6a3d;
   --sand:#f1d9b4; --on-sand:#3d2a10; --buy:#c4371c; --buy-hover:#a62c14; --on-buy:#ffffff; --focus:#14312f;
-  --air1:#a9d3ee; --air2:#dff0f6; --sun:#fff3c4; --cloud:#ffffff; --smoke:#c9d5dc; --l1:#a5c6d3; --lava:#e98a5c; --l2:#83b3ac; --l3:#5e9a72; --water:#8cc7de; --glint:#c3e4ef; --l4:#9dbb62; --l5:#2c6a3d; --dino:#3f6a43; --dino-far:#5f958d;
+  --back:#8b9a72; --veil:transparent;
   --paper:#ffffff; --paper-ink:#14312f; --shadow:0 18px 40px rgba(20,60,80,.22); --edge:rgba(20,49,47,.75);
   --display:Grandstander, "Chalkboard SE", "Comic Sans MS", system-ui, sans-serif;
   --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -23,15 +23,15 @@
   :root {
     --sky:#12303a; --page:#0d2229; --tint:#14302c; --ink:#edf5f1; --muted:#a9c1bd; --line:#2f5058; --fern:#8fcf8e;
     --sand:#e7c691; --buy:#ff8f66; --buy-hover:#ffa685; --on-buy:#2a0d03; --focus:#ffd48a;
-    --air1:#0b1d33; --air2:#2a4b63; --sun:#f3ecd2; --cloud:#33536b; --smoke:#3d5364; --l1:#274558; --lava:#ff8a4c; --l2:#1f4148; --l3:#17393a; --water:#2f5f78; --glint:#5d8ba0; --l4:#1c4034; --l5:#081a17; --dino:#0d2824; --dino-far:#122f36;
+    --back:#131d15; --veil:rgba(5,16,18,.62);
     --shadow:0 18px 40px rgba(0,0,0,.45); --edge:rgba(255,255,255,.75);
     color-scheme:dark;
   }
 }
 *, *::before, *::after { box-sizing:border-box; }
-html { background:var(--air2); scroll-padding-top:80px; -webkit-text-size-adjust:100%; }
+html { background:var(--back); scroll-padding-top:80px; -webkit-text-size-adjust:100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
-body { margin:0; background:var(--air2); color:var(--ink); font:400 18px/1.6 var(--body); overflow-x:hidden; }
+body { margin:0; background:var(--back); color:var(--ink); font:400 18px/1.6 var(--body); overflow-x:hidden; }
 h1, h2, h3, p, ul, figure { margin:0; }
 ul { padding:0; list-style:none; }
 img { display:block; max-width:100%; height:auto; }
@@ -48,13 +48,9 @@ a:hover { text-decoration-thickness:2px; }
 .cd-sec { margin-block:clamp(88px, 18vh, 170px); }
 .cd-sec > .cd-wrap { width:calc(100% - 40px); max-width:1080px; padding:56px; background:var(--page); border-radius:20px; }
 
-/* Landscape */
+/* Jungle behind the page. It starts below the 68px bar and keeps to the right, so the big dinosaur's head shows beside the page. At night a dark veil lies over it. */
 main, .cd-foot { position:relative; z-index:1; }
-.cd-land { position:fixed; inset:0; z-index:0; background:linear-gradient(var(--air1), var(--air2) 55%); pointer-events:none; }
-.cd-land svg { display:block; width:100%; height:100%; }
-.cd-land .sun { fill:var(--sun); } .cd-land .cl { fill:var(--cloud); opacity:.85; } .cd-land .smoke { fill:var(--smoke); } .cd-land .lava { fill:var(--lava); }
-.cd-land .l1 { fill:var(--l1); } .cd-land .l2 { fill:var(--l2); } .cd-land .l3 { fill:var(--l3); } .cd-land .l4 { fill:var(--l4); } .cd-land .l5 { fill:var(--l5); }
-.cd-land .w { fill:var(--water); } .cd-land .wl { fill:var(--glint); } .cd-land .d { fill:var(--dino); } .cd-land .d2 { fill:var(--dino-far); }
+.cd-land { position:fixed; inset:68px 0 0; z-index:0; background:linear-gradient(var(--veil), var(--veil)), url("{{IMG_JUNGLE}}") 100% 50% / cover var(--back); pointer-events:none; }
 .cd-head { display:grid; gap:12px; max-width:44ch; margin-bottom:32px; }
 .cd-muted { color:var(--muted); }
 
@@ -78,6 +74,7 @@ main, .cd-foot { position:relative; z-index:1; }
 .cd-hero { padding-block:36px 0; }
 .cd-hero .cd-wrap { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 440px); gap:40px; align-items:center; }
 .cd-copy { display:grid; gap:20px; justify-items:start; align-self:start; padding:36px 40px; background:var(--page); border-radius:20px; }
+.cd-kicker { display:block; margin-bottom:12px; font:700 18px/1.3 var(--body); letter-spacing:0; color:var(--fern); }
 .cd-lead { font-size:20px; max-width:36ch; }
 .cd-offer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
 .cd-facts { display:flex; flex-wrap:wrap; gap:4px 22px; color:var(--muted); font-size:16px; }
@@ -110,6 +107,11 @@ html:not(.js) .cd-crayons { display:none; }
 .cd-thumb { display:block; aspect-ratio:184 / 220; border-radius:4px; background:url("{{IMG_SPECIES_1}}") calc(var(--c) * 20%) calc(var(--r) * 50%) / 600% 300%; }
 .cd-thumb--2 { background:url("{{IMG_SPECIES_2}}") calc(var(--c) * 20%) calc(var(--r) * 100%) / 600% 200%; }
 .cd-name { display:block; margin-top:8px; text-align:center; font-weight:700; font-size:16px; line-height:1.25; }
+
+/* Timeline: a large picture hosted by Gumroad, opened in full size in a new tab */
+.cd-time { display:block; max-width:860px; margin-inline:auto; border-radius:6px; box-shadow:var(--shadow); }
+.cd-time img { width:100%; border-radius:6px; background:var(--tint); }
+.cd-time-note { max-width:860px; margin:18px auto 0; }
 
 /* Home and classroom */
 .cd-uses > .cd-wrap { background:var(--tint); }
@@ -176,7 +178,7 @@ html:not(.js) .cd-crayons { display:none; }
 </head>
 <body>
 <a class="cd-skip" href="#main">Skip to content</a>
-<div class="cd-land" aria-hidden="true">{{SVG_LANDSCAPE}}</div>
+<div class="cd-land" aria-hidden="true"></div>
 
 <header class="cd-nav" id="top">
   <div class="cd-wrap">
@@ -188,7 +190,7 @@ html:not(.js) .cd-crayons { display:none; }
         <li><a href="#questions">Questions</a></li>
       </ul>
     </nav>
-    <button type="button" class="cd-buy" data-gumroad-action="buy">Buy <span data-gumroad-field="price">€6.99</span></button>
+    <button type="button" class="cd-buy" data-gumroad-action="buy">Buy <span data-gumroad-field="price">$9.99</span></button>
   </div>
 </header>
 
@@ -196,11 +198,11 @@ html:not(.js) .cd-crayons { display:none; }
 <section class="cd-hero" aria-labelledby="hero-title">
   <div class="cd-wrap">
     <div class="cd-copy">
-      <h1 id="hero-title">The scenery is painted. The dinosaur is up to them.</h1>
+      <h1 id="hero-title"><span class="cd-kicker">Printable dinosaur coloring book</span> The scenery is painted. The dinosaur is up to them.</h1>
       <p class="cd-lead">Color Dino is a printable coloring book of 30 named dinosaurs. Sky, rivers and ferns are already done, and one big dinosaur on every page is left white.</p>
       <div class="cd-offer">
-        <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">€6.99</span></button>
-        <a class="cd-link" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
+        <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">$9.99</span></button>
+        <a class="cd-link" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
       </div>
       <ul class="cd-facts"><li>Instant PDF download</li><li>US Letter and A4</li><li>Ages 6 and up</li></ul>
     </div>
@@ -239,7 +241,7 @@ html:not(.js) .cd-crayons { display:none; }
   <div class="cd-wrap">
     <div class="cd-head">
       <h2 id="species-title">Is their favorite in the book?</h2>
-      <p class="cd-muted">All 30 dinosaurs, each on its own page with its scientific name printed underneath.</p>
+      <p class="cd-muted">30 dinosaur coloring pages, one species on each, with its scientific name printed underneath.</p>
     </div>
     <ul class="cd-grid">
       <li><span class="cd-thumb" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name">Tyranno&shy;saurus</span></li>
@@ -273,6 +275,19 @@ html:not(.js) .cd-crayons { display:none; }
       <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name">Plateo&shy;saurus</span></li>
       <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name">Coelo&shy;physis</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="cd-sec" id="timeline" aria-labelledby="timeline-title">
+  <div class="cd-wrap">
+    <div class="cd-head">
+      <h2 id="timeline-title">When did they live?</h2>
+      <p class="cd-muted">All 30 dinosaurs from the book, in the order they lived, from 214 to 66 million years ago.</p>
+    </div>
+    <a class="cd-time" href="{{URL_TIMELINE_2400}}" target="_blank" rel="noopener">
+      <img src="{{URL_TIMELINE_1200}}" srcset="{{URL_TIMELINE_1200}} 1200w, {{URL_TIMELINE_2400}} 2400w" sizes="(max-width: 940px) 90vw, 860px" width="2400" height="3000" loading="lazy" decoding="async" alt="Timeline of the 30 dinosaurs along a winding road. Triassic: Plateosaurus and Coelophysis. Jurassic: Dilophosaurus, Allosaurus, Brontosaurus, Stegosaurus, Diplodocus, Brachiosaurus, Apatosaurus, Archaeopteryx and Compsognathus. Cretaceous: the other 19, ending with Tyrannosaurus, Triceratops and Ankylosaurus 66 million years ago. Opens in full size.">
+    </a>
+    <p class="cd-muted cd-time-note">Tap the picture to open it in full size. The timeline is shown here only and is not one of the 33 pages in the book.</p>
   </div>
 </section>
 
@@ -325,7 +340,7 @@ html:not(.js) .cd-crayons { display:none; }
       <h2 id="free-title">Print three pages first</h2>
       <p>The free sample has the T-Rex, Triceratops and Stegosaurus pages in US Letter and A4. Pay nothing, or what you like.</p>
     </div>
-    <a class="cd-get" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Get the free sample</a>
+    <a class="cd-get" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Get the free sample</a>
   </div>
 </section>
 
@@ -342,6 +357,14 @@ html:not(.js) .cd-crayons { display:none; }
         <p>Yes, as often as you like for your own family or class. Please don’t resell or share the files.</p>
       </details>
       <details>
+        <summary>How is it different from other dinosaur coloring pages?</summary>
+        <p>The background is already painted in full color, with sky, rivers and ferns. Only the dinosaur is left white, so that is the part your child colors.</p>
+      </details>
+      <details>
+        <summary>Do I need a color printer?</summary>
+        <p>Use one if you can, because the scenery is in color. On a black and white printer it comes out in shades of grey.</p>
+      </details>
+      <details>
         <summary>What age is it for?</summary>
         <p>Kids 6 and up, and dinosaur fans of every age.</p>
       </details>
@@ -356,8 +379,8 @@ html:not(.js) .cd-crayons { display:none; }
 <section class="cd-sec cd-end" aria-labelledby="end-title">
   <div class="cd-wrap">
     <h2 id="end-title">30 dinosaurs, ready to print</h2>
-    <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">€6.99</span></button>
-    <a class="cd-link" href="https://tomnorush.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
+    <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">$9.99</span></button>
+    <a class="cd-link" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
   </div>
 </section>
 </main>
@@ -365,7 +388,7 @@ html:not(.js) .cd-crayons { display:none; }
 <footer class="cd-foot">
   <div class="cd-wrap">
     <p>Color Dino by Tomas Noruševičius. For personal and classroom use.</p>
-    <a href="https://tomnorush.gumroad.com" target="_blank" rel="noopener">More from this creator</a>
+    <a href="https://pixelsdontcry.gumroad.com" target="_blank" rel="noopener">More from this creator</a>
   </div>
 </footer>
 
