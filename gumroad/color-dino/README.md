@@ -33,7 +33,7 @@ Gumroad refuses a page over 500,000 characters, so the build fails above that. T
 
 ## Publish
 
-Last published on 31 December 2026, with the listing text in `listing.md`.
+Last published on 1 January 2027 (this page, design 9).
 
 Before publishing, check that the product's files are exactly the US Letter and A4 PDFs the page promises. `publish` replaces the page that is live, and its JSON answer holds the old one in `.previous_custom_html`. Keep that file: it is the way back.
 
