@@ -25,13 +25,12 @@ const PAGES = {
   },
   "color-dino": {
     dir: "gumroad/color-dino",
-    images: { TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES_1: "species-1.webp", SPECIES_2: "species-2.webp", BONUS: "bonus.webp" },
-    svg: { LANDSCAPE: "landscape.svg" }, // drawn in the page itself, so it can follow light and dark
+    images: { JUNGLE: "jungle.webp", TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES_1: "species-1.webp", SPECIES_2: "species-2.webp", BONUS: "bonus.webp" },
   },
 };
 
 function build(name) {
-  const { dir, images, svg = {} } = PAGES[name];
+  const { dir, images } = PAGES[name];
   const src = read(`${dir}/landing.src.html`);
   const fonts = read(`${dir}/assets/fonts.css`);
 
@@ -49,7 +48,6 @@ function build(name) {
     if (uri.length >= MAX_IMAGE_CHARS) throw new Error(`${name}: ${file} is ${uri.length} characters inlined, over Gumroad's limit of ${MAX_IMAGE_CHARS} for one image`);
     out = out.replace(`{{IMG_${key}}}`, () => uri);
   }
-  for (const [key, file] of Object.entries(svg)) out = out.replace(`{{SVG_${key}}}`, () => read(`${dir}/assets/${file}`).trim());
 
   const left = out.match(/\{\{[A-Z_]+\}\}/g);
   if (left) throw new Error(`${name}: unfilled placeholders: ${left.join(", ")}`);
