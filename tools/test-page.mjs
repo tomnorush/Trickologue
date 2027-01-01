@@ -8,7 +8,7 @@
 // Screenshots go to tools/out/.
 //
 // Needs Playwright:  npm i --no-save playwright   (or set NODE_PATH to a global install)
-// Usage:             node tools/build.mjs && node tools/test-page.mjs
+// Usage:             npm ci && node tools/build.mjs && node tools/test-page.mjs
 import { readFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
@@ -245,6 +245,34 @@ async function walkthrough(page, label, sync, hasBookText) {
     return { ...s, landed: Object.fromEntries(s.landed.map((id) => [id, true])) };
   };
   await walkthrough(page, "android", sync, pageHasBook);
+
+  // The same walk without what the browser of an Android 5.0 phone lacks.
+  appFile = "";
+  const removeNew = () => {
+    for (const k of ["find", "findIndex", "includes", "flatMap"]) delete Array.prototype[k];
+    delete Object.assign;
+    delete Element.prototype.closest;
+  };
+  const oldPage = await context.newPage();
+  await oldPage.addInitScript(removeNew);
+  await oldPage.goto(pathToFileURL(pageFile).href);
+  await walkthrough(oldPage, "android-old", sync, pageHasBook);
+  await oldPage.close();
+
+  // Without Set and Array.from too. Playwright's own clicks need the real one, so this page clicks by script.
+  const noSet = await context.newPage();
+  await noSet.addInitScript(removeNew);
+  await noSet.addInitScript(() => { delete window.Set; delete Array.from; });
+  await noSet.goto(pathToFileURL(pageFile).href);
+  const ticks = await noSet.evaluate(() => {
+    const ids = ["t-level1_kick_front", "t-level1_kick_back", "t-level1_kick_front"];
+    return ids.map((id) => { document.getElementById(id).click(); return JSON.parse(window.tqSnapshot()).landed; });
+  });
+  assert.equal(await noSet.evaluate(() => /native/.test(String(window.Set))), false, "the page brought its own Set");
+  assert.deepEqual(ticks, [["level1.kick.front"], ["level1.kick.front", "level1.kick.back"], ["level1.kick.back"]]);
+  await noSet.close();
+  appFile = await page.evaluate(() => window.tqSnapshot());
+
   // Reset: two taps, own tricks stay.
   await page.click("[data-reset]");
   assert.match(await text(page, "[data-reset]"), /TAP AGAIN TO RESET/i);

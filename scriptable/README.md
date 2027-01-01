@@ -51,6 +51,7 @@ node tools/build.mjs --full                                      # writes dist/T
 The script is built from `src/main.js`, the page in `../app/` and the shared data in `../data/`:
 
 ```sh
+npm ci                           # once: the compiler the Android page needs
 node tools/build.mjs             # writes scriptable/Trickologue.js and the Android page
 node tools/test-scriptable.mjs   # runs the script against a stand-in for the Scriptable API
 node tools/test-page.mjs         # drives the page in headless Chrome (needs Playwright)

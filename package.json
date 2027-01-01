@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "description": "Build tools for Trickologue. The apps themselves use no packages.",
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

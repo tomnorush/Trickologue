@@ -223,7 +223,13 @@ function pageMain(D, core) {
   function levelBadge(done, total, numeral, lg) {
     const p = total ? done / total : 0;
     const cls = "level" + (lg ? " lg" : "") + (total && done === total ? " done" : "");
-    return '<span class="' + cls + '" style="--p:' + p.toFixed(3) + '">' + esc(numeral) + "</span>";
+    // A 4px ring: the grey track, and the gold arc as one dash along it.
+    const size = lg ? 88 : 52;
+    const r = size / 2 - 2;
+    const round = 2 * Math.PI * r;
+    const ring = (c, dash) => '<circle class="' + c + '" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke-width="4"' + dash + "/>";
+    return '<span class="' + cls + '"><svg viewBox="0 0 ' + size + " " + size + '" aria-hidden="true">' + ring("track", "") +
+      (p ? ring("arc", ' stroke-dasharray="' + (p * round).toFixed(2) + " " + round.toFixed(2) + '"') : "") + "</svg>" + esc(numeral) + "</span>";
   }
 
   function detailOf(tr) {
@@ -291,15 +297,14 @@ function pageMain(D, core) {
     h += "<main>";
     h += '<section class="summary"><p class="sub">' + esc(T.appSubtitle) + "</p>";
     h += '<div class="overall"><span class="label">' + esc(T.overall) + '</span><p class="big">' + doneAll + " <small>/ " + allT.length + "</small></p></div>";
-    h += '<div class="progress" style="--p:' + (allT.length ? doneAll / allT.length : 0).toFixed(3) + '"><i></i></div>';
+    h += '<div class="progress"><i style="width:' + (allT.length ? 100 * doneAll / allT.length : 0).toFixed(1) + '%"></i></div>';
     if (nx) {
       h += '<button class="next" data-goto="' + esc(nx.trick.id) + '"><span class="label">' + esc(T.nextTrick) + " · " +
         esc(levelName(nx.lvl)) + " · " + esc(T.families[nx.fam.id] || nx.fam.id) + "</span><b>" + esc(nx.trick.name) + "</b></button>";
     } else {
       h += '<p class="note">' + esc(T.allLanded) + "</p>";
     }
-    const n = cur.levels.length <= 5 ? cur.levels.length : 4;
-    h += '<div class="rings" style="--n:' + n + '">' + cur.levels.map((l) => {
+    h += '<div class="rings' + (cur.levels.length === 5 ? " five" : "") + '">' + cur.levels.map((l) => {
       const ts = l.families.flatMap((f) => f.tricks);
       return '<button class="ringbtn" data-goto-level="' + esc(l.id) + '" aria-label="' + esc(levelName(l)) + '">' +
         levelBadge(count(ts), ts.length, l.numeral) + '<span class="label">' + count(ts) + " / " + ts.length + "</span></button>";
@@ -550,11 +555,14 @@ function pageMain(D, core) {
       }
     }
   });
-  document.addEventListener("input", (e) => {
+  function onInput(e) {
     if (!form || !e.target.name || !(e.target.name in form)) return;
     form[e.target.name] = e.target.value;
     if (e.target.name === "set") renderForm();
-  });
+  }
+  document.addEventListener("input", onInput);
+  // Older browsers report a picked option only as "change".
+  document.addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onInput(e); });
   document.addEventListener("submit", (e) => {
     e.preventDefault();
     if (form) saveForm();

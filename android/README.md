@@ -6,7 +6,7 @@ The same tracker as the Scriptable script, as an Android app: all four levels an
 - **Progress** is kept in the app's own `progress.json` (ticks, language, the tricks and levels you added). Android's backup carries it to a new phone.
   If that file is ever damaged, the app starts empty and keeps the damaged one as `progress-damaged-….json`.
 - **Links** to booking and the book open in the browser.
-- Android 8.0 or later.
+- Android 5.0 or later, including phones whose built-in browser (WebView) was never updated. `tools/build.mjs` rewrites the page for them: ES5 script, `app/old-android.js` for missing functions, and styles without variables.
 
 ## Get the APK
 
@@ -21,6 +21,7 @@ That APK is built from the public sources, so trick descriptions point to the bo
 You need Node 22, a JDK 17 or later and the Android SDK (platform 35, build-tools 35).
 
 ```sh
+npm ci                          # once: the compiler that rewrites the page for old phones
 node tools/build.mjs            # writes android/app/src/main/assets/index.html
 cd android
 ./gradlew assembleDebug         # app/build/outputs/apk/debug/app-debug.apk
@@ -44,4 +45,4 @@ Keep the keystore and its passwords out of the repository and backed up: every l
 
 - Home-screen widgets (the Scriptable script has them).
 - Moving progress between the iPhone and Android versions.
-- It has been built and its page tested in Chrome with a stand-in for the app bridge, but not yet run on a phone.
+- Every build runs on Android 5.0 and 7.0 emulators with the WebView they shipped with (`tools/test-android.mjs`, which also works with a phone on USB). It has not been run on a physical phone yet.
