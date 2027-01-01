@@ -19,7 +19,7 @@ const BUILD = "2027-01-01";
 
 const LINKS = {
   training: "https://calendly.com/tomas-norusevicius/akro",
-  book: "https://tomnorush.gumroad.com/l/jlpas",
+  book: "https://pixelsdontcry.gumroad.com/l/jlpas",
   instagram: "https://www.instagram.com/trickologue/",
 };
 const SCHEME = "trickologue://";
