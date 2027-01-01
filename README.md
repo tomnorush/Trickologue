@@ -20,7 +20,7 @@ Every trick, in order. A tricking progression system by Tomas Noruševičius: fo
 ## Live versions
 
 - Web app: https://trickologue.lovable.app
-- Book and app: https://tomnorush.gumroad.com/l/jlpas
+- Book and app: https://pixelsdontcry.gumroad.com/l/jlpas
 - Trainings in Vilnius: https://calendly.com/tomas-norusevicius/akro
 
 The book's text and illustrations are not in this repository; it is public. Builds that carry the book's trick descriptions are made locally with `node tools/build.mjs --full` and are git-ignored.

@@ -50,7 +50,7 @@ const pageFn = read("app/page.js").trim();
 const css = read("app/page.css").trim();
 const links = {
   training: "https://calendly.com/tomas-norusevicius/akro",
-  book: "https://tomnorush.gumroad.com/l/jlpas",
+  book: "https://pixelsdontcry.gumroad.com/l/jlpas",
   instagram: "https://www.instagram.com/trickologue/",
 };
 
