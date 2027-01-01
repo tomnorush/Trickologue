@@ -59,6 +59,8 @@ On the live page, also switch to LT, finish the quiz and check that the result's
 
 ## Book page (jlpas)
 
-`book-landing.html` is the custom page of the €42 book, saved from the live page on 1 January 2027 with its store links fixed: after the store moved from `tomnorush` to `pixelsdontcry`, the "book + app" and "app" buttons opened Gumroad's 404 page. Publish it with the same commands, using `jlpas`.
+The €42 book also has a custom page. Its source is not in this repository. Since the store moved from `tomnorush` to `pixelsdontcry`, its "book + app" and "app" buttons open Gumroad's 404 page.
 
-If the store's username changes again, replace it in `landing.src.html`, `book-landing.html` and `scriptable/src/main.js`, rebuild, and publish both pages. Gumroad does not redirect the old address.
+To fix it, take the original HTML (the local source file, or the page as the Gumroad CLI or a plain `curl` of `https://pixelsdontcry.gumroad.com/l/jlpas/landing/embed` returns it, minus the scripts Gumroad adds). Do not use a copy saved from a browser: that loses every CSS `background: var(...)` and shows the hidden live price. Then replace `tomnorush.gumroad.com` with `pixelsdontcry.gumroad.com`, preview, compare with the live page, and publish as above with `jlpas`.
+
+If the store's username changes again, replace it in `landing.src.html`, the book page and `scriptable/src/main.js`, rebuild, and publish both pages. Gumroad does not redirect the old address.
