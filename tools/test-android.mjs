@@ -68,8 +68,8 @@ async function openApp() {
 const total = (run) => run("return document.querySelector('.big').textContent.replace(/\\s+/g,' ')");
 const click = (run, sel) => run(`document.querySelector(${JSON.stringify(sel)}).click()`);
 const shot = (name) => {
-  adb("shell", "screencap", "-p", "/sdcard/tq.png");
-  adb("pull", "/sdcard/tq.png", join(outDir, name));
+  adb("shell", "screencap", "-p", "/data/local/tmp/tq.png");
+  adb("pull", "/data/local/tmp/tq.png", join(outDir, name));
 };
 
 const sdk = adb("shell", "getprop", "ro.build.version.sdk");
