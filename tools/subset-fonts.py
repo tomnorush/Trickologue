@@ -32,8 +32,7 @@ PAGES = {
     },
     "color-dino": {
         "dir": ROOT / "gumroad" / "color-dino",
-        "css": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700"
-        "&family=Grandstander:wght@700&display=swap",
+        "css": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Special+Elite&display=swap",
         "base": ASCII + "\u00a0\u00ad–’“”…€£ūčšŠ",
     },
 }

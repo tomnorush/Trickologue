@@ -6,179 +6,212 @@
 <title>Color Dino: Printable Dinosaur Coloring Book (30 Species)</title>
 <meta name="description" content="30 printable dinosaur coloring pages for kids 6 and up. The scenery is painted; one big dinosaur on each page is left white to color.">
 <style>
-/* Color Dino Gumroad page. Colors come from the artwork: sky, lagoon, fern, sandy path. The one loud color is the crayon red of the buy button.
-   Light by default; dark (the jungle at night) follows the viewer's setting. The artwork always sits on white paper, as it prints.
-   A realistic prehistoric jungle stays fixed behind the page; all text sits on solid sheets above it, so it stays readable. */
+/* Color Dino Gumroad page, "Sunlit Resin Fieldbook": paper sheets laid over a bright painted landscape. Typewriter headings, one apricot button.
+   Light only, on purpose. The scenery behind the page never holds a dinosaur; dinosaurs appear only on the pages of the book. */
 {{FONTS}}
 :root {
-  --sky:#dcebf7; --page:#ffffff; --tint:#eef5e6; --ink:#14312f; --muted:#456059; --line:#c3d5d8; --fern:#2c6a3d;
-  --sand:#f1d9b4; --on-sand:#3d2a10; --buy:#c4371c; --buy-hover:#a62c14; --on-buy:#ffffff; --focus:#14312f;
-  --back:#8b9a72; --veil:transparent;
-  --paper:#ffffff; --paper-ink:#14312f; --shadow:0 18px 40px rgba(20,60,80,.22); --edge:rgba(20,49,47,.75);
-  --display:Grandstander, "Chalkboard SE", "Comic Sans MS", system-ui, sans-serif;
-  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --paper:#f8f3e7; --white:#fffdf8; --sky:#d9eff1; --ink:#2d4140; --muted:#4a625a; --fern:#4b6e54; --line:rgba(45,65,64,.24); --apricot:#f0a27f; --edge:rgba(45,65,64,.75);
+  --display:"Special Elite", "Courier New", monospace; --body:"DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sheet:0 5px 0 rgba(190,185,164,.7), 0 20px 34px rgba(46,70,60,.2);
+  --grain:repeating-linear-gradient(0deg, rgba(90,112,92,.05) 0 1px, transparent 1px 7px);
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sky:#12303a; --page:#0d2229; --tint:#14302c; --ink:#edf5f1; --muted:#a9c1bd; --line:#2f5058; --fern:#8fcf8e;
-    --sand:#e7c691; --buy:#ff8f66; --buy-hover:#ffa685; --on-buy:#2a0d03; --focus:#ffd48a;
-    --back:#131d15; --veil:rgba(5,16,18,.62);
-    --shadow:0 18px 40px rgba(0,0,0,.45); --edge:rgba(255,255,255,.75);
-    color-scheme:dark;
-  }
-}
 *, *::before, *::after { box-sizing:border-box; }
-html { background:var(--back); scroll-padding-top:80px; -webkit-text-size-adjust:100%; }
+html { background:var(--paper); scroll-padding-top:84px; -webkit-text-size-adjust:100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
-body { margin:0; background:var(--back); color:var(--ink); font:400 18px/1.6 var(--body); overflow-x:hidden; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 17px/1.65 var(--body); }
 h1, h2, h3, p, ul, figure { margin:0; }
 ul { padding:0; list-style:none; }
 img { display:block; max-width:100%; height:auto; }
-h1, h2, h3 { font-family:var(--display); font-weight:700; text-wrap:balance; }
-h1 { font-size:clamp(36px, 4.2vw, 50px); line-height:1.04; letter-spacing:-.01em; }
-h2 { font-size:clamp(29px, 3.6vw, 42px); line-height:1.12; }
-h3 { font-size:23px; line-height:1.25; }
-a { color:inherit; text-underline-offset:.18em; }
+h1, h2, h3 { font-family:var(--display); font-weight:400; text-wrap:balance; }
+h1 { font-size:clamp(38px, 3.6vw, 47px); line-height:1.06; letter-spacing:-.045em; }
+h2 { font-size:clamp(31px, 3.4vw, 45px); line-height:1.12; letter-spacing:-.04em; }
+h3 { font-size:26px; line-height:1.2; letter-spacing:-.02em; }
+a { color:inherit; text-underline-offset:.28em; }
 a:hover { text-decoration-thickness:2px; }
-:focus-visible { outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
-.cd-skip { position:absolute; left:-999px; top:8px; z-index:10; padding:10px 16px; background:var(--ink); color:var(--page); border-radius:8px; }
+:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
+.cd-skip { position:absolute; left:-999px; top:8px; z-index:10; padding:10px 16px; background:var(--ink); color:var(--white); }
 .cd-skip:focus { left:8px; }
-.cd-wrap { width:100%; max-width:1160px; margin:0 auto; padding-inline:20px; }
-.cd-sec { margin-block:clamp(88px, 18vh, 170px); }
-.cd-sec > .cd-wrap { width:calc(100% - 40px); max-width:1080px; padding:56px; background:var(--page); border-radius:20px; }
-
-/* Jungle behind the page. It starts below the 68px bar and keeps to the right, so the big dinosaur's head shows beside the page. At night a dark veil lies over it. */
-main, .cd-foot { position:relative; z-index:1; }
-.cd-land { position:fixed; inset:68px 0 0; z-index:0; background:linear-gradient(var(--veil), var(--veil)), url("{{IMG_JUNGLE}}") 100% 50% / cover var(--back); pointer-events:none; }
-.cd-head { display:grid; gap:12px; max-width:44ch; margin-bottom:32px; }
+.cd-wrap { width:100%; max-width:1280px; margin:0 auto; padding-inline:24px; }
+.cd-eyebrow { display:block; margin-bottom:14px; color:var(--fern); font:700 13px/1.4 var(--body); letter-spacing:.12em; text-transform:uppercase; }
 .cd-muted { color:var(--muted); }
+.cd-scene { background:var(--sky) url("{{IMG_SCENERY}}") 50% 100% / cover no-repeat; }
 
-/* Buttons */
-.cd-buy { display:inline-flex; align-items:center; justify-content:center; gap:.3em; min-height:56px; padding:8px 28px; border:0; border-radius:14px; background:var(--buy); color:var(--on-buy); font:700 20px/1.2 var(--body); text-decoration:none; text-align:center; cursor:pointer; }
-.cd-buy:hover { background:var(--buy-hover); }
-.cd-buy:active { transform:translateY(1px); }
+/* Buttons: a raised edge that presses down */
+.cd-buy { display:inline-flex; align-items:center; justify-content:center; gap:.3em; min-height:60px; padding:8px 26px; border:2px solid var(--ink); border-radius:4px; background:var(--apricot); color:var(--ink); box-shadow:0 6px 0 var(--ink); font:700 18px/1.2 var(--body); text-decoration:none; text-align:center; cursor:pointer; transition:transform .12s, box-shadow .12s; }
+.cd-buy:hover { transform:translateY(3px); box-shadow:0 3px 0 var(--ink); }
+.cd-buy:active { transform:translateY(6px); box-shadow:0 0 0 var(--ink); }
 .cd-link { display:inline-flex; align-items:center; min-height:44px; font-weight:700; }
 
 /* Nav */
-.cd-nav { position:sticky; top:0; z-index:5; background:var(--page); }
-.cd-nav .cd-wrap { display:flex; align-items:center; gap:28px; min-height:68px; }
-.cd-logo { display:inline-flex; align-items:center; min-height:44px; font:700 25px/1 var(--display); text-decoration:none; white-space:nowrap; }
+.cd-nav { position:sticky; top:0; z-index:5; background:#e7f5f4; }
+.cd-nav .cd-wrap { display:flex; align-items:center; gap:30px; min-height:72px; }
+.cd-logo { display:inline-flex; align-items:center; gap:13px; min-height:44px; font:400 27px/1 var(--display); letter-spacing:-.04em; text-decoration:none; white-space:nowrap; }
+.cd-logo::before { content:""; width:34px; height:34px; border:2px solid var(--ink); border-radius:50%; background:radial-gradient(circle at 32% 28%, #fff 0 12%, #d4e9d9 40%, #a6cba9); box-shadow:3px 4px 0 rgba(45,65,64,.15); }
 .cd-nav nav { margin-left:auto; }
-.cd-nav ul { display:flex; gap:24px; }
-.cd-nav li a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+.cd-nav ul { display:flex; gap:26px; }
+.cd-nav li a { display:inline-flex; align-items:center; min-height:44px; font-size:16px; text-decoration:none; }
 .cd-nav li a:hover { text-decoration:underline; }
-.cd-nav .cd-buy { min-height:44px; padding:4px 18px; border-radius:11px; font-size:16px; white-space:nowrap; }
+.cd-nav .cd-buy { min-height:44px; padding:4px 16px; font-size:16px; box-shadow:0 4px 0 var(--ink); white-space:nowrap; }
 
-/* Hero: words on the left, a real page from the book on the right */
-.cd-hero { padding-block:36px 0; }
-.cd-hero .cd-wrap { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 440px); gap:40px; align-items:center; }
-.cd-copy { display:grid; gap:20px; justify-items:start; align-self:start; padding:36px 40px; background:var(--page); border-radius:20px; }
-.cd-kicker { display:block; margin-bottom:12px; font:700 18px/1.3 var(--body); letter-spacing:0; color:var(--fern); }
-.cd-lead { font-size:20px; max-width:36ch; }
-.cd-offer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
-.cd-facts { display:flex; flex-wrap:wrap; gap:4px 22px; color:var(--muted); font-size:16px; }
+/* Hero: crayons, the page to color, the words */
+.cd-hero { position:relative; overflow:hidden; padding-block:34px 62px; }
+.cd-hero::before { content:""; position:absolute; top:-46px; left:calc(50% + 300px); width:210px; height:210px; border-radius:50%; background:radial-gradient(circle at 34% 26%, #fffdf5 0 5%, #f8e8bf 13%, #f0cfa0 55%, #d9aa7f); box-shadow:14px 20px 30px rgba(80,112,95,.09); }
+.cd-hero .cd-wrap { position:relative; display:grid; grid-template:"side page copy" 1fr / 262px minmax(0, 1fr) 372px; gap:44px; align-items:center; }
+.cd-copy { grid-area:copy; align-self:end; padding:32px 30px 30px; background:var(--grain), var(--paper); box-shadow:7px 9px 0 rgba(255,255,255,.5), 0 15px 32px rgba(45,65,64,.14); }
+.cd-copy h1 span { color:var(--fern); }
+.cd-lead { margin:20px 0 24px; }
+.cd-copy .cd-buy, .cd-copy .cd-link { display:flex; width:100%; }
+.cd-copy .cd-link { width:fit-content; margin-top:16px; }
+.cd-facts { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:10px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
 
-.cd-sheet { padding:14px 14px 0; background:var(--paper); color:var(--paper-ink); border-radius:4px; box-shadow:var(--shadow); }
+.cd-stage { grid-area:page; position:relative; width:100%; max-width:530px; margin-inline:auto; }
+.cd-stage::before, .cd-stage::after { content:""; position:absolute; inset:8px -10px -12px 10px; background:linear-gradient(135deg, #fffefa, #e9e5d9); box-shadow:0 20px 34px rgba(54,80,66,.16); transform:rotate(2.6deg); }
+.cd-stage::after { inset:4px -4px -6px 4px; transform:rotate(1deg); box-shadow:none; background:#f4efe2; }
+.cd-sheet { position:relative; z-index:1; padding:14px 14px 0; background:var(--white); box-shadow:var(--sheet); transform:rotate(-1.4deg); }
 .cd-art { position:relative; }
 .cd-art img { width:100%; }
 .cd-art.can-tap { cursor:pointer; }
 .cd-art canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:multiply; --mask:url("{{IMG_TREX_MASK}}"); -webkit-mask:var(--mask) 0 0 / 100% 100% no-repeat; mask:var(--mask) 0 0 / 100% 100% no-repeat; }
-.cd-sheet figcaption { padding:9px 0 11px; text-align:center; font:700 19px/1.2 var(--display); }
+.cd-sheet figcaption { padding:12px 0 9px; text-align:center; font:400 20px/1.2 var(--display); }
+
+.cd-side { grid-area:side; }
+.cd-note { padding:18px 20px; background:var(--paper); border-left:3px solid var(--fern); font-size:16px; line-height:1.5; }
+.cd-note b { display:block; font:400 46px/1 var(--display); }
 html:not(.js) .cd-crayons { display:none; }
-.cd-crayons { margin-top:20px; padding:8px 10px 10px; background:var(--page); border-radius:20px; }
-.cd-crayons p { text-align:center; font-size:17px; line-height:1.4; min-height:2.8em; display:grid; align-items:end; }
-.cd-box { display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); gap:16px 2px; margin-top:16px; }
+.cd-crayons { margin-top:22px; padding:16px 14px 10px; background:var(--grain), var(--white); box-shadow:var(--sheet); }
+.cd-crayons p { display:grid; align-items:center; min-height:4.2em; text-align:center; font-weight:700; font-size:16px; line-height:1.4; }
+.cd-box { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:20px 2px; margin-top:20px; }
 /* A crayon: point, wrapper, two bands. The picked one stands taller. */
 .cd-crayon { position:relative; height:92px; filter:drop-shadow(0 0 1px var(--edge)); padding:0; border:0; background:none; cursor:pointer; transition:transform .18s ease-out; }
 .cd-crayon::before { content:""; position:absolute; left:50%; top:0; width:18px; height:26px; margin-left:-9px; background:var(--k); clip-path:polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
 .cd-crayon::after { content:""; position:absolute; left:50%; top:25px; bottom:0; width:30px; margin-left:-15px; border-radius:4px; background:linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 9px / 100% 4px no-repeat, linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)) 0 calc(100% - 9px) / 100% 4px no-repeat, linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(0,0,0,.16)) var(--k); }
 .cd-crayon:hover { transform:translateY(-4px); }
 .cd-crayon[aria-pressed="true"] { transform:translateY(-12px); }
-.cd-tools { padding-inline:6px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; margin-top:12px; }
-.cd-save { min-height:44px; padding:4px 18px; border:2px solid var(--ink); border-radius:11px; background:none; color:var(--ink); font:700 16px/1.2 var(--body); cursor:pointer; }
-.cd-save:hover { background:var(--ink); color:var(--page); }
-.cd-reset { min-height:44px; padding:0 4px; border:0; background:none; color:var(--ink); font:400 16px/1.2 var(--body); text-decoration:underline; text-underline-offset:.18em; cursor:pointer; }
+.cd-tools { display:grid; justify-items:center; gap:2px; margin-top:16px; }
+.cd-save { width:100%; min-height:44px; padding:4px 16px; border:2px solid var(--ink); border-radius:4px; background:none; color:var(--ink); font:700 16px/1.2 var(--body); cursor:pointer; }
+.cd-save:hover { background:var(--ink); color:var(--white); }
+.cd-reset { min-height:44px; padding:0 4px; border:0; background:none; color:var(--ink); font:400 16px/1.2 var(--body); text-decoration:underline; text-underline-offset:.2em; cursor:pointer; }
 .cd-reset[disabled] { visibility:hidden; }
-@media (prefers-reduced-motion: reduce) { .cd-crayon { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .cd-crayon, .cd-buy { transition:none; } }
+
+/* Sections */
+.cd-sec { padding-block:clamp(64px, 8vw, 104px); background:var(--grain), var(--paper); }
+.cd-air { background:linear-gradient(130deg, #e4f0e7, #dfeeee 48%, #d4e9e8); }
+.cd-head { display:flex; align-items:end; justify-content:space-between; gap:16px 48px; margin-bottom:46px; }
+.cd-head > p { max-width:42ch; }
 
 /* Species: two sheets of thumbnails, 6 x 3 and 6 x 2, because Gumroad refuses an inlined image over 200,000 characters */
-.cd-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:26px 18px; }
-.cd-thumb { display:block; aspect-ratio:184 / 220; border-radius:4px; background:url("{{IMG_SPECIES_1}}") calc(var(--c) * 20%) calc(var(--r) * 50%) / 600% 300%; }
+.cd-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:34px 38px; }
+.cd-thumb { display:block; aspect-ratio:184 / 220; background:url("{{IMG_SPECIES_1}}") calc(var(--c) * 20%) calc(var(--r) * 50%) / 600% 300%; box-shadow:3px 6px 10px rgba(47,64,51,.2); }
 .cd-thumb--2 { background:url("{{IMG_SPECIES_2}}") calc(var(--c) * 20%) calc(var(--r) * 100%) / 600% 200%; }
-.cd-name { display:block; margin-top:8px; text-align:center; font-weight:700; font-size:16px; line-height:1.25; }
+.cd-grid li:nth-child(3n+1) .cd-thumb { transform:rotate(-1.3deg); }
+.cd-grid li:nth-child(3n+2) .cd-thumb { transform:rotate(1deg); }
+.cd-grid li:nth-child(3n) .cd-thumb { transform:rotate(-.5deg); }
+.cd-name { display:block; margin-top:12px; text-align:center; font-weight:700; font-size:15px; line-height:1.25; }
+.cd-name b { color:var(--fern); font:400 13px/1 var(--display); }
 
 /* Timeline: a large picture hosted by Gumroad, opened in full size in a new tab */
-.cd-time { display:block; max-width:860px; margin-inline:auto; border-radius:6px; box-shadow:var(--shadow); }
-.cd-time img { width:100%; border-radius:6px; background:var(--tint); }
-.cd-time-note { max-width:860px; margin:18px auto 0; }
-
-/* Home and classroom */
-.cd-uses > .cd-wrap { background:var(--tint); }
-.cd-two { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:40px 72px; }
-.cd-two h2 { margin-bottom:18px; }
-.cd-list { display:grid; gap:14px; }
-.cd-list li { position:relative; padding-left:30px; }
-.cd-list li::before { content:""; position:absolute; left:2px; top:.42em; width:13px; height:13px; border-radius:3px 9px 3px 9px; background:var(--fern); }
+.cd-when { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 8fr); gap:40px 72px; align-items:start; }
+.cd-when > div { position:sticky; top:110px; }
+.cd-when h2 + p { margin-top:22px; }
+.cd-when p + p { margin-top:16px; }
+.cd-time { display:block; position:relative; padding:14px; background:var(--white); box-shadow:14px 16px 0 rgba(255,255,255,.55), var(--sheet); }
+.cd-time img { width:100%; background:#e4f0e7; }
 
 /* Download */
-.cd-pack { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:40px 64px; align-items:center; }
-.cd-bonus { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; }
-.cd-bonus span { display:block; aspect-ratio:4 / 5; border-radius:4px; box-shadow:var(--shadow); background:url("{{IMG_BONUS}}") calc(var(--c) * 50%) 0 / 300% 100%; }
-.cd-bonus figcaption { margin-top:12px; font-size:16px; line-height:1.35; text-align:center; }
+.cd-pack { display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:48px 72px; align-items:center; }
+.cd-bonus { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:30px; }
+.cd-bonus span { display:block; aspect-ratio:4 / 5; border:8px solid var(--white); box-shadow:var(--sheet); background:url("{{IMG_BONUS}}") calc(var(--c) * 50%) 0 / 300% 100%; }
+.cd-bonus figure:nth-child(1) span { transform:rotate(-2.2deg); }
+.cd-bonus figure:nth-child(2) span { transform:rotate(1.8deg); }
+.cd-bonus figure:nth-child(3) span { transform:rotate(-1.2deg); }
+.cd-bonus figcaption { margin-top:20px; font:400 16px/1.3 var(--display); text-align:center; }
+.cd-free { padding:28px 30px; background:var(--paper); border-left:3px solid var(--fern); box-shadow:5px 7px 0 rgba(255,255,255,.55), 0 12px 24px rgba(45,65,64,.1); }
+.cd-free p { margin-top:8px; }
+.cd-three { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; max-width:330px; margin:20px 0 10px; }
+.cd-three span { border:4px solid var(--white); }
+.cd-strip { display:grid; grid-template-columns:repeat(5, auto); margin-top:56px; padding:16px 0; background:var(--paper); font-size:15px; line-height:1.4; }
+.cd-strip li { padding:2px 22px; }
+.cd-strip li + li { border-left:1px solid var(--line); }
+.cd-strip b { display:block; font:400 19px/1.3 var(--display); }
 
-/* Free sample */
-.cd-free > .cd-wrap { background:var(--sand); color:var(--on-sand); --focus:#3d2a10; }
-.cd-free .cd-wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 48px; }
-.cd-free p { max-width:54ch; margin-top:8px; }
-.cd-get { display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:8px 26px; border:2px solid currentColor; border-radius:14px; font-weight:700; text-decoration:none; text-align:center; }
-.cd-get:hover { background:var(--on-sand); color:var(--sand); }
-
-/* Questions */
-.cd-faq { max-width:760px; }
+/* Home, classroom, questions */
+.cd-two { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:48px 80px; }
+.cd-two h2 { margin-bottom:22px; }
+.cd-uses h3 { margin-bottom:14px; }
+.cd-uses div + div { margin-top:34px; }
+.cd-list { display:grid; gap:10px; }
+.cd-list li { position:relative; padding-left:28px; }
+.cd-list li::before { content:""; position:absolute; left:2px; top:.5em; width:12px; height:12px; border:2px solid var(--fern); border-radius:50%; background:#b7d7ae; }
 .cd-faq details { border-top:1px solid var(--line); }
 .cd-faq details:last-child { border-bottom:1px solid var(--line); }
-.cd-faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; padding-block:12px; font-weight:700; cursor:pointer; list-style:none; }
+.cd-faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:58px; padding-block:10px; font-weight:700; line-height:1.4; cursor:pointer; list-style:none; }
 .cd-faq summary::-webkit-details-marker { display:none; }
-.cd-faq summary::after { content:"+"; flex:none; font:700 26px/1 var(--display); color:var(--fern); }
+.cd-faq summary::after { content:"+"; flex:none; font:400 26px/1 var(--display); color:var(--fern); }
 .cd-faq details[open] summary::after { content:"–"; }
-.cd-faq details p { padding-bottom:20px; max-width:62ch; }
+.cd-faq details p { padding-bottom:20px; }
 
 /* Close */
-.cd-end .cd-wrap { display:grid; gap:20px; justify-items:center; text-align:center; }
-.cd-foot { padding-block:28px; background:var(--page); color:var(--muted); font-size:16px; }
+.cd-end { padding:84px 24px 150px; }
+.cd-end .cd-wrap { max-width:1080px; padding:44px 48px; background:var(--grain), var(--paper); box-shadow:7px 9px 0 rgba(255,255,255,.5), 0 15px 32px rgba(45,65,64,.14); display:flex; align-items:center; justify-content:space-between; gap:32px 64px; }
+.cd-end h2 { margin-bottom:12px; }
+.cd-offer { flex:none; display:grid; justify-items:center; gap:14px; }
+.cd-foot { padding-block:24px; border-top:8px solid var(--ink); background:var(--paper); color:var(--muted); font-size:16px; }
 .cd-foot .cd-wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 32px; }
 .cd-foot a { display:inline-flex; align-items:center; min-height:44px; }
 
-@media (max-width: 960px) {
-  .cd-hero .cd-wrap { grid-template-columns:minmax(0, 1fr); gap:28px; }
-  .cd-stage { width:100%; max-width:460px; margin-inline:auto; }
-  .cd-grid { grid-template-columns:repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1180px) {
+  .cd-hero .cd-wrap { grid-template:"page copy" auto "side copy" 1fr / minmax(0, 1fr) 372px; gap:34px 44px; align-items:start; }
+  .cd-note { display:none; }
+  .cd-side { width:100%; max-width:530px; margin-inline:auto; }
+  .cd-copy { align-self:start; }
+  .cd-box { grid-template-columns:repeat(10, minmax(0, 1fr)); }
+  .cd-tools { grid-template-columns:1fr auto; gap:14px; }
+  .cd-crayons { margin-top:0; }
+  .cd-crayons p { min-height:2.8em; }
+  .cd-grid { gap:30px 22px; }
   .cd-pack { grid-template-columns:minmax(0, 1fr); }
+  .cd-strip { grid-template-columns:repeat(3, auto); gap:14px 0; }
+  .cd-strip li:nth-child(4) { border-left:0; }
 }
-@media (max-width: 480px) { .cd-box { grid-template-columns:repeat(5, minmax(0, 1fr)); max-width:300px; margin-inline:auto; } }
-@media (max-width: 700px) {
-  body { font-size:17px; }
+@media (max-width: 900px) {
   .cd-nav ul { display:none; }
-  .cd-nav .cd-buy { margin-left:auto; }
-  .cd-hero { padding-block:16px 0; }
-  .cd-copy { padding:24px 20px; }
-  .cd-hero .cd-wrap { padding-inline:12px; gap:16px; }
-  .cd-copy { gap:18px; }
-  .cd-lead { font-size:18px; }
-  .cd-sec > .cd-wrap { width:calc(100% - 24px); padding:36px 20px; border-radius:16px; }
-  .cd-offer, .cd-offer .cd-buy, .cd-end .cd-buy, .cd-get { width:100%; }
-  .cd-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px 12px; }
+  .cd-hero { padding-block:22px 40px; }
+  .cd-hero::before { display:none; }
+  .cd-hero .cd-wrap { grid-template:"copy" auto "page" auto "side" auto / minmax(0, 1fr); gap:28px; }
+  .cd-copy { width:100%; max-width:530px; margin-inline:auto; }
+  .cd-grid { grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .cd-when, .cd-two { grid-template-columns:minmax(0, 1fr); }
+  .cd-when > div { position:static; }
+  .cd-head, .cd-end .cd-wrap { flex-direction:column; align-items:start; }
+}
+@media (max-width: 600px) {
+  .cd-wrap { padding-inline:16px; }
+  .cd-nav .cd-wrap { min-height:64px; gap:12px; }
+  .cd-logo { font-size:23px; }
+  .cd-copy { padding:26px 20px 20px; }
+  .cd-stage { width:calc(100% - 12px); }
+  .cd-box { grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .cd-head { margin-bottom:32px; }
+  .cd-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px 14px; }
   .cd-name { font-size:14px; }
-  .cd-two { grid-template-columns:minmax(0, 1fr); }
-  .cd-bonus { gap:12px; }
+  .cd-name b { display:block; margin-bottom:3px; }
+  .cd-time { margin-right:8px; padding:8px; box-shadow:8px 9px 0 rgba(255,255,255,.55), var(--sheet); }
+  .cd-bonus { gap:14px; }
+  .cd-bonus span { border-width:4px; }
   .cd-bonus figcaption { font-size:14px; }
+  .cd-free { padding:24px 20px; }
+  .cd-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .cd-strip li { padding-inline:16px; border:0 !important; }
+  .cd-offer, .cd-offer .cd-buy { width:100%; }
+  .cd-end { padding:56px 16px 120px; }
+  .cd-end .cd-wrap { padding:28px 20px 20px; }
 }
 </style>
 </head>
 <body>
 <a class="cd-skip" href="#main">Skip to content</a>
-<div class="cd-land" aria-hidden="true"></div>
 
 <header class="cd-nav" id="top">
   <div class="cd-wrap">
@@ -186,6 +219,7 @@ html:not(.js) .cd-crayons { display:none; }
     <nav aria-label="Page">
       <ul>
         <li><a href="#species">The 30 dinosaurs</a></li>
+        <li><a href="#timeline">Timeline</a></li>
         <li><a href="#download">What you get</a></li>
         <li><a href="#questions">Questions</a></li>
       </ul>
@@ -195,15 +229,13 @@ html:not(.js) .cd-crayons { display:none; }
 </header>
 
 <main id="main">
-<section class="cd-hero" aria-labelledby="hero-title">
+<section class="cd-hero cd-scene" aria-labelledby="hero-title">
   <div class="cd-wrap">
     <div class="cd-copy">
-      <h1 id="hero-title"><span class="cd-kicker">Printable dinosaur coloring book</span> The scenery is painted. The dinosaur is up to them.</h1>
-      <p class="cd-lead">Color Dino is a printable coloring book of 30 named dinosaurs. Sky, rivers and ferns are already done, and one big dinosaur on every page is left white.</p>
-      <div class="cd-offer">
-        <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">$9.99</span></button>
-        <a class="cd-link" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
-      </div>
+      <h1 id="hero-title"><span class="cd-eyebrow">Printable dinosaur coloring book</span> The scenery is colored. <span>The dinosaur is yours.</span></h1>
+      <p class="cd-lead">Sky, rivers and ferns are already painted. One big dinosaur on every page is left white, ready for a child’s colors.</p>
+      <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">$9.99</span></button>
+      <a class="cd-link" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
       <ul class="cd-facts"><li>Instant PDF download</li><li>US Letter and A4</li><li>Ages 6 and up</li></ul>
     </div>
     <div class="cd-stage">
@@ -214,6 +246,9 @@ html:not(.js) .cd-crayons { display:none; }
         </div>
         <figcaption>Tyrannosaurus</figcaption>
       </figure>
+    </div>
+    <div class="cd-side">
+      <p class="cd-note"><b>30</b> dinosaurs inside, each in its own painted landscape.</p>
       <div class="cd-crayons">
         <p id="crayon-label" aria-live="polite">Pick a crayon to color the head.</p>
         <div class="cd-box" role="group" aria-label="Crayons">
@@ -240,114 +275,110 @@ html:not(.js) .cd-crayons { display:none; }
 <section class="cd-sec" id="species" aria-labelledby="species-title">
   <div class="cd-wrap">
     <div class="cd-head">
-      <h2 id="species-title">Is their favorite in the book?</h2>
-      <p class="cd-muted">30 dinosaur coloring pages, one species on each, with its scientific name printed underneath.</p>
+      <h2 id="species-title"><span class="cd-eyebrow">Open the page collection</span> Thirty pages. Thirty dinosaurs.</h2>
+      <p class="cd-muted">One species on each page, with its scientific name printed underneath. The scenery is finished; the dinosaur is left for the child.</p>
     </div>
     <ul class="cd-grid">
-      <li><span class="cd-thumb" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name">Tyranno&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:1;--r:0" aria-hidden="true"></span><span class="cd-name">Tri&shy;cera&shy;tops</span></li>
-      <li><span class="cd-thumb" style="--c:2;--r:0" aria-hidden="true"></span><span class="cd-name">Stego&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:3;--r:0" aria-hidden="true"></span><span class="cd-name">Brachio&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:4;--r:0" aria-hidden="true"></span><span class="cd-name">Diplo&shy;docus</span></li>
-      <li><span class="cd-thumb" style="--c:5;--r:0" aria-hidden="true"></span><span class="cd-name">Apato&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:0;--r:1" aria-hidden="true"></span><span class="cd-name">Bronto&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:1;--r:1" aria-hidden="true"></span><span class="cd-name">Veloci&shy;raptor</span></li>
-      <li><span class="cd-thumb" style="--c:2;--r:1" aria-hidden="true"></span><span class="cd-name">Deino&shy;nychus</span></li>
-      <li><span class="cd-thumb" style="--c:3;--r:1" aria-hidden="true"></span><span class="cd-name">Spino&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name">Ankylo&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name">Para&shy;sauro&shy;lophus</span></li>
-      <li><span class="cd-thumb" style="--c:0;--r:2" aria-hidden="true"></span><span class="cd-name">Allo&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:1;--r:2" aria-hidden="true"></span><span class="cd-name">Igua&shy;nodon</span></li>
-      <li><span class="cd-thumb" style="--c:2;--r:2" aria-hidden="true"></span><span class="cd-name">Pachy&shy;cephalo&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:3;--r:2" aria-hidden="true"></span><span class="cd-name">Carno&shy;taurus</span></li>
-      <li><span class="cd-thumb" style="--c:4;--r:2" aria-hidden="true"></span><span class="cd-name">Dilopho&shy;saurus</span></li>
-      <li><span class="cd-thumb" style="--c:5;--r:2" aria-hidden="true"></span><span class="cd-name">Gigano&shy;to&shy;saurus</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name">Bary&shy;onyx</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:1;--r:0" aria-hidden="true"></span><span class="cd-name">Proto&shy;ceratops</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:2;--r:0" aria-hidden="true"></span><span class="cd-name">Styraco&shy;saurus</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:3;--r:0" aria-hidden="true"></span><span class="cd-name">Edmonto&shy;saurus</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:0" aria-hidden="true"></span><span class="cd-name">Archae&shy;opteryx</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:0" aria-hidden="true"></span><span class="cd-name">Comp&shy;sognathus</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:0;--r:1" aria-hidden="true"></span><span class="cd-name">Galli&shy;mimus</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:1;--r:1" aria-hidden="true"></span><span class="cd-name">Therizino&shy;saurus</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:2;--r:1" aria-hidden="true"></span><span class="cd-name">Ovi&shy;raptor</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:3;--r:1" aria-hidden="true"></span><span class="cd-name">Micro&shy;raptor</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name">Plateo&shy;saurus</span></li>
-      <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name">Coelo&shy;physis</span></li>
+      <li><span class="cd-thumb" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name"><b>01</b> Tyranno&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:0" aria-hidden="true"></span><span class="cd-name"><b>02</b> Tri&shy;cera&shy;tops</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:0" aria-hidden="true"></span><span class="cd-name"><b>03</b> Stego&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:0" aria-hidden="true"></span><span class="cd-name"><b>04</b> Brachio&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:0" aria-hidden="true"></span><span class="cd-name"><b>05</b> Diplo&shy;docus</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:0" aria-hidden="true"></span><span class="cd-name"><b>06</b> Apato&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:0;--r:1" aria-hidden="true"></span><span class="cd-name"><b>07</b> Bronto&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:1" aria-hidden="true"></span><span class="cd-name"><b>08</b> Veloci&shy;raptor</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:1" aria-hidden="true"></span><span class="cd-name"><b>09</b> Deino&shy;nychus</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:1" aria-hidden="true"></span><span class="cd-name"><b>10</b> Spino&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name"><b>11</b> Ankylo&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name"><b>12</b> Para&shy;sauro&shy;lophus</span></li>
+      <li><span class="cd-thumb" style="--c:0;--r:2" aria-hidden="true"></span><span class="cd-name"><b>13</b> Allo&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:1;--r:2" aria-hidden="true"></span><span class="cd-name"><b>14</b> Igua&shy;nodon</span></li>
+      <li><span class="cd-thumb" style="--c:2;--r:2" aria-hidden="true"></span><span class="cd-name"><b>15</b> Pachy&shy;cephalo&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:3;--r:2" aria-hidden="true"></span><span class="cd-name"><b>16</b> Carno&shy;taurus</span></li>
+      <li><span class="cd-thumb" style="--c:4;--r:2" aria-hidden="true"></span><span class="cd-name"><b>17</b> Dilopho&shy;saurus</span></li>
+      <li><span class="cd-thumb" style="--c:5;--r:2" aria-hidden="true"></span><span class="cd-name"><b>18</b> Gigano&shy;to&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:0;--r:0" aria-hidden="true"></span><span class="cd-name"><b>19</b> Bary&shy;onyx</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:1;--r:0" aria-hidden="true"></span><span class="cd-name"><b>20</b> Proto&shy;ceratops</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:2;--r:0" aria-hidden="true"></span><span class="cd-name"><b>21</b> Styraco&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:3;--r:0" aria-hidden="true"></span><span class="cd-name"><b>22</b> Edmonto&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:0" aria-hidden="true"></span><span class="cd-name"><b>23</b> Archae&shy;opteryx</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:0" aria-hidden="true"></span><span class="cd-name"><b>24</b> Comp&shy;sognathus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:0;--r:1" aria-hidden="true"></span><span class="cd-name"><b>25</b> Galli&shy;mimus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:1;--r:1" aria-hidden="true"></span><span class="cd-name"><b>26</b> Therizino&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:2;--r:1" aria-hidden="true"></span><span class="cd-name"><b>27</b> Ovi&shy;raptor</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:3;--r:1" aria-hidden="true"></span><span class="cd-name"><b>28</b> Micro&shy;raptor</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name"><b>29</b> Plateo&shy;saurus</span></li>
+      <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name"><b>30</b> Coelo&shy;physis</span></li>
     </ul>
   </div>
 </section>
 
-<section class="cd-sec" id="timeline" aria-labelledby="timeline-title">
-  <div class="cd-wrap">
-    <div class="cd-head">
-      <h2 id="timeline-title">When did they live?</h2>
-      <p class="cd-muted">All 30 dinosaurs from the book, in the order they lived, from 214 to 66 million years ago.</p>
+<section class="cd-sec cd-air" id="timeline" aria-labelledby="timeline-title">
+  <div class="cd-wrap cd-when">
+    <div>
+      <h2 id="timeline-title"><span class="cd-eyebrow">From 214 to 66 million years ago</span> When did they live?</h2>
+      <p>All 30 dinosaurs from the book, in the order they lived. Follow the road from Plateosaurus in the Triassic to Tyrannosaurus at the end of the Cretaceous.</p>
+      <p class="cd-muted">Tap the picture to open it in full size. The timeline is shown here only and is not one of the 33 pages in the book.</p>
     </div>
     <a class="cd-time" href="{{URL_TIMELINE_2400}}" target="_blank" rel="noopener">
-      <img src="{{URL_TIMELINE_1200}}" srcset="{{URL_TIMELINE_1200}} 1200w, {{URL_TIMELINE_2400}} 2400w" sizes="(max-width: 940px) 90vw, 860px" width="2400" height="3000" loading="lazy" decoding="async" alt="Timeline of the 30 dinosaurs along a winding road. Triassic: Plateosaurus and Coelophysis. Jurassic: Dilophosaurus, Allosaurus, Brontosaurus, Stegosaurus, Diplodocus, Brachiosaurus, Apatosaurus, Archaeopteryx and Compsognathus. Cretaceous: the other 19, ending with Tyrannosaurus, Triceratops and Ankylosaurus 66 million years ago. Opens in full size.">
+      <img src="{{URL_TIMELINE_1200}}" srcset="{{URL_TIMELINE_1200}} 1200w, {{URL_TIMELINE_2400}} 2400w" sizes="(max-width: 900px) 92vw, 770px" width="2400" height="3000" loading="lazy" decoding="async" alt="Timeline of the 30 dinosaurs along a winding road. Triassic: Plateosaurus and Coelophysis. Jurassic: Dilophosaurus, Allosaurus, Brontosaurus, Stegosaurus, Diplodocus, Brachiosaurus, Apatosaurus, Archaeopteryx and Compsognathus. Cretaceous: the other 19, ending with Tyrannosaurus, Triceratops and Ankylosaurus 66 million years ago. Opens in full size.">
     </a>
-    <p class="cd-muted cd-time-note">Tap the picture to open it in full size. The timeline is shown here only and is not one of the 33 pages in the book.</p>
-  </div>
-</section>
-
-<section class="cd-sec cd-uses" aria-label="At home and in class">
-  <div class="cd-wrap cd-two">
-    <div>
-      <h2>At home</h2>
-      <ul class="cd-list">
-        <li>Print one page or all of them, as often as your family likes.</li>
-        <li>Colored pencils and crayons work best.</li>
-        <li>Thicker paper, 120–160 gsm, gives the nicest result.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>In class</h2>
-      <ul class="cd-list">
-        <li>Print copies for your own class as often as you need.</li>
-        <li>Every dinosaur page carries the scientific name, so coloring can go with reading and spelling.</li>
-        <li>“Draw your own dinosaur” asks what it is called, what it eats and how long it is.</li>
-      </ul>
-    </div>
   </div>
 </section>
 
 <section class="cd-sec" id="download" aria-labelledby="download-title">
-  <div class="cd-wrap cd-pack">
-    <div>
-      <div class="cd-head">
-        <h2 id="download-title">What you download</h2>
-        <p>Two printable PDFs, one for US Letter paper and one for A4. Each has the same 33 pages.</p>
-      </div>
-      <ul class="cd-list">
-        <li>30 dinosaur coloring pages</li>
-        <li>A cover page</li>
-        <li>A “This book belongs to” page</li>
-        <li>A “Draw your own dinosaur” page</li>
-      </ul>
+  <div class="cd-wrap">
+    <div class="cd-head">
+      <h2 id="download-title"><span class="cd-eyebrow">Inside your download</span> A little book. Thirty big characters.</h2>
+      <p class="cd-muted">Two printable PDFs, one for US Letter paper and one for A4. Each has the same 33 pages: 30 dinosaurs, a cover and the two extra pages shown here.</p>
     </div>
-    <div class="cd-bonus">
+    <div class="cd-pack">
+      <div class="cd-bonus">
       <figure><span style="--c:0" role="img" aria-label="Book cover with a feathered dinosaur in a misty landscape"></span><figcaption>Cover</figcaption></figure>
       <figure><span style="--c:1" role="img" aria-label="Page with lines for a name, age and favorite dinosaur"></span><figcaption>This book belongs to</figcaption></figure>
       <figure><span style="--c:2" role="img" aria-label="Page with an empty frame to draw in and lines for the dinosaur's name, food and length"></span><figcaption>Draw your own dinosaur</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="cd-sec cd-free" aria-labelledby="free-title">
-  <div class="cd-wrap">
-    <div>
-      <h2 id="free-title">Print three pages first</h2>
-      <p>The free sample has the T-Rex, Triceratops and Stegosaurus pages in US Letter and A4. Pay nothing, or what you like.</p>
+      <div class="cd-free">
+        <h3><span class="cd-eyebrow">A free sample</span> Try three pages first</h3>
+        <p>The T-Rex, Triceratops and Stegosaurus pages in US Letter and A4. Pay nothing, or what you like.</p>
+        <div class="cd-three" aria-hidden="true"><span class="cd-thumb" style="--c:0;--r:0"></span><span class="cd-thumb" style="--c:1;--r:0"></span><span class="cd-thumb" style="--c:2;--r:0"></span></div>
+        <a class="cd-link" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Get the free sample</a>
+      </div>
     </div>
-    <a class="cd-get" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Get the free sample</a>
+    <ul class="cd-strip">
+      <li><b>33 pages</b> in the book</li>
+      <li><b>30 dinosaurs</b> one per page</li>
+      <li><b>US Letter + A4</b> both included</li>
+      <li><b>Instant PDF</b> nothing is shipped</li>
+      <li><b>Home or class</b> print as often as you like</li>
+    </ul>
   </div>
 </section>
 
-<section class="cd-sec" id="questions" aria-labelledby="questions-title">
-  <div class="cd-wrap">
-    <div class="cd-head"><h2 id="questions-title">Questions</h2></div>
-    <div class="cd-faq">
+<section class="cd-sec cd-air" id="questions" aria-label="Using the book, and questions">
+  <div class="cd-wrap cd-two">
+    <div class="cd-uses">
+      <h2>Using the book</h2>
+      <div>
+        <h3>At home</h3>
+        <ul class="cd-list">
+        <li>Print one page or all of them, as often as your family likes.</li>
+        <li>Colored pencils and crayons work best.</li>
+        <li>Thicker paper, 120–160 gsm, gives the nicest result.</li>
+      </ul>
+      </div>
+      <div>
+        <h3>In class</h3>
+        <ul class="cd-list">
+        <li>Print copies for your own class as often as you need.</li>
+        <li>Every dinosaur page carries the scientific name, so coloring can go with reading and spelling.</li>
+        <li>“Draw your own dinosaur” asks what it is called, what it eats and how long it is.</li>
+      </ul>
+      </div>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <div class="cd-faq">
       <details id="faq-first">
         <summary>Will I get a printed book?</summary>
         <p>No. Color Dino is a digital download and nothing is shipped. You get the PDFs right after checkout and print them yourself.</p>
@@ -373,14 +404,20 @@ html:not(.js) .cd-crayons { display:none; }
         <p>The illustrations were created with AI image tools.</p>
       </details>
     </div>
+    </div>
   </div>
 </section>
 
-<section class="cd-sec cd-end" aria-labelledby="end-title">
+<section class="cd-end cd-scene" aria-labelledby="end-title">
   <div class="cd-wrap">
-    <h2 id="end-title">30 dinosaurs, ready to print</h2>
-    <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">$9.99</span></button>
-    <a class="cd-link" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
+    <div>
+      <h2 id="end-title">Print the page. Color the dinosaur.</h2>
+      <p>Thirty painted worlds, with one dinosaur left for you.</p>
+    </div>
+    <div class="cd-offer">
+      <button type="button" class="cd-buy" data-gumroad-action="buy">Get the book for <span data-gumroad-field="price">$9.99</span></button>
+      <a class="cd-link" href="https://pixelsdontcry.gumroad.com/l/color-dino-free" target="_blank" rel="noopener">Try 3 pages free</a>
+    </div>
   </div>
 </section>
 </main>
@@ -515,9 +552,9 @@ html:not(.js) .cd-crayons { display:none; }
     o.globalCompositeOperation = "multiply";
     o.drawImage(color, 0, 0);
     o.globalCompositeOperation = "source-over";
-    o.fillStyle = "#14312f"; o.textAlign = "center";
-    o.font = '700 28px Grandstander, sans-serif'; o.fillText("Tyrannosaurus", W / 2, H + 36);
-    o.font = '16px "Atkinson Hyperlegible", sans-serif'; o.fillText("Color Dino printable coloring book", W / 2, H + 60);
+    o.fillStyle = "#2d4140"; o.textAlign = "center";
+    o.font = '28px "Special Elite", monospace'; o.fillText("Tyrannosaurus", W / 2, H + 36);
+    o.font = '16px "DM Sans", sans-serif'; o.fillText("Color Dino printable coloring book", W / 2, H + 60);
     return out.toDataURL("image/jpeg", 0.92);
   }
   function link(doc, url) {
@@ -536,7 +573,7 @@ html:not(.js) .cd-crayons { display:none; }
     if (!tab) { label.textContent = "Your browser blocked the new tab. Allow pop-ups to save the picture."; return; }
     var t = tab.document, img = t.createElement("img");
     t.title = "Your Color Dino picture";
-    t.body.style.cssText = "margin:0;padding:20px;text-align:center;font:700 18px/1.6 sans-serif;background:#dcebf7;color:#14312f";
+    t.body.style.cssText = "margin:0;padding:20px;text-align:center;font:700 18px/1.6 sans-serif;background:#d9eff1;color:#2d4140";
     a = link(t, url); a.style.cssText = "display:block;margin-bottom:16px;color:inherit";
     img.src = url; img.alt = "Your colored Tyrannosaurus"; img.style.cssText = "max-width:100%;height:auto";
     t.body.appendChild(a); t.body.appendChild(img);
