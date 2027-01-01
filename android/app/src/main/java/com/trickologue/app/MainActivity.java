@@ -1,8 +1,10 @@
 package com.trickologue.app;
 
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
@@ -48,7 +50,8 @@ public class MainActivity extends Activity {
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
-        fitSystemBars(root);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) fitSystemBars(root);
+        // Before Android 11 the system insets the window itself and resizes it for the keyboard.
 
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -60,9 +63,21 @@ public class MainActivity extends Activity {
 
         web.addJavascriptInterface(new Bridge(), "TQAndroid");
         web.setWebViewClient(new WebViewClient() {
+            // Android 7.0 and later.
             @Override
+            @TargetApi(Build.VERSION_CODES.N)
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
+                return openOutside(request.getUrl());
+            }
+
+            // Android 5 and 6 call this one.
+            @Override
+            @SuppressWarnings("deprecation")
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return openOutside(Uri.parse(url));
+            }
+
+            private boolean openOutside(Uri uri) {
                 if (PAGE.equals(uri.toString())) return false;
                 // Booking, the book and Instagram open in the browser, never inside the app.
                 String scheme = uri.getScheme();
@@ -76,20 +91,20 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // Test builds can be inspected from a computer, which is how tools/test-android.mjs checks them.
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         web.loadUrl(PAGE);
     }
 
     /** Keep the page clear of the status bar, the navigation bar, cutouts and the keyboard. */
+    @TargetApi(Build.VERSION_CODES.R)
     private void fitSystemBars(FrameLayout root) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getWindow().setDecorFitsSystemWindows(false);
-            root.setOnApplyWindowInsetsListener((view, insets) -> {
-                Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return WindowInsets.CONSUMED;
-            });
-        }
-        // Before Android 11 the system insets the window itself and resizes it for the keyboard.
+        getWindow().setDecorFitsSystemWindows(false);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsets.CONSUMED;
+        });
     }
 
     @Override

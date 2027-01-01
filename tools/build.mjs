@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -66,20 +67,46 @@ function scriptable(desc) {
 
 // One self-contained page for Android and the browser. `web` adds what the installable
 // web app needs: the manifest, icons, backup buttons and offline support.
-function standalone(desc, fontCss, web = false) {
+// Android gets `old`: the same page written for the browser engine of 2014 (see oldScript).
+function standalone(desc, fontCss, { web = false, old = false } = {}) {
   const payload = { curriculum: slim, i18n, desc, links, scheme: null, store: "local", state: null, build, ...(web && { web }) };
   const json = JSON.stringify(payload).replace(/</g, "\\u003c");
-  const script = coreFn + "\n" + pageFn + "\npageMain(" + json + ", tqCore(" + JSON.stringify(slim).replace(/</g, "\\u003c") + "));";
+  const code = coreFn + "\n" + pageFn;
+  const script = (old ? oldScript(code) : code) + "\npageMain(" + json + ", tqCore(" + JSON.stringify(slim).replace(/</g, "\\u003c") + "));";
   return (
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' + (web ? webHead(script) : "") +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
     '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0a0b">' +
     "<title>Trickologue</title>" +
-    "<style>" + fontCss + css + "</style></head><body>" +
+    "<style>" + fontCss + (old ? plainCss(css) : css) + "</style></head><body>" +
     '<div id="app"></div>' +
     "<script>" + script + "</script>" +
     "</body></html>\n"
   );
+}
+
+// Android 5.0 shipped with Chrome 37 as its WebView, and phones without Play Store updates still
+// run it. For them the script is rewritten as ES5, with app/old-android.js filling in what is missing.
+function oldScript(source) {
+  let ts;
+  try {
+    ts = createRequire(import.meta.url)("typescript");
+  } catch (e) {
+    throw new Error("The Android page needs the TypeScript compiler. Run `npm ci` in the repository root first.");
+  }
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES5, module: ts.ModuleKind.None, removeComments: true },
+  });
+  return read("app/old-android.js").trim() + "\n" + outputText.trim();
+}
+
+// Chrome knows var() only from version 49, so the fixed values from :root are written in.
+function plainCss(text) {
+  const vars = Object.fromEntries([...text.match(/:root\{([^}]*)\}/)[1].matchAll(/--([\w-]+):([^;]+)/g)].map((m) => [m[1], m[2].trim()]));
+  return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/:root\{[^}]*\}\s*/, "").replace(/var\(--([\w-]+)\)/g, (m, name) => {
+    if (!(name in vars)) throw new Error(`app/page.css: ${m} is not set in :root`);
+    return vars[name];
+  });
 }
 
 // The policy lets the page run its own script and nothing else: it cannot send data anywhere.
@@ -103,7 +130,7 @@ function buildWeb() {
   const out = "dist/web";
   rmSync(join(root, out), { recursive: true, force: true });
   mkdirSync(join(root, out, "icons"), { recursive: true });
-  write(`${out}/index.html`, standalone({}, fontFaces(), true));
+  write(`${out}/index.html`, standalone({}, fontFaces(), { web: true }));
   copyFileSync(join(root, "web/manifest.webmanifest"), join(root, out, "manifest.webmanifest"));
   const icons = readdirSync(join(root, "web/icons")).filter((f) => /\.(png|svg)$/.test(f)).sort();
   for (const f of icons) copyFileSync(join(root, "web/icons", f), join(root, out, "icons", f));
@@ -138,6 +165,6 @@ function fontFaces() {
 }
 
 write("scriptable/Trickologue.js", scriptable({}));
-write("android/app/src/main/assets/index.html", standalone(descriptions, fontFaces()));
+write("android/app/src/main/assets/index.html", standalone(descriptions, fontFaces(), { old: true }));
 buildWeb();
 if (full && Object.keys(descriptions).length) write("dist/Trickologue.full.js", scriptable(descriptions));

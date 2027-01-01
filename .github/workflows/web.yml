@@ -6,9 +6,9 @@ name: Web app
 on:
   push:
     branches: [main]
-    paths: ["web/**", "app/**", "data/**", "tools/**", ".github/workflows/web.yml"]
+    paths: ["web/**", "app/**", "data/**", "tools/**", "package*.json", ".github/workflows/web.yml"]
   pull_request:
-    paths: ["web/**", "app/**", "data/**", "tools/**", ".github/workflows/web.yml"]
+    paths: ["web/**", "app/**", "data/**", "tools/**", "package*.json", ".github/workflows/web.yml"]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
       - name: Build the apps
         run: node tools/build.mjs
       - name: Install the test browser

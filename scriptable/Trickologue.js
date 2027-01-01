@@ -15,7 +15,7 @@ const CURRICULUM = {"levels":[{"id":"level1","numeral":"I","theme":{"en":"Founda
 const I18N = {"en":{"langName":"English","tagline":"Every trick, in order.","appSubtitle":"Tricking progression tracker","overall":"Overall progress","landed":"Landed","levelsDone":"Levels done","next":"Next","nextTrick":"Next trick","allLanded":"Every trick landed. Now build your combos.","level":"Level {n}","levelShort":"L{n}","variations":"Variations","variationsNote":"The levels are finite. The variations are not.","tips":"Tips","reminder":"Reminder","showReminder":"Show reminder","hideReminder":"Hide reminder","families":{"kick":"Kick","setup":"Setup","flip":"Flip","twist":"Twist","shapes":"Shapes","added-kicks":"Added kicks","rotation-timing":"Rotation and timing","landing":"Landing"},"tapToTick":"Tap a trick once you land it clean five times in a row.","bookTraining":"Book a training","getBook":"Get the book","savedICloud":"Your progress is saved to iCloud Drive.","savedLocal":"Your progress is saved on this device.","reset":"Reset progress","resetTitle":"Reset all progress?","resetBody":"Every ticked trick will be cleared. The tricks you added stay. This cannot be undone.","resetConfirm":"Reset","cancel":"Cancel","language":"Language","safety":"Tricking carries a real risk of injury. Warm up, train on soft ground and learn new flips with a coach or spotter.","addTrick":"Add a trick","addHere":"Add to {name}","editTrick":"Edit trick","kind":"Trick or variation?","kindTrick":"Trick","kindVariation":"Variation","fieldName":"Name","fieldNamePh":"e.g. Touchdown raiz","fieldAka":"Also known as","fieldType":"Type","types":{"kick":"Kick","setup":"Setup","flip":"Flip","twist":"Twist"},"fieldLevel":"Level","newLevel":"New level ({n})","fieldLevelName":"Level name","fieldGroup":"Group","fieldDesc":"Description","fieldCue":"Coach's cue","optional":"optional","save":"Save","edit":"Edit","delete":"Delete","deleteConfirm":"Tap again to delete","details":"Details","yours":"Yours","alsoKnown":"Also known as","coachCue":"Coach's cue","tryIt":"Try it","inBook":"The full description and coach's cue are in the book.","noDetails":"No description yet. Tap Edit to add one.","errName":"Give it a name.","errDuplicate":"That name is already in this list.","errFull":"That is as many as fit: {tricks} tricks and {levels} levels of your own. Delete one first.","loadFailTitle":"Progress not loaded","loadFailBody":"Your progress file could not be read, so nothing was opened or changed. If it is in iCloud, check your connection and run the script again.","close":"Close","resetConfirmTap":"Tap again to reset","customNote":"The tricks you add are saved with it.","onDevice":"On this device","backupNote":"Your progress lives only on this device. Save a backup file to keep it safe or to move it to another phone.","backupSave":"Save backup","backupRestore":"Restore backup","imported":"Restored. Ticks added: {ticks}. Own tricks added: {tricks}.","importNothing":"Nothing new in that file. You already have everything in it.","importBad":"That file is not a Trickologue backup. Nothing was changed.","install":"Install the app","installIos":"To install on iPhone: tap Share, then Add to Home Screen. Open it there once while online. The installed app keeps its own progress; a backup file moves it over.","offlineReady":"Ready to use offline.","reminders":["Be sure to warm up before each training.","It's natural to feel fear, but it's your job to be stronger and to control it. Fear shows the way.","Always keep your eyes on the target and fully EXTEND your toes when kicking.","When doing a flip, bring your legs together as fast as possible. Ideally, knees should HIT the shoulders. The flip only happens when you tilt your head. After the flips you wanted, first SPOT where you land, then release your legs as quickly as possible.","When twisting, maximally TIGHTEN the axis: squeeze the glutes, straighten the body, bring the hands to the body.","Make sure to STRETCH each day.","There are anatomical limits to how you can enter or exit a trick, but the set of variations is limitless.","MOVE safely, actively and with fun!"]},"lt":{"langName":"Lietuvių","tagline":"Kiekvienas triukas – iš eilės.","appSubtitle":"Trikingo pažangos sekimas","overall":"Bendra pažanga","landed":"Įveikta","levelsDone":"Baigti lygiai","next":"Toliau","nextTrick":"Kitas triukas","allLanded":"Visi triukai įveikti. Dabar kurk kombinacijas.","level":"{n} lygis","levelShort":"{n}","variations":"Variacijos","variationsNote":"Lygių skaičius baigtinis. Variacijų – ne.","tips":"Patarimai","reminder":"Priminimas","showReminder":"Rodyti priminimą","hideReminder":"Slėpti priminimą","families":{"kick":"Spyriai","setup":"Įėjimai","flip":"Salto","twist":"Sukiniai","shapes":"Formos","added-kicks":"Papildomi spyriai","rotation-timing":"Sukimasis ir laikas","landing":"Nusileidimas"},"tapToTick":"Pažymėk triuką, kai švariai jį atliksi penkis kartus iš eilės.","bookTraining":"Registruotis į treniruotę","getBook":"Įsigyti knygą","savedICloud":"Pažanga saugoma iCloud Drive.","savedLocal":"Pažanga saugoma šiame įrenginyje.","reset":"Išvalyti pažangą","resetTitle":"Išvalyti visą pažangą?","resetBody":"Visi pažymėti triukai bus išvalyti. Tavo pridėti triukai liks. To atšaukti nebus galima.","resetConfirm":"Išvalyti","cancel":"Atšaukti","language":"Kalba","safety":"Trikingas kelia realią traumų riziką. Apšilk, treniruokis ant minkšto pagrindo, o naujus salto mokykis su treneriu ar draudžiančiuoju.","addTrick":"Pridėti triuką","addHere":"Pridėti į „{name}“","editTrick":"Redaguoti triuką","kind":"Triukas ar variacija?","kindTrick":"Triukas","kindVariation":"Variacija","fieldName":"Pavadinimas","fieldNamePh":"pvz., Touchdown raiz","fieldAka":"Kiti pavadinimai","fieldType":"Tipas","types":{"kick":"Spyris","setup":"Įėjimas","flip":"Salto","twist":"Sukinys"},"fieldLevel":"Lygis","newLevel":"Naujas lygis ({n})","fieldLevelName":"Lygio pavadinimas","fieldGroup":"Grupė","fieldDesc":"Aprašymas","fieldCue":"Trenerio patarimas","optional":"nebūtina","save":"Išsaugoti","edit":"Redaguoti","delete":"Ištrinti","deleteConfirm":"Paliesk dar kartą, kad ištrintum","details":"Plačiau","yours":"Tavo","alsoKnown":"Dar vadinama","coachCue":"Trenerio patarimas","tryIt":"Išbandyk","inBook":"Visas aprašymas ir trenerio patarimas – knygoje.","noDetails":"Aprašymo dar nėra. Paliesk „Redaguoti“ ir pridėk.","errName":"Įrašyk pavadinimą.","errDuplicate":"Toks pavadinimas šiame sąraše jau yra.","errFull":"Daugiau netelpa: daugiausia {tricks} tavo triukų ir {levels} tavo lygių. Pirma ką nors ištrink.","loadFailTitle":"Progresas neįkeltas","loadFailBody":"Nepavyko perskaityti tavo progreso failo, todėl niekas neatidaryta ir nepakeista. Jei jis „iCloud“, patikrink ryšį ir paleisk scenarijų dar kartą.","close":"Uždaryti","resetConfirmTap":"Paliesk dar kartą, kad išvalytum","customNote":"Tavo pridėti triukai saugomi kartu.","onDevice":"Šiame įrenginyje","backupNote":"Tavo pažanga saugoma tik šiame įrenginyje. Išsaugok atsarginę kopiją, kad jos neprarastum arba perkeltum į kitą telefoną.","backupSave":"Išsaugoti kopiją","backupRestore":"Atkurti kopiją","imported":"Atkurta. Pridėta varnelių: {ticks}. Pridėta tavo triukų: {tricks}.","importNothing":"Šiame faile nieko naujo. Viską iš jo jau turi.","importBad":"Šis failas nėra Trickologue kopija. Niekas nepakeista.","install":"Įdiegti programėlę","installIos":"Kaip įdiegti „iPhone“ telefone: paliesk „Share“ (bendrinti), tada „Add to Home Screen“ (pridėti prie pradžios ekrano). Pirmą kartą ją atidaryk prisijungęs prie interneto. Įdiegta programėlė pažangą saugo atskirai; ją perkelsi atsargine kopija.","offlineReady":"Paruošta naudoti be interneto.","reminders":["Prieš kiekvieną treniruotę būtinai apšilk.","Jausti baimę natūralu, bet tavo darbas – būti stipresniam ir ją valdyti. Baimė rodo kelią.","Spiriant visada žiūrėk į taikinį ir iki galo IŠTEMPK pėdą.","Darant salto, kuo greičiau prisitrauk kojas. Idealiu atveju keliai turi PALIESTI pečius. Salto įvyks tik tada, kai palenksi galvą. Atlikus norimą salto skaičių, pirmiausia PAŽIŪRĖK, kur nusileisi, tada kuo greičiau ištiesk kojas.","Sukantis maksimaliai ĮTEMPK ašį: suspausk sėdmenis, ištiesk kūną, prispausk rankas prie kūno.","Kasdien būtinai TEMPKIS.","Įėjimą į triuką ir išėjimą iš jo riboja anatomija, bet variacijų aibė – beribė.","JUDĖK saugiai, aktyviai ir smagiai!"]}};
 // Descriptions and coach's cues from the book. Empty in the public build.
 const DESCRIPTIONS = {};
-const BUILD = "2026-12-22";
+const BUILD = "2027-01-01";
 
 const LINKS = {
   training: "https://calendly.com/tomas-norusevicius/akro",
@@ -380,6 +380,8 @@ function appHTML(state, icloud) {
 }
 
 const APP_CSS = `
+/* Laid out with blocks, flexbox and margins only: no grid, no flex gap, no inset. Android 5 phones
+   can carry a 2014 browser engine that has none of them. tools/build.mjs fills in the var()s for it. */
 :root{--mat:#0a0a0b;--mat-raised:#141416;--line:#2e2b25;--ink:#f2f0ea;--ink-muted:#a39f95;--gold:#e3b341;--gold-text:#e3b341;--gold-soft:#2a2212;--on-gold:#0a0a0b;--bail:#ff6b3d;
 --display:Cinzel,"Trajan Pro","Times New Roman",serif;--condensed:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;--sans:Barlow,-apple-system,"Segoe UI",system-ui,sans-serif;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--r-sm:3px;--r-md:8px}
@@ -388,100 +390,114 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--mat);color:var(--ink);font:400 16px/24px var(--sans);padding-bottom:env(safe-area-inset-bottom)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold-text);outline-offset:2px}
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s4);background:rgba(10,10,11,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.logo{display:inline-flex;align-items:center;gap:.4em;color:var(--gold-text);font:600 17px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.logo svg{width:1.3em;height:1.3em;flex:none}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4);background:rgba(10,10,11,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.logo{display:inline-flex;align-items:center;color:var(--gold-text);font:600 17px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.logo svg{width:1.3em;height:1.3em;margin-right:.4em;flex:none}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
 .lang button{min-width:40px;height:30px;border:0;background:transparent;color:var(--ink-muted);font:600 12px/1 var(--condensed);letter-spacing:.12em;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--gold-soft);color:var(--gold-text)}
 main{max-width:560px;margin:0 auto;padding:0 var(--s4)}
 .label{font:600 12px/16px var(--condensed);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);font-variant-numeric:tabular-nums}
-.summary{padding:var(--s6) 0 var(--s4);display:grid;gap:var(--s3)}
+.summary{padding:var(--s6) 0 var(--s4)}
 .sub{margin:0;color:var(--ink-muted);font:600 12px/16px var(--condensed);letter-spacing:.2em;text-transform:uppercase}
-.overall{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
+.overall{display:flex;align-items:baseline;justify-content:space-between}
 .big{margin:0;color:var(--gold-text);font:700 44px/1 var(--condensed);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .big small{color:var(--ink-muted);font-size:22px;letter-spacing:.02em}
 .progress{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.progress>i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--gold-text)}
-.next{display:grid;gap:2px;width:100%;padding:var(--s3) var(--s4);text-align:left;background:var(--gold-soft);border:1px solid var(--gold-text);border-radius:var(--r-md);cursor:pointer}
+.progress>i{display:block;height:100%;background:var(--gold-text)}
+.next{display:block;width:100%;padding:var(--s3) var(--s4);text-align:left;background:var(--gold-soft);border:1px solid var(--gold-text);border-radius:var(--r-md);cursor:pointer}
 .next .label{color:var(--gold-text)}
-.next b{font:700 20px/1.2 var(--condensed);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.rings{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:var(--s2);padding:var(--s2) 0}
-.ringbtn{display:grid;justify-items:center;gap:var(--s1);padding:var(--s2) 0;border:0;background:none;cursor:pointer}
-.level{--p:0;position:relative;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:999px;color:var(--gold-text);font:600 17px/1 var(--display);letter-spacing:.04em}
-.level::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(var(--gold-text) calc(var(--p)*360deg),var(--line) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px))}
+.next .label,.next b{display:block}
+.next b{margin-top:2px;font:700 20px/1.2 var(--condensed);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.rings{display:flex;flex-wrap:wrap;padding:var(--s2) 0}
+.ringbtn{display:block;width:25%;padding:var(--s2) 0;text-align:center;border:0;background:none;cursor:pointer}
+.rings.five .ringbtn{width:20%}
+.ringbtn .label{display:block;margin-top:var(--s1)}
+.level{position:relative;display:block;width:52px;height:52px;margin:0 auto;text-align:center;border-radius:999px;color:var(--gold-text);font:600 17px/52px var(--display);letter-spacing:.04em}
+.level svg{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
+.level .arc{stroke:var(--gold-text)}
+.level .track{stroke:var(--line)}
 .level.done{background:var(--gold);color:var(--on-gold)}
-.level.done::before{display:none}
-.level.lg{width:88px;height:88px;font-size:28px}
+.level.done svg{display:none}
+.level.lg{width:88px;height:88px;font-size:28px;line-height:88px}
 section.lvl{padding:var(--s12) 0 var(--s4);scroll-margin-top:60px}
-.lvl-head{display:grid;justify-items:center;gap:var(--s3);text-align:center;margin-bottom:var(--s6)}
+.lvl-head{text-align:center;margin-bottom:var(--s6)}
+.lvl-head>.label{display:block}
 .lvl-title{margin:0;color:var(--gold-text);font:500 40px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
 .tag{display:inline-block;padding:2px var(--s2);border:1px solid var(--gold-text);border-radius:var(--r-sm);background:var(--gold-soft);color:var(--gold-text);font:600 12px/16px var(--condensed);letter-spacing:.1em;text-transform:uppercase}
 .note{margin:0;max-width:34ch;color:var(--ink-muted);font:400 14px/20px var(--sans)}
 .list{background:var(--mat-raised);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s2) var(--s4) var(--s1);margin-bottom:var(--s4)}
-.list-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s1) 0;border-bottom:1px solid var(--line)}
+.list-head{display:flex;justify-content:space-between;align-items:center;padding:var(--s1) 0;border-bottom:1px solid var(--line)}
 .list-title{margin:0;color:var(--gold-text);font:600 15px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase}
-.list-head .right{display:flex;align-items:center;gap:var(--s1)}
-.addfam{display:grid;place-items:center;width:36px;height:32px;margin-right:-10px;border:0;background:none;color:var(--gold-text);font:600 22px/1 var(--condensed);cursor:pointer}
+.list-head .right{display:flex;flex:none;align-items:center;margin-left:var(--s3)}
+.addfam{width:36px;height:32px;margin:0 -10px 0 var(--s1);padding:0;text-align:center;border:0;background:none;color:var(--gold-text);font:600 22px/1 var(--condensed);cursor:pointer}
 .tricks{list-style:none;margin:0;padding:0}
 .tricks>li+li{border-top:1px solid var(--line)}
 .rowline{display:flex;align-items:stretch}
-.trick{display:flex;flex:1;min-width:0;align-items:center;gap:var(--s3);min-height:46px;padding:var(--s2) 0;border:0;background:none;text-align:left;cursor:pointer;font:700 16px/1.25 var(--condensed);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.trick .tname{min-width:0;overflow-wrap:anywhere}
-.trick .aka{margin-left:auto;padding-left:var(--s2);color:var(--ink-muted);font:600 12px/16px var(--condensed);letter-spacing:.08em;text-align:right}
-.mine{flex:none;padding:1px 6px;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink-muted);font:600 10px/14px var(--condensed);letter-spacing:.12em}
-.check{display:grid;place-items:center;flex:none;width:22px;height:22px;border:2px solid var(--ink-muted);border-radius:var(--r-sm);color:transparent;font:800 14px/1 var(--sans)}
+.trick{display:flex;flex:1;min-width:0;align-items:center;min-height:46px;padding:var(--s2) 0;border:0;background:none;text-align:left;cursor:pointer;font:700 16px/1.25 var(--condensed);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.trick .tname{min-width:0;word-wrap:break-word;overflow-wrap:anywhere}
+.trick .aka{margin-left:auto;padding-left:20px;color:var(--ink-muted);font:600 12px/16px var(--condensed);letter-spacing:.08em;text-align:right}
+.mine{flex:none;margin-left:var(--s3);padding:1px 6px;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink-muted);font:600 10px/14px var(--condensed);letter-spacing:.12em}
+.check{flex:none;width:22px;height:22px;margin-right:var(--s3);text-align:center;border:2px solid var(--ink-muted);border-radius:var(--r-sm);color:transparent;font:800 14px/18px var(--sans)}
 .trick[aria-checked=true] .check{background:var(--gold);border-color:var(--gold-text);color:var(--on-gold)}
 .rowline.is-next{margin:0 calc(-1*var(--s2));padding-left:var(--s2);background:var(--gold-soft);border-radius:var(--r-sm)}
 .rowline.is-next .trick,.rowline.is-next .aka{color:var(--gold-text)}
-.more{display:grid;place-items:center;flex:none;width:40px;margin-right:-12px;border:0;background:none;color:var(--ink-muted);cursor:pointer}
+.more{flex:none;width:40px;margin-right:-12px;padding:0;text-align:center;border:0;background:none;color:var(--ink-muted);cursor:pointer}
 .rowline.is-next .more{margin-right:-4px}
-.more svg{width:16px;height:16px;transition:transform .15s ease-out}
+.more svg{display:block;margin:0 auto;width:16px;height:16px;transition:transform .15s ease-out}
 .more[aria-expanded=true]{color:var(--gold-text)}
 .more[aria-expanded=true] svg{transform:rotate(90deg)}
-.detail{display:grid;gap:var(--s2);padding:var(--s1) 0 var(--s4) 34px;font:400 14px/21px var(--sans)}
-.detail p{margin:0;overflow-wrap:anywhere}
+.detail{padding:var(--s1) 0 var(--s4) 34px;font:400 14px/21px var(--sans)}
+.detail p{margin:0;word-wrap:break-word;overflow-wrap:anywhere}
+.detail>*+*,.detail p+p{margin-top:var(--s2)}
 .detail .alt{color:var(--ink-muted);font-style:italic}
-.detail .k{margin-top:var(--s1);color:var(--gold-text);font:600 11px/16px var(--condensed);letter-spacing:.14em;text-transform:uppercase}
+.detail p+.k,.detail .k{margin-top:var(--s3);color:var(--gold-text);font:600 11px/16px var(--condensed);letter-spacing:.14em;text-transform:uppercase}
 .detail .muted{color:var(--ink-muted)}
 .detail a{color:var(--gold-text)}
-.acts{display:flex;gap:var(--s2);margin-top:var(--s1)}
+.detail .acts{display:flex;margin-top:var(--s3)}
+.acts .mini+.mini{margin-left:var(--s2)}
 .mini{height:32px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;color:var(--ink);font:700 12px/1 var(--condensed);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .mini.danger{border-color:var(--bail);color:var(--bail)}
-.cue{display:grid;gap:var(--s3);margin:var(--s12) 0 var(--s4);padding-top:var(--s3);border-top:2px solid var(--gold-text);scroll-margin-top:60px}
+.cue{margin:var(--s12) 0 var(--s4);padding-top:var(--s3);border-top:2px solid var(--gold-text);scroll-margin-top:60px}
 .cue summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--gold-text);font:600 14px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;min-height:32px}
 .cue summary::-webkit-details-marker{display:none}
 .cue summary .label{color:var(--ink-muted)}
-.cue p{margin:0 0 var(--s3);font:italic 600 17px/26px var(--sans);letter-spacing:.02em}
+.cue p{margin:var(--s3) 0 0;font:italic 600 17px/26px var(--sans);letter-spacing:.02em}
 .cue strong{color:var(--gold-text);font-style:italic}
-.device{display:grid;gap:var(--s3);padding:var(--s4);background:var(--mat-raised);border:1px solid var(--line);border-radius:var(--r-md)}
-.device .actions{margin:0}
+.device{padding:var(--s4);background:var(--mat-raised);border:1px solid var(--line);border-radius:var(--r-md)}
+.device .actions{margin-bottom:0}
 .device .actions .btn{padding:0 var(--s2);font-size:14px;letter-spacing:.06em}
 .device .note{max-width:none;color:var(--gold-text)}
 .device .small:empty{display:none}
-footer{display:grid;gap:var(--s3);padding:var(--s6) 0 var(--s12)}
+footer{padding:var(--s6) 0 var(--s12)}
 .btn{display:flex;align-items:center;justify-content:center;height:44px;padding:0 var(--s6);border:1px solid var(--line);border-radius:var(--r-md);background:transparent;color:var(--ink);font:700 15px/1 var(--condensed);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.gold{width:100%;border-color:var(--gold-text);color:var(--gold-text)}
 .btn.solid{border-color:var(--gold);background:var(--gold);color:var(--on-gold)}
 .small{margin:0;color:var(--ink-muted);font:400 13px/18px var(--sans)}
-.reset{justify-self:start;padding:var(--s2) 0;border:0;background:none;color:var(--ink-muted);font:600 12px/16px var(--condensed);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reset{display:block;padding:var(--s2) 0;border:0;background:none;color:var(--ink-muted);font:600 12px/16px var(--condensed);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reset.danger{color:var(--bail)}
-.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66)}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66)}
 .sheet[hidden]{display:none}
-.sheet form{display:grid;gap:var(--s3);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:var(--s4) var(--s4) calc(var(--s6) + env(safe-area-inset-bottom));background:var(--mat-raised);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
-.sheet h2{margin:0 0 var(--s1);color:var(--gold-text);font:600 18px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase}
-.field{display:grid;gap:var(--s1)}
+.sheet form{width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:var(--s4) var(--s4) var(--s6);padding-bottom:calc(var(--s6) + env(safe-area-inset-bottom));background:var(--mat-raised);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.sheet h2{margin:0 0 var(--s4);color:var(--gold-text);font:600 18px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.field,.field>.label{display:block}
 .field>.label em{margin-left:6px;font-style:normal;letter-spacing:.06em;text-transform:none;opacity:.75}
-.field input,.field textarea,.field select{width:100%;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--mat);color:var(--ink);font:400 16px/22px var(--sans);-webkit-appearance:none;appearance:none}
+.field input,.field textarea,.field select{display:block;width:100%;margin:var(--s1) 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--mat);color:var(--ink);font:400 16px/22px var(--sans);-webkit-appearance:none;appearance:none}
 .field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink-muted) 50%),linear-gradient(135deg,var(--ink-muted) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 .field textarea{min-height:76px;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold-text)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
-.seg button{height:40px;padding:0 2px;border:0;background:transparent;color:var(--ink-muted);font:700 13px/1 var(--condensed);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.seg{display:flex;margin-top:var(--s1);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.seg button{flex:1;min-width:0;height:40px;padding:0 2px;border:0;background:transparent;color:var(--ink-muted);font:700 13px/1 var(--condensed);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--gold-soft);color:var(--gold-text)}
 .err{margin:0;color:var(--bail);font:600 14px/20px var(--sans)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s1)}
+.actions{display:flex}
+.actions .btn{flex:1;min-width:0}
+.actions .btn+.btn{margin-left:var(--s2)}
+.sheet form>.actions{margin-top:var(--s4)}
+/* The space between stacked blocks. Kept last, so it wins over their own margin:0. */
+.summary>*+*,.device>*+*,footer>*+*,.sheet form>*+*,.lvl-head>*+*{margin-top:var(--s3)}
+.lvl-head>.note{margin-left:auto;margin-right:auto}
 @media (prefers-reduced-motion:no-preference){.trick[aria-checked=true] .check{animation:pop 150ms ease-out}@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.more svg{transition:none}}
 `;
@@ -711,7 +727,13 @@ function pageMain(D, core) {
   function levelBadge(done, total, numeral, lg) {
     const p = total ? done / total : 0;
     const cls = "level" + (lg ? " lg" : "") + (total && done === total ? " done" : "");
-    return '<span class="' + cls + '" style="--p:' + p.toFixed(3) + '">' + esc(numeral) + "</span>";
+    // A 4px ring: the grey track, and the gold arc as one dash along it.
+    const size = lg ? 88 : 52;
+    const r = size / 2 - 2;
+    const round = 2 * Math.PI * r;
+    const ring = (c, dash) => '<circle class="' + c + '" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke-width="4"' + dash + "/>";
+    return '<span class="' + cls + '"><svg viewBox="0 0 ' + size + " " + size + '" aria-hidden="true">' + ring("track", "") +
+      (p ? ring("arc", ' stroke-dasharray="' + (p * round).toFixed(2) + " " + round.toFixed(2) + '"') : "") + "</svg>" + esc(numeral) + "</span>";
   }
 
   function detailOf(tr) {
@@ -779,15 +801,14 @@ function pageMain(D, core) {
     h += "<main>";
     h += '<section class="summary"><p class="sub">' + esc(T.appSubtitle) + "</p>";
     h += '<div class="overall"><span class="label">' + esc(T.overall) + '</span><p class="big">' + doneAll + " <small>/ " + allT.length + "</small></p></div>";
-    h += '<div class="progress" style="--p:' + (allT.length ? doneAll / allT.length : 0).toFixed(3) + '"><i></i></div>';
+    h += '<div class="progress"><i style="width:' + (allT.length ? 100 * doneAll / allT.length : 0).toFixed(1) + '%"></i></div>';
     if (nx) {
       h += '<button class="next" data-goto="' + esc(nx.trick.id) + '"><span class="label">' + esc(T.nextTrick) + " · " +
         esc(levelName(nx.lvl)) + " · " + esc(T.families[nx.fam.id] || nx.fam.id) + "</span><b>" + esc(nx.trick.name) + "</b></button>";
     } else {
       h += '<p class="note">' + esc(T.allLanded) + "</p>";
     }
-    const n = cur.levels.length <= 5 ? cur.levels.length : 4;
-    h += '<div class="rings" style="--n:' + n + '">' + cur.levels.map((l) => {
+    h += '<div class="rings' + (cur.levels.length === 5 ? " five" : "") + '">' + cur.levels.map((l) => {
       const ts = l.families.flatMap((f) => f.tricks);
       return '<button class="ringbtn" data-goto-level="' + esc(l.id) + '" aria-label="' + esc(levelName(l)) + '">' +
         levelBadge(count(ts), ts.length, l.numeral) + '<span class="label">' + count(ts) + " / " + ts.length + "</span></button>";
@@ -1038,11 +1059,14 @@ function pageMain(D, core) {
       }
     }
   });
-  document.addEventListener("input", (e) => {
+  function onInput(e) {
     if (!form || !e.target.name || !(e.target.name in form)) return;
     form[e.target.name] = e.target.value;
     if (e.target.name === "set") renderForm();
-  });
+  }
+  document.addEventListener("input", onInput);
+  // Older browsers report a picked option only as "change".
+  document.addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onInput(e); });
   document.addEventListener("submit", (e) => {
     e.preventDefault();
     if (form) saveForm();

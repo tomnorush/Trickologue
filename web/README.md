@@ -11,6 +11,7 @@ The same tracker as the iPhone and Android versions, as a web page that installs
 ## Build and test
 
 ```sh
+npm ci                     # once: the compiler the Android page needs
 node tools/build.mjs       # writes dist/web/
 node tools/test-web.mjs    # needs Playwright: npm i --no-save playwright
 ```
