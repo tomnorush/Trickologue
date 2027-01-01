@@ -27,7 +27,7 @@ const PAGES = {
     dir: "gumroad/color-dino",
     images: { JUNGLE: "jungle.webp", TREX: "t-rex.webp", TREX_MASK: "t-rex-mask.webp", SPECIES_1: "species-1.webp", SPECIES_2: "species-2.webp", BONUS: "bonus.webp" },
     // Large pictures on Gumroad's own file host, uploaded with `gumroad media upload`. The originals are in hosted/.
-    urls: { TIMELINE_1200: "https://public-files.gumroad.com/TIMELINE-1200", TIMELINE_2400: "https://public-files.gumroad.com/TIMELINE-2400" },
+    urls: { TIMELINE_1200: "https://public-files.gumroad.com/0braqgt54ecz6vavdc8mvbr0wrbp", TIMELINE_2400: "https://public-files.gumroad.com/40hck4778be3jreu26wfj8j6l202" },
   },
 };
 
