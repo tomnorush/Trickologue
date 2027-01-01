@@ -16,7 +16,7 @@ function pageMain(D, core) {
     try {
       raw = window.TQAndroid && window.TQAndroid.load ? window.TQAndroid.load() : window.localStorage.getItem(KEY);
     } catch (e) {}
-    if (!raw) return {};
+    if (!raw) return D.legacyKeys ? oldSite() : {};
     try {
       const data = JSON.parse(raw);
       if (data && typeof data === "object") return data;
@@ -25,6 +25,15 @@ function pageMain(D, core) {
     try {
       if (window.TQAndroid) window.TQAndroid.keepDamaged();
       else window.localStorage.setItem(KEY + ":damaged", raw);
+    } catch (e) {}
+    return {};
+  }
+  // Ticks from the first version of the web site, read until this version saves its own.
+  // The old entry itself is left as it was.
+  function oldSite() {
+    try {
+      const old = JSON.parse(window.localStorage.getItem("tricking-academy:v1")) || {};
+      return { landed: core.order.filter((id, i) => old[D.legacyKeys[i]] === true) };
     } catch (e) {}
     return {};
   }
@@ -208,7 +217,9 @@ function pageMain(D, core) {
     });
     // An installed app may ask the browser never to clear its storage.
     if (isInstalled() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
+    // Lovable's editor shows the page in a frame and on preview addresses: a stored copy would hide new edits there.
+    const preview = window.top !== window.self || /preview--|lovableproject/.test(window.location.hostname);
+    if (!preview && "serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
       navigator.serviceWorker.ready.then(() => {
         offlineReady = true;
@@ -310,7 +321,7 @@ function pageMain(D, core) {
         levelBadge(count(ts), ts.length, l.numeral) + '<span class="label">' + count(ts) + " / " + ts.length + "</span></button>";
     }).join("") + "</div>";
     h += '<button class="btn gold" data-add="1">+ ' + esc(T.addTrick) + "</button>";
-    h += '<p class="small">' + esc(T.tapToTick) + "</p></section>";
+    h += '<p class="small">' + esc(T.tapToTick) + (D.web ? " " + esc(T.webFree) : "") + "</p></section>";
 
     for (const l of cur.levels) {
       const ts = l.families.flatMap((f) => f.tricks);

@@ -1,5 +1,7 @@
 # Add Lithuanian to the Lovable app
 
+> Not needed any more: the Lovable site now runs the page built from this repository, with EN / LT and the book's spellings. See `web/README.md`.
+
 Paste the prompt below into the Lovable chat of the Trickologue project. It adds an EN / LT switch, keeps every trick name in English, and leaves saved progress alone so nobody loses their ticks. The strings are the same ones the Scriptable app uses (`data/i18n.json`).
 
 ---
