@@ -108,6 +108,11 @@ html:not(.js) .cd-crayons { display:none; }
 .cd-thumb--2 { background:url("{{IMG_SPECIES_2}}") calc(var(--c) * 20%) calc(var(--r) * 100%) / 600% 200%; }
 .cd-name { display:block; margin-top:8px; text-align:center; font-weight:700; font-size:16px; line-height:1.25; }
 
+/* Timeline: a large picture hosted by Gumroad, opened in full size in a new tab */
+.cd-time { display:block; max-width:860px; margin-inline:auto; border-radius:6px; box-shadow:var(--shadow); }
+.cd-time img { width:100%; border-radius:6px; background:var(--tint); }
+.cd-time-note { max-width:860px; margin:18px auto 0; }
+
 /* Home and classroom */
 .cd-uses > .cd-wrap { background:var(--tint); }
 .cd-two { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:40px 72px; }
@@ -270,6 +275,19 @@ html:not(.js) .cd-crayons { display:none; }
       <li><span class="cd-thumb cd-thumb--2" style="--c:4;--r:1" aria-hidden="true"></span><span class="cd-name">Plateo&shy;saurus</span></li>
       <li><span class="cd-thumb cd-thumb--2" style="--c:5;--r:1" aria-hidden="true"></span><span class="cd-name">Coelo&shy;physis</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="cd-sec" id="timeline" aria-labelledby="timeline-title">
+  <div class="cd-wrap">
+    <div class="cd-head">
+      <h2 id="timeline-title">When did they live?</h2>
+      <p class="cd-muted">All 30 dinosaurs from the book, in the order they lived, from 214 to 66 million years ago.</p>
+    </div>
+    <a class="cd-time" href="{{URL_TIMELINE_2400}}" target="_blank" rel="noopener">
+      <img src="{{URL_TIMELINE_1200}}" srcset="{{URL_TIMELINE_1200}} 1200w, {{URL_TIMELINE_2400}} 2400w" sizes="(max-width: 940px) 90vw, 860px" width="2400" height="3000" loading="lazy" decoding="async" alt="Timeline of the 30 dinosaurs along a winding road. Triassic: Plateosaurus and Coelophysis. Jurassic: Dilophosaurus, Allosaurus, Brontosaurus, Stegosaurus, Diplodocus, Brachiosaurus, Apatosaurus, Archaeopteryx and Compsognathus. Cretaceous: the other 19, ending with Tyrannosaurus, Triceratops and Ankylosaurus 66 million years ago. Opens in full size.">
+    </a>
+    <p class="cd-muted cd-time-note">Tap the picture to open it in full size. The timeline is shown here only and is not one of the 33 pages in the book.</p>
   </div>
 </section>
 
