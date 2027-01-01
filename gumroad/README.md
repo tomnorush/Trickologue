@@ -27,7 +27,7 @@ node tools/build-landing.mjs      # writes gumroad/landing.html; warns if a char
 
 ## Publish
 
-Live since 5 November 2026 at https://tomnorush.gumroad.com/l/trickologue-bundle.
+Live since 5 November 2026 at https://pixelsdontcry.gumroad.com/l/trickologue-bundle.
 
 Needs the Gumroad CLI, signed in to Tomas's account (`gumroad auth login`), and network access to gumroad.com.
 
@@ -56,3 +56,9 @@ Check in the report that these survived:
 - the `@font-face` rules.
 
 On the live page, also switch to LT, finish the quiz and check that the result's buy button opens checkout and the booking buttons open in a new tab.
+
+## Book page (jlpas)
+
+`book-landing.html` is the custom page of the €42 book, saved from the live page on 1 January 2027 with its store links fixed: after the store moved from `tomnorush` to `pixelsdontcry`, the "book + app" and "app" buttons opened Gumroad's 404 page. Publish it with the same commands, using `jlpas`.
+
+If the store's username changes again, replace it in `landing.src.html`, `book-landing.html` and `scriptable/src/main.js`, rebuild, and publish both pages. Gumroad does not redirect the old address.
